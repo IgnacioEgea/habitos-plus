@@ -11,6 +11,7 @@ interface Props {
   onStart: (day: RoutineDay) => void
   onSettings: () => void
   onLibrary: () => void
+  onProgress: () => void
 }
 
 function greetingKey(h = new Date().getHours()) {
@@ -19,7 +20,7 @@ function greetingKey(h = new Date().getHours()) {
   return 'today.greeting_evening'
 }
 
-export function Today({ routine, onStart, onSettings, onLibrary }: Props) {
+export function Today({ routine, onStart, onSettings, onLibrary, onProgress }: Props) {
   const { t } = useTranslation()
   const [day, setDay] = useState<RoutineDay | null>(null)
 
@@ -38,6 +39,9 @@ export function Today({ routine, onStart, onSettings, onLibrary }: Props) {
           <h1 className="h1">{t(greetingKey())}</h1>
         </div>
         <div className="topbar-actions">
+        <button type="button" className="icon-btn" aria-label={t('today.progress')} onClick={onProgress}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path fill="currentColor" d="M4 20h16v-2H4v2Zm1-4h3V9H5v7Zm5.5 0h3V4h-3v12Zm5.5 0h3v-5h-3v5Z"/></svg>
+        </button>
         <button type="button" className="icon-btn" aria-label={t('today.library')} onClick={onLibrary}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a1 1 0 0 0 0 2H20v2H6.5A2.5 2.5 0 0 1 4 19.5v-14ZM8 7v2h8V7H8Z"/></svg>
         </button>

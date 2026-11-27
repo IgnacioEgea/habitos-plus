@@ -10,7 +10,8 @@
     "exercises": "{{count}} exercises · {{sets}} sets",
     "start": "Start",
     "settings": "Settings",
-    "library": "Exercises"
+    "library": "Exercises",
+    "progress": "Progress"
   },
   "habits": {
     "title": "Today's check-in",
@@ -189,5 +190,41 @@
     "calves": "calves",
     "abs": "abs",
     "core": "core"
+  },
+  "dashboard": {
+    "title": "Progress",
+    "weekStreak": "Training streak",
+    "weekStreakUnit_one": "{{count}} week",
+    "weekStreakUnit_other": "{{count}} weeks",
+    "weekStreakHint": "weeks in a row with {{days}}+ workouts",
+    "dayStreak": "Check-in streak",
+    "dayStreakUnit_one": "{{count}} day",
+    "dayStreakUnit_other": "{{count}} days",
+    "dayStreakHint": "days in a row logging habits",
+    "sessions": "Workouts",
+    "sessionsHint": "in total",
+    "prs": "Records",
+    "prsHint": "last 30 days",
+    "volume": "Weekly volume",
+    "volumeSub": "kg × reps across all your sets, last 8 weeks",
+    "volumeReadout": "Week of {{date}}: {{value}} kg over {{count}} workouts",
+    "inProgress": "in progress",
+    "strength": "Estimated strength (1RM)",
+    "strengthSub": "Your best set each session converted to a one-rep max (Epley, sets of 12 reps or fewer).",
+    "strengthReadout": "{{date}}: {{value}} kg (from {{weight}} kg × {{reps}})",
+    "pr": "record",
+    "strengthEmpty": "You need at least 2 sessions of the same exercise to see its trend.",
+    "best": "Best lifts",
+    "bestLine": "{{weight}} kg × {{reps}} · 1RM ≈ {{e1rm}} kg",
+    "showTable": "Show table",
+    "hideTable": "Hide table",
+    "colWeek": "Week",
+    "colVolume": "Volume (kg)",
+    "colSessions": "Workouts",
+    "colDate": "Date",
+    "colE1rm": "1RM (kg)",
+    "colSet": "Set",
+    "empty": "No workouts yet. Finish your first one and your progress shows up here.",
+    "prKey": "Hollow dots are records: they beat every earlier session."
   }
 }

@@ -8,6 +8,7 @@ import { Summary } from './screens/Summary'
 import { Settings } from './screens/Settings'
 import { Onboarding } from './screens/Onboarding'
 import { Library } from './screens/Library'
+import { Dashboard } from './screens/Dashboard'
 
 type Screen =
   | { name: 'today' }
@@ -16,6 +17,7 @@ type Screen =
   | { name: 'settings' }
   | { name: 'profile' }
   | { name: 'library' }
+  | { name: 'dashboard' }
 
 export default function App() {
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
@@ -35,6 +37,7 @@ export default function App() {
           routine={routine}
           onSettings={() => go({ name: 'settings' })}
           onLibrary={() => go({ name: 'library' })}
+          onProgress={() => go({ name: 'dashboard' })}
           onStart={async (day) => go({ name: 'workout', session: await startSession(day.id), day })}
         />
       )
@@ -63,6 +66,8 @@ export default function App() {
           onDone={(p) => { setProfile(p); go({ name: 'today' }) }}
         />
       )
+    case 'dashboard':
+      return <Dashboard profile={profile} onBack={() => go({ name: 'today' })} />
     case 'library':
       return <Library profile={profile} onBack={() => go({ name: 'today' })} />
   }

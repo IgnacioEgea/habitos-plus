@@ -10,7 +10,8 @@
     "exercises": "{{count}} ejercicios · {{sets}} series",
     "start": "Empezar",
     "settings": "Ajustes",
-    "library": "Ejercicios"
+    "library": "Ejercicios",
+    "progress": "Progreso"
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -189,5 +190,41 @@
     "calves": "gemelo",
     "abs": "abdomen",
     "core": "core"
+  },
+  "dashboard": {
+    "title": "Progreso",
+    "weekStreak": "Racha de entreno",
+    "weekStreakUnit_one": "{{count}} semana",
+    "weekStreakUnit_other": "{{count}} semanas",
+    "weekStreakHint": "semanas seguidas con {{days}}+ entrenos",
+    "dayStreak": "Racha de check-in",
+    "dayStreakUnit_one": "{{count}} día",
+    "dayStreakUnit_other": "{{count}} días",
+    "dayStreakHint": "días seguidos registrando hábitos",
+    "sessions": "Entrenos",
+    "sessionsHint": "en total",
+    "prs": "Récords",
+    "prsHint": "últimos 30 días",
+    "volume": "Volumen semanal",
+    "volumeSub": "kg × reps de todas tus series, últimas 8 semanas",
+    "volumeReadout": "Semana del {{date}}: {{value}} kg en {{count}} entrenos",
+    "inProgress": "en curso",
+    "strength": "Fuerza estimada (1RM)",
+    "strengthSub": "Tu mejor serie de cada sesión convertida a 1 repetición máxima (Epley, series de 12 reps o menos).",
+    "strengthReadout": "{{date}}: {{value}} kg (con {{weight}} kg × {{reps}})",
+    "pr": "récord",
+    "strengthEmpty": "Necesitas al menos 2 sesiones con el mismo ejercicio para ver su evolución.",
+    "best": "Mejores marcas",
+    "bestLine": "{{weight}} kg × {{reps}} · 1RM ≈ {{e1rm}} kg",
+    "showTable": "Ver tabla",
+    "hideTable": "Ocultar tabla",
+    "colWeek": "Semana",
+    "colVolume": "Volumen (kg)",
+    "colSessions": "Entrenos",
+    "colDate": "Fecha",
+    "colE1rm": "1RM (kg)",
+    "colSet": "Serie",
+    "empty": "Aún no hay entrenos. Cuando termines el primero, aquí verás tu progreso.",
+    "prKey": "Los puntos huecos son récords: superan todas las sesiones anteriores."
   }
 }

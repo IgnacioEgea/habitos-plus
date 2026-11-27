@@ -19,7 +19,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 | --- | --- | --- |
 | A | PWA skeleton, i18n, data layer, Today → exercise → summary flow with a few exercises | ✅ |
 | B | Profile setup (goal, days, equipment, level), routine generator, 61-exercise library | ✅ |
-| C | Dashboard: volume, estimated 1RM, streaks, PRs | ⏳ |
+| C | Dashboard: weekly volume, estimated 1RM trend, streaks, records | ✅ |
 | D | Correlations with confidence intervals + 12-week demo mode with planted effects | ⏳ |
 
 ## How it works
@@ -50,6 +50,12 @@ Bodyweight exercises progress in reps only. See [`src/lib/progression.ts`](src/l
 
 ### Records
 A PR is an estimated 1RM (Epley) above every earlier session for that exercise. Sets above 12 reps are ignored because the estimate is unreliable there, and a first-ever lift is not counted as a record.
+
+### Dashboard
+- **Weekly volume** (kg × reps) for the last 8 weeks; the current week is drawn lighter because it's still in progress.
+- **Estimated 1RM trend** per exercise (best set of each session), with records marked. Exercises appear once they have 2+ sessions.
+- **Streaks**: weeks in a row hitting your weekly target (an unfinished current week never breaks it) and days in a row with a check-in.
+- Every chart has a table view, and the charts are hand-built SVG (no chart library) following thin-mark, single-axis rules.
 
 ### Data model
 IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date). Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
