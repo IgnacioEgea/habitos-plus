@@ -1,0 +1,201 @@
+import { useCallback, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { getExercise } from '../data/catalog'
+import { addSet, lastSetsForExercise } from '../db/db'
+import { loc } from '../i18n'
+import { nextTarget, type SetTarget } from '../lib/progression'
+import type { RoutineDay, Session, SetEntry } from '../types'
+import { Stepper } from '../components/Stepper'
+import { Rest } from './Rest'
+import { fmt } from '../lib/format'
+
+interface Props {
+  session: Session
+  day: RoutineDay
+  onFinish: () => void
+}
+
+type Phase = 'set' | 'rest' | 'swap' | 'confirm-finish'
+
+export function Workout({ session, day, onFinish }: Props) {
+  const { t } = useTranslation()
+  const [exIndex, setExIndex] = useState(0)
+  const [setIndex, setSetIndex] = useState(0)
+  // "Machine busy" swaps, by slot index → exercise id actually used.
+  const [swaps, setSwaps] = useState<Record<number, string>>({})
+  const [weight, setWeight] = useState(0)
+  const [reps, setReps] = useState(0)
+  const [target, setTarget] = useState<SetTarget | null>(null)
+  const [previous, setPrevious] = useState<SetEntry[]>([])
+  const [phase, setPhase] = useState<Phase>('set')
+  const [showTech, setShowTech] = useState(false)
+
+  const slot = day.slots[exIndex]
+  const exerciseId = swaps[exIndex] ?? slot.exerciseId
+  const ex = getExercise(exerciseId)
+  const isBodyweight = ex.incrementKg === 0
+  const isLastSet = setIndex === slot.sets - 1
+  const isLastExercise = exIndex === day.slots.length - 1
+
+  // Load the prescription whenever the exercise changes (new slot or a swap).
+  useEffect(() => {
+    let alive = true
+    lastSetsForExercise(exerciseId, session.id).then((last) => {
+      if (!alive) return
+      const tg = nextTarget(ex, slot, last)
+      setPrevious(last)
+      setTarget(tg)
+      setWeight(tg.weightKg)
+      setReps(tg.reps)
+    })
+    return () => { alive = false }
+  }, [exerciseId, exIndex]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const confirmSet = async () => {
+    await addSet({
+      sessionId: session.id,
+      exerciseId,
+      plannedExerciseId: exerciseId !== slot.exerciseId ? slot.exerciseId : undefined,
+      setIndex,
+      weightKg: isBodyweight ? 0 : weight,
+      reps,
+    })
+    navigator.vibrate?.(30)
+    if (isLastSet && isLastExercise) return onFinish()
+    setPhase('rest')
+  }
+
+  const afterRest = useCallback(() => {
+    if (isLastSet) {
+      setExIndex((i) => i + 1)
+      setSetIndex(0)
+      setShowTech(false)
+    } else {
+      // Keep any weight/reps adjustment for the next set of the same exercise.
+      setSetIndex((i) => i + 1)
+    }
+    setPhase('set')
+  }, [isLastSet])
+
+  if (phase === 'rest') {
+    const nextLabel = isLastSet
+      ? t('rest.next', { name: loc(getExercise(swaps[exIndex + 1] ?? day.slots[exIndex + 1].exerciseId).name) })
+      : t('rest.nextSet', { n: setIndex + 2 })
+    return (
+      <main className="screen screen-center">
+        <Rest seconds={slot.restSec} nextLabel={nextLabel} onDone={afterRest} />
+      </main>
+    )
+  }
+
+  const prevSummary = previous.length
+    ? previous.map((s) => (s.weightKg ? `${fmt(s.weightKg)}×${s.reps}` : `${s.reps}`)).join(' · ')
+    : null
+
+  return (
+    <main className="screen">
+      <header className="topbar">
+        <p className="muted small">{t('workout.exerciseOf', { current: exIndex + 1, total: day.slots.length })}</p>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setPhase('confirm-finish')}>
+          {t('workout.finishEarly')}
+        </button>
+      </header>
+
+      <div className="progress" aria-hidden>
+        {day.slots.map((_, i) => (
+          <span key={i} className={i < exIndex ? 'is-done' : i === exIndex ? 'is-now' : ''} />
+        ))}
+      </div>
+
+      <section className="exercise">
+        <h1 className="h1">{loc(ex.name)}</h1>
+        {exerciseId !== slot.exerciseId && (
+          <p className="muted small">{t('workout.swappedFrom', { name: loc(getExercise(slot.exerciseId).name) })}</p>
+        )}
+        <p className="eyebrow">{t('workout.setOf', { current: setIndex + 1, total: slot.sets })}</p>
+        <div className="set-dots" aria-hidden>
+          {Array.from({ length: slot.sets }, (_, i) => (
+            <span key={i} className={i < setIndex ? 'is-done' : i === setIndex ? 'is-now' : ''} />
+          ))}
+        </div>
+        <p className="muted small">
+          {t('workout.target', { min: slot.repMin, max: slot.repMax })}
+          {target && setIndex === 0 ? ` · ${t(`workout.reason.${target.reason}`)}` : ''}
+        </p>
+        {prevSummary && <p className="muted small">{t('workout.previous', { summary: prevSummary })}</p>}
+
+        <div className="link-row">
+          <button type="button" className="link-btn" aria-expanded={showTech} onClick={() => setShowTech((s) => !s)}>
+            {t('workout.technique')} {showTech ? '▴' : '▾'}
+          </button>
+          <button type="button" className="link-btn" onClick={() => setPhase('swap')}>
+            ⇄ {t('workout.machineBusy')}
+          </button>
+        </div>
+        {showTech && <p className="technique">{loc(ex.technique)}</p>}
+      </section>
+
+      <section className="controls">
+        {isBodyweight ? (
+          <div className="stepper stepper-lg"><span className="stepper-label">{t('workout.weight')}</span><p className="stepper-value">{t('workout.bodyweight')}</p></div>
+        ) : (
+          <Stepper size="lg" label={t('workout.weight')} value={weight} step={ex.incrementKg} display={`${fmt(weight)} kg`} onChange={setWeight} />
+        )}
+        <Stepper size="lg" label={t('workout.reps')} value={reps} step={1} min={1} max={50} display={String(reps)} onChange={setReps} />
+      </section>
+
+      <div className="thumb-zone">
+        <button type="button" className="btn btn-primary btn-xl" disabled={!target} onClick={confirmSet}>
+          {t('workout.done')} ✓
+        </button>
+      </div>
+
+      {phase === 'swap' && (
+        <Sheet onClose={() => setPhase('set')}>
+          <h2 className="h2">{t('workout.chooseAlternative')}</h2>
+          {alternativesFor(slot.exerciseId, exerciseId).length === 0 && <p className="muted">{t('workout.noAlternatives')}</p>}
+          <ul className="alt-list">
+            {alternativesFor(slot.exerciseId, exerciseId).map((id) => {
+              const alt = getExercise(id)
+              return (
+                <li key={id}>
+                  <button type="button" className="alt-btn" onClick={() => { setSwaps({ ...swaps, [exIndex]: id }); setPhase('set') }}>
+                    <span>{loc(alt.name)}</span>
+                    <span className="muted small">{t(`equipment.${alt.equipment}`)}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          <button type="button" className="btn btn-ghost" onClick={() => setPhase('set')}>{t('workout.cancel')}</button>
+        </Sheet>
+      )}
+
+      {phase === 'confirm-finish' && (
+        <Sheet onClose={() => setPhase('set')}>
+          <p className="h2">{t('workout.confirmFinish')}</p>
+          <div className="row-2">
+            <button type="button" className="btn btn-ghost" onClick={() => setPhase('set')}>{t('workout.no')}</button>
+            <button type="button" className="btn btn-primary" onClick={onFinish}>{t('workout.yes')}</button>
+          </div>
+        </Sheet>
+      )}
+    </main>
+  )
+}
+
+/** Alternatives of the planned exercise, plus the planned one itself if we already swapped away from it. */
+function alternativesFor(plannedId: string, currentId: string): string[] {
+  const ids = [plannedId, ...getExercise(plannedId).alternatives]
+  return ids.filter((id) => id !== currentId)
+}
+
+function Sheet({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
+  return (
+    <div className="sheet-backdrop" onClick={onClose}>
+      <div className="sheet" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
+        {children}
+      </div>
+    </div>
+  )
+}

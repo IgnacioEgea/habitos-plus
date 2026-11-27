@@ -1,0 +1,68 @@
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { getExercise, nextRoutineDay } from '../data/catalog'
+import { lastFinishedSession } from '../db/db'
+import { loc } from '../i18n'
+import type { RoutineDay } from '../types'
+import { HabitCheckin } from '../components/HabitCheckin'
+
+interface Props {
+  onStart: (day: RoutineDay) => void
+  onSettings: () => void
+}
+
+function greetingKey(h = new Date().getHours()) {
+  if (h < 13) return 'today.greeting_morning'
+  if (h < 20) return 'today.greeting_afternoon'
+  return 'today.greeting_evening'
+}
+
+export function Today({ onStart, onSettings }: Props) {
+  const { t } = useTranslation()
+  const [day, setDay] = useState<RoutineDay | null>(null)
+
+  useEffect(() => {
+    lastFinishedSession().then((s) => setDay(nextRoutineDay(s?.routineDayId)))
+  }, [])
+
+  const totalSets = day?.slots.reduce((n, s) => n + s.sets, 0) ?? 0
+  const dateLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })
+
+  return (
+    <main className="screen">
+      <header className="topbar">
+        <div>
+          <p className="muted small cap">{dateLabel}</p>
+          <h1 className="h1">{t(greetingKey())}</h1>
+        </div>
+        <button type="button" className="icon-btn" aria-label={t('today.settings')} onClick={onSettings}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.7 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.5h4l.3-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+        </button>
+      </header>
+
+      {day && (
+        <section className="card card-hero">
+          <p className="eyebrow">{t('today.workoutTitle')}</p>
+          <h2 className="h2">{loc(day.name)}</h2>
+          <p className="muted">{t('today.exercises', { count: day.slots.length, sets: totalSets })}</p>
+          <ol className="ex-preview">
+            {day.slots.map((s) => (
+              <li key={s.exerciseId}>
+                <span>{loc(getExercise(s.exerciseId).name)}</span>
+                <span className="muted tabular">{s.sets}×{s.repMin}–{s.repMax}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <HabitCheckin />
+
+      <div className="thumb-zone">
+        <button type="button" className="btn btn-primary btn-xl" disabled={!day} onClick={() => day && onStart(day)}>
+          {t('today.start')}
+        </button>
+      </div>
+    </main>
+  )
+}

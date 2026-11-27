@@ -1,0 +1,104 @@
+{
+  "app": {
+    "name": "Habits +"
+  },
+  "today": {
+    "greeting_morning": "Good morning",
+    "greeting_afternoon": "Good afternoon",
+    "greeting_evening": "Good evening",
+    "workoutTitle": "Today's workout",
+    "exercises": "{{count}} exercises · {{sets}} sets",
+    "start": "Start",
+    "settings": "Settings"
+  },
+  "habits": {
+    "title": "Today's check-in",
+    "subtitle": "10 seconds. Used to compare against your performance.",
+    "sleep": "Sleep",
+    "sleepUnit": "{{value}} h",
+    "caffeine": "Caffeine",
+    "caffeineUnit_one": "{{count}} coffee",
+    "caffeineUnit_other": "{{count}} coffees",
+    "steps": "Steps yesterday",
+    "stepsUnit": "{{value}}k",
+    "mood": "Mood",
+    "energy": "Energy",
+    "save": "Save check-in",
+    "saved": "Check-in saved",
+    "edit": "Edit",
+    "scaleLow": "Low",
+    "scaleHigh": "High"
+  },
+  "workout": {
+    "exerciseOf": "Exercise {{current}} of {{total}}",
+    "setOf": "Set {{current}} of {{total}}",
+    "target": "Target: {{min}}–{{max}} reps",
+    "weight": "Weight",
+    "reps": "Reps",
+    "bodyweight": "Bodyweight",
+    "done": "Done",
+    "machineBusy": "Machine busy",
+    "technique": "Technique",
+    "chooseAlternative": "Pick an alternative",
+    "noAlternatives": "No alternatives for this exercise.",
+    "cancel": "Cancel",
+    "finishEarly": "Finish",
+    "confirmFinish": "Finish the workout now? What you've done so far is saved.",
+    "yes": "Yes, finish",
+    "no": "Keep going",
+    "previous": "Last time: {{summary}}",
+    "swappedFrom": "Instead of {{name}}",
+    "reason": {
+      "first-time": "First time: start with a comfortable weight.",
+      "add-weight": "You hit the top of the range on every set: add weight.",
+      "add-reps": "Same weight, go for one more rep.",
+      "repeat": "Repeat last time's numbers."
+    }
+  },
+  "rest": {
+    "title": "Rest",
+    "next": "Next: {{name}}",
+    "nextSet": "Next: set {{n}}",
+    "skip": "Skip",
+    "add15": "+15 s"
+  },
+  "summary": {
+    "title": "Workout complete",
+    "volume": "Total volume",
+    "sets": "Sets",
+    "duration": "Duration",
+    "minutes": "{{count}} min",
+    "prs": "Personal records",
+    "noPrs": "No records today. Consistency counts too.",
+    "prLine": "Estimated 1RM {{value}} kg",
+    "next": "Next session",
+    "insights": "Habits and performance",
+    "needMoreData_one": "{{count}} more day of check-ins needed for reliable insights.",
+    "needMoreData_other": "{{count}} more days of check-ins needed for reliable insights.",
+    "insightsSoon": "You have enough data. The analysis arrives in the next step.",
+    "home": "Back to Today"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "data": "Your data",
+    "dataHint": "Everything is stored only on this device. Make a backup now and then.",
+    "export": "Export backup (JSON)",
+    "import": "Import backup",
+    "imported": "Imported: {{added}} new, {{updated}} updated, {{skipped}} unchanged.",
+    "importError": "Couldn't import: the file isn't a valid Habits + backup.",
+    "importNewer": "This backup is from a newer version of the app. Update before importing it.",
+    "back": "Back",
+    "disclaimer": "Habits + is a tracking tool. It doesn't replace advice from a doctor, physiotherapist or qualified coach."
+  },
+  "offline": {
+    "ready": "Ready to use offline"
+  },
+  "equipment": {
+    "barbell": "Barbell",
+    "dumbbell": "Dumbbells",
+    "machine": "Machine",
+    "cable": "Cable",
+    "bodyweight": "Bodyweight"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "app": {
+    "name": "Hábitos +"
+  },
+  "today": {
+    "greeting_morning": "Buenos días",
+    "greeting_afternoon": "Buenas tardes",
+    "greeting_evening": "Buenas noches",
+    "workoutTitle": "Entreno de hoy",
+    "exercises": "{{count}} ejercicios · {{sets}} series",
+    "start": "Empezar",
+    "settings": "Ajustes"
+  },
+  "habits": {
+    "title": "Check-in de hoy",
+    "subtitle": "10 segundos. Sirve para cruzarlo con tu rendimiento.",
+    "sleep": "Sueño",
+    "sleepUnit": "{{value}} h",
+    "caffeine": "Cafeína",
+    "caffeineUnit_one": "{{count}} café",
+    "caffeineUnit_other": "{{count}} cafés",
+    "steps": "Pasos ayer",
+    "stepsUnit": "{{value}} mil",
+    "mood": "Ánimo",
+    "energy": "Energía",
+    "save": "Guardar check-in",
+    "saved": "Check-in guardado",
+    "edit": "Editar",
+    "scaleLow": "Bajo",
+    "scaleHigh": "Alto"
+  },
+  "workout": {
+    "exerciseOf": "Ejercicio {{current}} de {{total}}",
+    "setOf": "Serie {{current}} de {{total}}",
+    "target": "Objetivo: {{min}}–{{max}} reps",
+    "weight": "Peso",
+    "reps": "Reps",
+    "bodyweight": "Peso corporal",
+    "done": "Hecho",
+    "machineBusy": "Máquina ocupada",
+    "technique": "Técnica",
+    "chooseAlternative": "Elige una alternativa",
+    "noAlternatives": "No hay alternativas para este ejercicio.",
+    "cancel": "Cancelar",
+    "finishEarly": "Terminar",
+    "confirmFinish": "¿Terminar el entreno ahora? Se guarda lo que llevas.",
+    "yes": "Sí, terminar",
+    "no": "Seguir",
+    "previous": "La última vez: {{summary}}",
+    "swappedFrom": "En lugar de {{name}}",
+    "reason": {
+      "first-time": "Primera vez: empieza con un peso cómodo.",
+      "add-weight": "Completaste todas las series arriba del rango: sube peso.",
+      "add-reps": "Mismo peso, intenta una repetición más.",
+      "repeat": "Repite lo de la última vez."
+    }
+  },
+  "rest": {
+    "title": "Descanso",
+    "next": "Siguiente: {{name}}",
+    "nextSet": "Siguiente: serie {{n}}",
+    "skip": "Saltar",
+    "add15": "+15 s"
+  },
+  "summary": {
+    "title": "Entreno completado",
+    "volume": "Volumen total",
+    "sets": "Series",
+    "duration": "Duración",
+    "minutes": "{{count}} min",
+    "prs": "Récords",
+    "noPrs": "Sin récords hoy. La constancia también cuenta.",
+    "prLine": "1RM estimado {{value}} kg",
+    "next": "Próxima sesión",
+    "insights": "Hábitos y rendimiento",
+    "needMoreData_one": "Falta {{count}} día de check-in para ver relaciones fiables.",
+    "needMoreData_other": "Faltan {{count}} días de check-in para ver relaciones fiables.",
+    "insightsSoon": "Ya hay datos suficientes. El análisis llega en el siguiente paso.",
+    "home": "Volver a Hoy"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "language": "Idioma",
+    "data": "Tus datos",
+    "dataHint": "Todo se guarda solo en este dispositivo. Haz una copia de vez en cuando.",
+    "export": "Exportar copia (JSON)",
+    "import": "Importar copia",
+    "imported": "Importado: {{added}} nuevos, {{updated}} actualizados, {{skipped}} sin cambios.",
+    "importError": "No se pudo importar: el archivo no es una copia válida de Hábitos +.",
+    "importNewer": "Esta copia es de una versión más nueva de la app. Actualiza antes de importarla.",
+    "back": "Volver",
+    "disclaimer": "Hábitos + es una herramienta de registro. No sustituye el consejo de un médico, fisioterapeuta o entrenador profesional."
+  },
+  "offline": {
+    "ready": "Lista para usar sin conexión"
+  },
+  "equipment": {
+    "barbell": "Barra",
+    "dumbbell": "Mancuernas",
+    "machine": "Máquina",
+    "cable": "Polea",
+    "bodyweight": "Peso corporal"
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "bench-press",
+    "name": { "es": "Press de banca", "en": "Bench press" },
+    "muscles": ["chest", "triceps", "front-delts"],
+    "equipment": "barbell", "level": "beginner", "incrementKg": 2.5, "startKg": 40,
+    "technique": {
+      "es": "Escápulas juntas y abajo, pies firmes. Baja la barra controlada a la parte baja del pecho y empuja en línea recta.",
+      "en": "Shoulder blades pinched and down, feet planted. Lower the bar under control to the lower chest and press straight up."
+    },
+    "alternatives": ["dumbbell-bench-press", "push-up"]
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": { "es": "Press con mancuernas", "en": "Dumbbell bench press" },
+    "muscles": ["chest", "triceps", "front-delts"],
+    "equipment": "dumbbell", "level": "beginner", "incrementKg": 2, "startKg": 14,
+    "technique": {
+      "es": "Mancuernas a la altura del pecho, codos a unos 45°. Empuja juntándolas arriba sin chocarlas.",
+      "en": "Dumbbells at chest level, elbows around 45°. Press up, bringing them together without clashing."
+    },
+    "alternatives": ["bench-press", "push-up"]
+  },
+  {
+    "id": "push-up",
+    "name": { "es": "Flexiones", "en": "Push-up" },
+    "muscles": ["chest", "triceps", "core"],
+    "equipment": "bodyweight", "level": "beginner", "incrementKg": 0, "startKg": 0,
+    "technique": {
+      "es": "Cuerpo en línea recta de cabeza a talones. Baja hasta casi tocar el suelo con el pecho.",
+      "en": "Body in a straight line from head to heels. Lower until your chest nearly touches the floor."
+    },
+    "alternatives": ["dumbbell-bench-press", "bench-press"]
+  },
+  {
+    "id": "overhead-press",
+    "name": { "es": "Press militar", "en": "Overhead press" },
+    "muscles": ["front-delts", "triceps"],
+    "equipment": "barbell", "level": "intermediate", "incrementKg": 2.5, "startKg": 25,
+    "technique": {
+      "es": "Glúteos y abdomen apretados. Empuja la barra por delante de la cara y mete la cabeza al pasar.",
+      "en": "Glutes and abs braced. Press the bar past your face and move your head through at the top."
+    },
+    "alternatives": ["dumbbell-shoulder-press"]
+  },
+  {
+    "id": "dumbbell-shoulder-press",
+    "name": { "es": "Press de hombro con mancuernas", "en": "Dumbbell shoulder press" },
+    "muscles": ["front-delts", "triceps"],
+    "equipment": "dumbbell", "level": "beginner", "incrementKg": 2, "startKg": 10,
+    "technique": {
+      "es": "Sentado con respaldo, mancuernas a la altura de las orejas. Empuja sin arquear la espalda.",
+      "en": "Seated with back support, dumbbells at ear height. Press without arching your lower back."
+    },
+    "alternatives": ["overhead-press"]
+  },
+  {
+    "id": "lateral-raise",
+    "name": { "es": "Elevaciones laterales", "en": "Lateral raise" },
+    "muscles": ["side-delts"],
+    "equipment": "dumbbell", "level": "beginner", "incrementKg": 1, "startKg": 6,
+    "technique": {
+      "es": "Codos ligeramente flexionados. Sube hasta la altura de los hombros, sin balanceo.",
+      "en": "Elbows slightly bent. Raise to shoulder height without swinging."
+    },
+    "alternatives": ["cable-lateral-raise"]
+  },
+  {
+    "id": "cable-lateral-raise",
+    "name": { "es": "Elevación lateral en polea", "en": "Cable lateral raise" },
+    "muscles": ["side-delts"],
+    "equipment": "cable", "level": "beginner", "incrementKg": 1.25, "startKg": 5,
+    "technique": {
+      "es": "Polea baja al lado contrario. Sube el brazo en arco hasta la altura del hombro.",
+      "en": "Low pulley on the opposite side. Raise your arm in an arc up to shoulder height."
+    },
+    "alternatives": ["lateral-raise"]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": { "es": "Jalón al pecho", "en": "Lat pulldown" },
+    "muscles": ["lats", "biceps"],
+    "equipment": "machine", "level": "beginner", "incrementKg": 2.5, "startKg": 35,
+    "technique": {
+      "es": "Pecho alto, tira de la barra hacia la clavícula llevando los codos hacia abajo y atrás.",
+      "en": "Chest up, pull the bar to your collarbone driving the elbows down and back."
+    },
+    "alternatives": ["pull-up", "dumbbell-row"]
+  },
+  {
+    "id": "pull-up",
+    "name": { "es": "Dominadas", "en": "Pull-up" },
+    "muscles": ["lats", "biceps"],
+    "equipment": "bodyweight", "level": "intermediate", "incrementKg": 0, "startKg": 0,
+    "technique": {
+      "es": "Desde brazos estirados, sube hasta pasar la barbilla por encima de la barra. Baja controlado.",
+      "en": "From a dead hang, pull until your chin clears the bar. Lower under control."
+    },
+    "alternatives": ["lat-pulldown"]
+  },
+  {
+    "id": "barbell-row",
+    "name": { "es": "Remo con barra", "en": "Barbell row" },
+    "muscles": ["upper-back", "lats", "biceps"],
+    "equipment": "barbell", "level": "intermediate", "incrementKg": 2.5, "startKg": 40,
+    "technique": {
+      "es": "Torso inclinado unos 45°, espalda neutra. Lleva la barra al ombligo.",
+      "en": "Torso hinged around 45°, neutral spine. Pull the bar to your belly button."
+    },
+    "alternatives": ["dumbbell-row", "lat-pulldown"]
+  },
+  {
+    "id": "dumbbell-row",
+    "name": { "es": "Remo con mancuerna", "en": "Dumbbell row" },
+    "muscles": ["upper-back", "lats", "biceps"],
+    "equipment": "dumbbell", "level": "beginner", "incrementKg": 2, "startKg": 16,
+    "technique": {
+      "es": "Una rodilla y una mano en el banco. Tira de la mancuerna hacia la cadera.",
+      "en": "One knee and hand on the bench. Pull the dumbbell towards your hip."
+    },
+    "alternatives": ["barbell-row"]
+  },
+  {
+    "id": "biceps-curl",
+    "name": { "es": "Curl de bíceps", "en": "Biceps curl" },
+    "muscles": ["biceps"],
+    "equipment": "dumbbell", "level": "beginner", "incrementKg": 1, "startKg": 8,
+    "technique": {
+      "es": "Codos pegados al cuerpo. Sube sin balancear y baja despacio.",
+      "en": "Elbows tucked in. Curl up without swinging and lower slowly."
+    },
+    "alternatives": ["cable-curl"]
+  },
+  {
+    "id": "cable-curl",
+    "name": { "es": "Curl en polea", "en": "Cable curl" },
+    "muscles": ["biceps"],
+    "equipment": "cable", "level": "beginner", "incrementKg": 2.5, "startKg": 15,
+    "technique": {
+      "es": "Polea baja, codos fijos. Tensión constante arriba y abajo.",
+      "en": "Low pulley, elbows fixed. Keep tension at the top and bottom."
+    },
+    "alternatives": ["biceps-curl"]
+  },
+  {
+    "id": "squat",
+    "name": { "es": "Sentadilla", "en": "Back squat" },
+    "muscles": ["quads", "glutes"],
+    "equipment": "barbell", "level": "intermediate", "incrementKg": 2.5, "startKg": 40,
+    "technique": {
+      "es": "Barra sobre el trapecio, abdomen firme. Baja con las rodillas en la dirección de los pies hasta romper el paralelo.",
+      "en": "Bar on the upper back, core braced. Sit down with knees tracking over toes until just below parallel."
+    },
+    "alternatives": ["leg-press", "goblet-squat"]
+  },
+  {
+    "id": "leg-press",
+    "name": { "es": "Prensa de piernas", "en": "Leg press" },
+    "muscles": ["quads", "glutes"],
+    "equipment": "machine", "level": "beginner", "incrementKg": 5, "startKg": 80,
+    "technique": {
+      "es": "Lumbar pegada al respaldo. Baja hasta 90° de rodilla sin despegar la cadera.",
+      "en": "Lower back against the pad. Lower to about 90° at the knee without lifting the hips."
+    },
+    "alternatives": ["squat", "goblet-squat"]
+  },
+  {
+    "id": "goblet-squat",
+    "name": { "es": "Sentadilla goblet", "en": "Goblet squat" },
+    "muscles": ["quads", "glutes", "core"],
+    "equipment": "dumbbell", "level": "beginner", "incrementKg": 2, "startKg": 16,
+    "technique": {
+      "es": "Mancuerna pegada al pecho. Baja entre las rodillas manteniendo el torso erguido.",
+      "en": "Dumbbell held at the chest. Sit down between your knees keeping the torso upright."
+    },
+    "alternatives": ["leg-press", "squat"]
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": { "es": "Peso muerto rumano", "en": "Romanian deadlift" },
+    "muscles": ["hamstrings", "glutes"],
+    "equipment": "barbell", "level": "intermediate", "incrementKg": 2.5, "startKg": 40,
+    "technique": {
+      "es": "Rodillas apenas flexionadas. Lleva la cadera atrás con la barra rozando las piernas hasta notar el femoral.",
+      "en": "Knees softly bent. Push the hips back with the bar close to your legs until you feel the hamstrings."
+    },
+    "alternatives": ["leg-curl"]
+  },
+  {
+    "id": "leg-curl",
+    "name": { "es": "Curl femoral", "en": "Leg curl" },
+    "muscles": ["hamstrings"],
+    "equipment": "machine", "level": "beginner", "incrementKg": 2.5, "startKg": 25,
+    "technique": {
+      "es": "Rodilla alineada con el eje de la máquina. Flexiona del todo y baja en dos segundos.",
+      "en": "Knee aligned with the machine pivot. Curl fully and lower over two seconds."
+    },
+    "alternatives": ["romanian-deadlift"]
+  }
+]
