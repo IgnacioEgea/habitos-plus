@@ -9,7 +9,8 @@
     "workoutTitle": "Today's workout",
     "exercises": "{{count}} exercises · {{sets}} sets",
     "start": "Start",
-    "settings": "Settings"
+    "settings": "Settings",
+    "library": "Exercises"
   },
   "habits": {
     "title": "Today's check-in",
@@ -89,7 +90,9 @@
     "importError": "Couldn't import: the file isn't a valid Habits + backup.",
     "importNewer": "This backup is from a newer version of the app. Update before importing it.",
     "back": "Back",
-    "disclaimer": "Habits + is a tracking tool. It doesn't replace advice from a doctor, physiotherapist or qualified coach."
+    "disclaimer": "Habits + is a tracking tool. It doesn't replace advice from a doctor, physiotherapist or qualified coach.",
+    "profile": "My profile and routine",
+    "editProfile": "Change goal, days or equipment"
   },
   "offline": {
     "ready": "Ready to use offline"
@@ -100,5 +103,91 @@
     "machine": "Machine",
     "cable": "Cable",
     "bodyweight": "Bodyweight"
+  },
+  "onboarding": {
+    "title": "Let's build your routine",
+    "subtitle": "Four questions. You can change them any time in Settings.",
+    "goal": "What are you after?",
+    "goals": {
+      "strength": {
+        "label": "Strength",
+        "hint": "Lift heavier. Low reps and long rests."
+      },
+      "hypertrophy": {
+        "label": "Muscle",
+        "hint": "Build size. Moderate reps."
+      },
+      "general": {
+        "label": "General fitness",
+        "hint": "Get fit without overthinking it."
+      }
+    },
+    "days": "How many days a week?",
+    "equipment": "What equipment do you have?",
+    "equipmentHint": "Tick everything your gym or home has.",
+    "level": "How experienced are you?",
+    "levels": {
+      "beginner": {
+        "label": "Starting out",
+        "hint": "Less than 6 months of consistent training."
+      },
+      "intermediate": {
+        "label": "Intermediate",
+        "hint": "Between 6 months and 2 years."
+      },
+      "advanced": {
+        "label": "Advanced",
+        "hint": "Over 2 years and solid technique."
+      }
+    },
+    "next": "See my routine",
+    "previewTitle": "Your week",
+    "previewSubtitle_one": "{{count}} training day, in rotation: miss a day and you simply pick up where you left off.",
+    "previewSubtitle_other": "{{count}} training days, in rotation: miss a day and you simply pick up where you left off.",
+    "back": "Change answers",
+    "confirm": "Start with this routine",
+    "save": "Save changes"
+  },
+  "library": {
+    "title": "Exercises",
+    "search": "Search exercises",
+    "all": "All",
+    "count_one": "{{count}} exercise",
+    "count_other": "{{count}} exercises",
+    "alternatives": "Alternatives",
+    "notAvailable": "You don't have this equipment",
+    "empty": "No exercises match."
+  },
+  "groups": {
+    "chest": "Chest",
+    "back": "Back",
+    "shoulders": "Shoulders",
+    "legs": "Legs",
+    "arms": "Arms",
+    "core": "Core"
+  },
+  "levels": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "muscles": {
+    "chest": "chest",
+    "upper-chest": "upper chest",
+    "triceps": "triceps",
+    "front-delts": "front delts",
+    "side-delts": "side delts",
+    "rear-delts": "rear delts",
+    "upper-back": "upper back",
+    "lats": "lats",
+    "biceps": "biceps",
+    "forearms": "forearms",
+    "quads": "quads",
+    "glutes": "glutes",
+    "hamstrings": "hamstrings",
+    "lower-back": "lower back",
+    "calves": "calves",
+    "abs": "abs",
+    "core": "core"
   }
 }

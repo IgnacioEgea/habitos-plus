@@ -4,7 +4,7 @@ import { getExercise, nextRoutineDay } from '../data/catalog'
 import { allSetsForExercise, finishedSessions, getDb, habitDayCount, setsForSession } from '../db/db'
 import { loc } from '../i18n'
 import { estimated1RM, volume } from '../lib/progression'
-import type { Session, SetEntry } from '../types'
+import type { RoutineDay, Session, SetEntry } from '../types'
 import { fmt } from '../lib/format'
 
 /** Check-in days needed before showing habit ↔ performance relationships. */
@@ -12,6 +12,7 @@ export const MIN_HABIT_DAYS = 21
 
 interface Props {
   sessionId: string
+  routine: RoutineDay[]
   onHome: () => void
 }
 
@@ -20,7 +21,7 @@ interface Pr {
   e1rm: number
 }
 
-export function Summary({ sessionId, onHome }: Props) {
+export function Summary({ sessionId, routine, onHome }: Props) {
   const { t } = useTranslation()
   const [session, setSession] = useState<Session>()
   const [sets, setSets] = useState<SetEntry[]>([])
@@ -54,7 +55,7 @@ export function Summary({ sessionId, onHome }: Props) {
   const minutes = session.endedAt
     ? Math.max(1, Math.round((Date.parse(session.endedAt) - Date.parse(session.startedAt)) / 60000))
     : 0
-  const next = nextRoutineDay(session.routineDayId)
+  const next = nextRoutineDay(routine, session.routineDayId)
   const missing = Math.max(0, MIN_HABIT_DAYS - habitDays)
 
   return (

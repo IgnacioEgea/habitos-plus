@@ -4,7 +4,7 @@ import { exportAll, importAll } from '../db/db'
 import { LOCALES, currentLocale } from '../i18n'
 import { localDate } from '../lib/dates'
 
-export function Settings({ onBack }: { onBack: () => void }) {
+export function Settings({ onBack, onProfile }: { onBack: () => void; onProfile: () => void }) {
   const { t, i18n } = useTranslation()
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
@@ -35,6 +35,11 @@ export function Settings({ onBack }: { onBack: () => void }) {
         <h1 className="h2">{t('settings.title')}</h1>
         <span />
       </header>
+
+      <section className="card">
+        <h2 className="card-title">{t('settings.profile')}</h2>
+        <button type="button" className="btn btn-secondary" onClick={onProfile}>{t('settings.editProfile')}</button>
+      </section>
 
       <section className="card">
         <h2 className="card-title">{t('settings.language')}</h2>

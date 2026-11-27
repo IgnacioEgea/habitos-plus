@@ -3,7 +3,7 @@ import { estimated1RM, nextTarget, volume } from './progression'
 import { getExercise } from '../data/catalog'
 import type { RoutineSlot, SetEntry } from '../types'
 
-const slot: RoutineSlot = { exerciseId: 'bench-press', sets: 3, repMin: 6, repMax: 10, restSec: 120 }
+const slot: RoutineSlot = { exerciseId: 'bench-press', role: 'main', sets: 3, repMin: 6, repMax: 10, restSec: 120 }
 const bench = getExercise('bench-press')
 const mk = (weightKg: number, reps: number): SetEntry =>
   ({ id: crypto.randomUUID(), createdAt: '', updatedAt: '', sessionId: 's', exerciseId: 'bench-press', setIndex: 0, weightKg, reps, performedAt: '' })
@@ -36,5 +36,12 @@ describe('metrics', () => {
   })
   it('volume is sum of weight × reps', () => {
     expect(volume([mk(50, 10), mk(60, 5)])).toBe(800)
+  })
+})
+
+describe('startWeight', () => {
+  it('scales by level and snaps to the increment', () => {
+    expect(nextTarget(bench, slot, [], 'intermediate').weightKg).toBe(52.5)
+    expect(nextTarget(getExercise('push-up'), slot, [], 'advanced').weightKg).toBe(0)
   })
 })

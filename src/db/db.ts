@@ -47,6 +47,21 @@ function touch<T extends BaseRecord>(r: T): T {
   return { ...r, updatedAt: nowIso() }
 }
 
+// ---------- profile ----------
+
+export async function getProfile(): Promise<Profile | undefined> {
+  const all = await (await getDb()).getAll('profile')
+  return all.sort((a, b) => a.updatedAt.localeCompare(b.updatedAt)).at(-1)
+}
+
+export async function saveProfile(values: Omit<Profile, keyof BaseRecord>): Promise<Profile> {
+  const db = await getDb()
+  const existing = await getProfile()
+  const p: Profile = existing ? touch({ ...existing, ...values }) : { ...newRecord(), ...values }
+  await db.put('profile', p)
+  return p
+}
+
 // ---------- sessions & sets ----------
 
 export async function startSession(routineDayId: string): Promise<Session> {

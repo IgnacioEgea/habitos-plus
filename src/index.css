@@ -148,3 +148,30 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Onboarding */
+.question { display: flex; flex-direction: column; gap: 10px; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-height: var(--tap); }
+.option.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.option-label { font-weight: 700; font-size: 17px; }
+.option.is-on .option-label { color: var(--accent); }
+.option-hint { color: var(--muted); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-weight: 600; font-size: 16px; }
+.chip.is-on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chips-days { display: grid; grid-template-columns: repeat(5, 1fr); }
+.chips-days .chip { min-height: 56px; font-size: 20px; padding: 0; }
+.chips-scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scrollbar-width: none; }
+.chips-scroll .chip { flex: none; }
+
+/* Library */
+.search { min-height: 52px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; font-size: 17px; }
+.lib-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lib-item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.lib-item.is-dim .lib-name { color: var(--muted); }
+.lib-head { width: 100%; background: none; border: 0; text-align: left; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-height: var(--tap); }
+.lib-name { font-weight: 650; font-size: 17px; }
+.lib-body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.warn { color: var(--danger); }
+.topbar-actions { display: flex; gap: 8px; }

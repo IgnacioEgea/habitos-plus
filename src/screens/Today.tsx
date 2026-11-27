@@ -7,8 +7,10 @@ import type { RoutineDay } from '../types'
 import { HabitCheckin } from '../components/HabitCheckin'
 
 interface Props {
+  routine: RoutineDay[]
   onStart: (day: RoutineDay) => void
   onSettings: () => void
+  onLibrary: () => void
 }
 
 function greetingKey(h = new Date().getHours()) {
@@ -17,13 +19,13 @@ function greetingKey(h = new Date().getHours()) {
   return 'today.greeting_evening'
 }
 
-export function Today({ onStart, onSettings }: Props) {
+export function Today({ routine, onStart, onSettings, onLibrary }: Props) {
   const { t } = useTranslation()
   const [day, setDay] = useState<RoutineDay | null>(null)
 
   useEffect(() => {
-    lastFinishedSession().then((s) => setDay(nextRoutineDay(s?.routineDayId)))
-  }, [])
+    lastFinishedSession().then((s) => setDay(nextRoutineDay(routine, s?.routineDayId)))
+  }, [routine])
 
   const totalSets = day?.slots.reduce((n, s) => n + s.sets, 0) ?? 0
   const dateLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })
@@ -35,9 +37,14 @@ export function Today({ onStart, onSettings }: Props) {
           <p className="muted small cap">{dateLabel}</p>
           <h1 className="h1">{t(greetingKey())}</h1>
         </div>
+        <div className="topbar-actions">
+        <button type="button" className="icon-btn" aria-label={t('today.library')} onClick={onLibrary}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a1 1 0 0 0 0 2H20v2H6.5A2.5 2.5 0 0 1 4 19.5v-14ZM8 7v2h8V7H8Z"/></svg>
+        </button>
         <button type="button" className="icon-btn" aria-label={t('today.settings')} onClick={onSettings}>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.7 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.5h4l.3-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
         </button>
+        </div>
       </header>
 
       {day && (

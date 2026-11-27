@@ -4,7 +4,7 @@ import { getExercise } from '../data/catalog'
 import { addSet, lastSetsForExercise } from '../db/db'
 import { loc } from '../i18n'
 import { nextTarget, type SetTarget } from '../lib/progression'
-import type { RoutineDay, Session, SetEntry } from '../types'
+import type { Profile, RoutineDay, Session, SetEntry } from '../types'
 import { Stepper } from '../components/Stepper'
 import { Rest } from './Rest'
 import { fmt } from '../lib/format'
@@ -12,12 +12,13 @@ import { fmt } from '../lib/format'
 interface Props {
   session: Session
   day: RoutineDay
+  profile: Profile
   onFinish: () => void
 }
 
 type Phase = 'set' | 'rest' | 'swap' | 'confirm-finish'
 
-export function Workout({ session, day, onFinish }: Props) {
+export function Workout({ session, day, profile, onFinish }: Props) {
   const { t } = useTranslation()
   const [exIndex, setExIndex] = useState(0)
   const [setIndex, setSetIndex] = useState(0)
@@ -42,7 +43,7 @@ export function Workout({ session, day, onFinish }: Props) {
     let alive = true
     lastSetsForExercise(exerciseId, session.id).then((last) => {
       if (!alive) return
-      const tg = nextTarget(ex, slot, last)
+      const tg = nextTarget(ex, slot, last, profile.level)
       setPrevious(last)
       setTarget(tg)
       setWeight(tg.weightKg)
@@ -153,9 +154,9 @@ export function Workout({ session, day, onFinish }: Props) {
       {phase === 'swap' && (
         <Sheet onClose={() => setPhase('set')}>
           <h2 className="h2">{t('workout.chooseAlternative')}</h2>
-          {alternativesFor(slot.exerciseId, exerciseId).length === 0 && <p className="muted">{t('workout.noAlternatives')}</p>}
+          {alternativesFor(slot.exerciseId, exerciseId, profile).length === 0 && <p className="muted">{t('workout.noAlternatives')}</p>}
           <ul className="alt-list">
-            {alternativesFor(slot.exerciseId, exerciseId).map((id) => {
+            {alternativesFor(slot.exerciseId, exerciseId, profile).map((id) => {
               const alt = getExercise(id)
               return (
                 <li key={id}>
@@ -184,10 +185,10 @@ export function Workout({ session, day, onFinish }: Props) {
   )
 }
 
-/** Alternatives of the planned exercise, plus the planned one itself if we already swapped away from it. */
-function alternativesFor(plannedId: string, currentId: string): string[] {
+/** Alternatives of the planned exercise you have equipment for, plus the planned one if we already swapped away. */
+function alternativesFor(plannedId: string, currentId: string, profile: Profile): string[] {
   const ids = [plannedId, ...getExercise(plannedId).alternatives]
-  return ids.filter((id) => id !== currentId)
+  return ids.filter((id) => id !== currentId && profile.equipment.includes(getExercise(id).equipment))
 }
 
 function Sheet({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {

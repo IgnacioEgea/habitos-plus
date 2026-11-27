@@ -18,11 +18,27 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 | Step | Scope | State |
 | --- | --- | --- |
 | A | PWA skeleton, i18n, data layer, Today → exercise → summary flow with a few exercises | ✅ |
-| B | Profile setup (goal, days, equipment, level), routine builder, ~50-exercise library | ⏳ |
+| B | Profile setup (goal, days, equipment, level), routine generator, 61-exercise library | ✅ |
 | C | Dashboard: volume, estimated 1RM, streaks, PRs | ⏳ |
 | D | Correlations with confidence intervals + 12-week demo mode with planted effects | ⏳ |
 
 ## How it works
+
+### Routine generator
+Four onboarding questions (goal, days per week, equipment, level) produce a weekly routine. The function is deterministic, so the routine is derived from the profile rather than stored.
+
+| Days | Split |
+| --- | --- |
+| 2 | Full body A/B |
+| 3 | Full body A/B/C (beginners) · Push/Pull/Legs (others) |
+| 4 | Upper/Lower × 2 |
+| 5 | Upper/Lower + Push/Pull/Legs |
+| 6 | Push/Pull/Legs × 2 |
+
+Each day is a list of movement patterns (squat, hinge, horizontal push…) with a role (main, secondary, accessory). For each slot the generator picks an exercise you have equipment for and that matches your level. Main lifts favour free weights for experienced lifters and machines for beginners. Sets, reps and rest come from the goal × role table in [`src/lib/routine.ts`](src/lib/routine.ts). Days run in rotation: miss one and you pick up where you left off.
+
+### Exercise library
+61 exercises in [`src/data/exercises.json`](src/data/exercises.json), each with its pattern, muscles, equipment, level, weight step, start load, bilingual technique cue and linked alternatives. "Machine busy" only offers alternatives you have equipment for.
 
 ### Progression (double progression)
 For each exercise the app looks at your last finished session:
@@ -53,10 +69,10 @@ npm run build    # type-check + production build (with service worker)
 
 ```
 src/
-  data/       exercises.json (catalog with linked alternatives), routine
+  data/       exercises.json (catalog with linked alternatives), muscle groups
   db/         IndexedDB layer, export/import
   i18n/       es.json, en.json
-  lib/        progression rule, metrics, dates
+  lib/        routine generator, progression rule, metrics, dates
   components/ stepper, 1–5 scale, habit check-in
-  screens/    Today, Workout, Rest, Summary, Settings
+  screens/    Onboarding, Today, Workout, Rest, Summary, Library, Settings
 ```

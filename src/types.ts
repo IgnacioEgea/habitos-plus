@@ -5,6 +5,10 @@ export type Localized = Record<Locale, string>
 export type Equipment = 'barbell' | 'dumbbell' | 'machine' | 'cable' | 'bodyweight'
 export type Level = 'beginner' | 'intermediate' | 'advanced'
 export type Goal = 'strength' | 'hypertrophy' | 'general'
+export type Pattern =
+  | 'horizontal-push' | 'vertical-push' | 'horizontal-pull' | 'vertical-pull'
+  | 'squat' | 'hinge' | 'lunge' | 'knee-flexion' | 'knee-extension' | 'calf'
+  | 'chest-fly' | 'lateral-delt' | 'rear-delt' | 'biceps' | 'triceps' | 'core'
 
 /** Every stored record carries these so a future sync can merge by id + updatedAt. */
 export interface BaseRecord {
@@ -15,6 +19,7 @@ export interface BaseRecord {
 
 export interface Exercise {
   id: string
+  pattern: Pattern
   name: Localized
   muscles: string[]
   equipment: Equipment
@@ -27,8 +32,11 @@ export interface Exercise {
   alternatives: string[]
 }
 
+export type SlotRole = 'main' | 'secondary' | 'accessory'
+
 export interface RoutineSlot {
   exerciseId: string
+  role: SlotRole
   sets: number
   repMin: number
   repMax: number

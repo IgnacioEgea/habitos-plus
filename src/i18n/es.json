@@ -9,7 +9,8 @@
     "workoutTitle": "Entreno de hoy",
     "exercises": "{{count}} ejercicios · {{sets}} series",
     "start": "Empezar",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "library": "Ejercicios"
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -89,7 +90,9 @@
     "importError": "No se pudo importar: el archivo no es una copia válida de Hábitos +.",
     "importNewer": "Esta copia es de una versión más nueva de la app. Actualiza antes de importarla.",
     "back": "Volver",
-    "disclaimer": "Hábitos + es una herramienta de registro. No sustituye el consejo de un médico, fisioterapeuta o entrenador profesional."
+    "disclaimer": "Hábitos + es una herramienta de registro. No sustituye el consejo de un médico, fisioterapeuta o entrenador profesional.",
+    "profile": "Mi perfil y rutina",
+    "editProfile": "Cambiar objetivo, días o material"
   },
   "offline": {
     "ready": "Lista para usar sin conexión"
@@ -100,5 +103,91 @@
     "machine": "Máquina",
     "cable": "Polea",
     "bodyweight": "Peso corporal"
+  },
+  "onboarding": {
+    "title": "Vamos a crear tu rutina",
+    "subtitle": "Cuatro preguntas. Puedes cambiarlas cuando quieras en Ajustes.",
+    "goal": "¿Qué buscas?",
+    "goals": {
+      "strength": {
+        "label": "Fuerza",
+        "hint": "Mover más peso. Pocas repeticiones y descansos largos."
+      },
+      "hypertrophy": {
+        "label": "Músculo",
+        "hint": "Ganar volumen. Repeticiones medias."
+      },
+      "general": {
+        "label": "Forma general",
+        "hint": "Estar en forma sin complicarte."
+      }
+    },
+    "days": "¿Cuántos días por semana?",
+    "equipment": "¿Qué material tienes?",
+    "equipmentHint": "Marca todo lo que haya en tu gimnasio o en casa.",
+    "level": "¿Cuánta experiencia tienes?",
+    "levels": {
+      "beginner": {
+        "label": "Empiezo",
+        "hint": "Menos de 6 meses entrenando con constancia."
+      },
+      "intermediate": {
+        "label": "Intermedio",
+        "hint": "Entre 6 meses y 2 años."
+      },
+      "advanced": {
+        "label": "Avanzado",
+        "hint": "Más de 2 años y conoces bien la técnica."
+      }
+    },
+    "next": "Ver mi rutina",
+    "previewTitle": "Así queda tu semana",
+    "previewSubtitle_one": "{{count}} día de entreno, en rotación: si un día no vas, sigues por donde lo dejaste.",
+    "previewSubtitle_other": "{{count}} días de entreno, en rotación: si un día no vas, sigues por donde lo dejaste.",
+    "back": "Cambiar respuestas",
+    "confirm": "Empezar con esta rutina",
+    "save": "Guardar cambios"
+  },
+  "library": {
+    "title": "Ejercicios",
+    "search": "Buscar ejercicio",
+    "all": "Todos",
+    "count_one": "{{count}} ejercicio",
+    "count_other": "{{count}} ejercicios",
+    "alternatives": "Alternativas",
+    "notAvailable": "No tienes este material",
+    "empty": "Ningún ejercicio coincide."
+  },
+  "groups": {
+    "chest": "Pecho",
+    "back": "Espalda",
+    "shoulders": "Hombro",
+    "legs": "Pierna",
+    "arms": "Brazos",
+    "core": "Core"
+  },
+  "levels": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado"
+  },
+  "muscles": {
+    "chest": "pecho",
+    "upper-chest": "pecho superior",
+    "triceps": "tríceps",
+    "front-delts": "deltoide anterior",
+    "side-delts": "deltoide lateral",
+    "rear-delts": "deltoide posterior",
+    "upper-back": "espalda alta",
+    "lats": "dorsal",
+    "biceps": "bíceps",
+    "forearms": "antebrazo",
+    "quads": "cuádriceps",
+    "glutes": "glúteo",
+    "hamstrings": "femoral",
+    "lower-back": "lumbar",
+    "calves": "gemelo",
+    "abs": "abdomen",
+    "core": "core"
   }
 }

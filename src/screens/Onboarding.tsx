@@ -1,0 +1,147 @@
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { getExercise } from '../data/catalog'
+import { saveProfile } from '../db/db'
+import { loc } from '../i18n'
+import { generateRoutine } from '../lib/routine'
+import type { Equipment, Goal, Level, Profile } from '../types'
+
+const GOALS: Goal[] = ['hypertrophy', 'strength', 'general']
+const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
+const EQUIPMENT: Equipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight']
+const DAYS = [2, 3, 4, 5, 6]
+
+type Answers = Omit<Profile, 'id' | 'createdAt' | 'updatedAt'>
+
+interface Props {
+  initial?: Profile
+  onDone: (p: Profile) => void
+  onCancel?: () => void
+}
+
+export function Onboarding({ initial, onDone, onCancel }: Props) {
+  const { t } = useTranslation()
+  const [a, setA] = useState<Partial<Answers>>(
+    initial ?? { equipment: [...EQUIPMENT] },
+  )
+  const [step, setStep] = useState<'questions' | 'preview'>('questions')
+  const complete = a.goal && a.daysPerWeek && a.level && a.equipment?.length
+  const routine = useMemo(() => (complete ? generateRoutine(a as Answers) : []), [a, complete])
+
+  const toggleEq = (eq: Equipment) => {
+    const cur = a.equipment ?? []
+    const next = cur.includes(eq) ? cur.filter((x) => x !== eq) : [...cur, eq]
+    setA({ ...a, equipment: next })
+  }
+
+  if (step === 'preview') {
+    return (
+      <main className="screen">
+        <header className="topbar">
+          <div>
+            <h1 className="h1">{t('onboarding.previewTitle')}</h1>
+            <p className="muted small">{t('onboarding.previewSubtitle', { count: routine.length })}</p>
+          </div>
+        </header>
+        {routine.map((day, i) => (
+          <section key={day.id} className="card">
+            <p className="eyebrow">{i + 1}</p>
+            <h2 className="h2">{loc(day.name)}</h2>
+            <ol className="ex-preview">
+              {day.slots.map((s) => (
+                <li key={s.exerciseId}>
+                  <span>{loc(getExercise(s.exerciseId).name)}</span>
+                  <span className="muted tabular">{s.sets}×{s.repMin}–{s.repMax}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        <p className="disclaimer">{t('settings.disclaimer')}</p>
+        <div className="thumb-zone">
+          <button type="button" className="btn btn-ghost" onClick={() => setStep('questions')}>{t('onboarding.back')}</button>
+          <button type="button" className="btn btn-primary btn-xl" onClick={async () => onDone(await saveProfile(a as Answers))}>
+            {initial ? t('onboarding.save') : t('onboarding.confirm')}
+          </button>
+        </div>
+      </main>
+    )
+  }
+
+  return (
+    <main className="screen">
+      <header className="topbar">
+        <div>
+          <h1 className="h1">{t('onboarding.title')}</h1>
+          <p className="muted small">{t('onboarding.subtitle')}</p>
+        </div>
+        {onCancel && <button type="button" className="btn btn-ghost btn-sm" onClick={onCancel}>✕</button>}
+      </header>
+
+      <Question title={t('onboarding.goal')}>
+        <div className="options">
+          {GOALS.map((g) => (
+            <Option key={g} on={a.goal === g} label={t(`onboarding.goals.${g}.label`)} hint={t(`onboarding.goals.${g}.hint`)} onClick={() => setA({ ...a, goal: g })} />
+          ))}
+        </div>
+      </Question>
+
+      <Question title={t('onboarding.days')}>
+        <div className="chips chips-days" role="radiogroup" aria-label={t('onboarding.days')}>
+          {DAYS.map((d) => (
+            <button key={d} type="button" role="radio" aria-checked={a.daysPerWeek === d}
+              className={`chip ${a.daysPerWeek === d ? 'is-on' : ''}`} onClick={() => setA({ ...a, daysPerWeek: d })}>
+              {d}
+            </button>
+          ))}
+        </div>
+      </Question>
+
+      <Question title={t('onboarding.equipment')} hint={t('onboarding.equipmentHint')}>
+        <div className="chips">
+          {EQUIPMENT.map((eq) => {
+            const on = a.equipment?.includes(eq) ?? false
+            return (
+              <button key={eq} type="button" aria-pressed={on} className={`chip ${on ? 'is-on' : ''}`} onClick={() => toggleEq(eq)}>
+                {on ? '✓ ' : ''}{t(`equipment.${eq}`)}
+              </button>
+            )
+          })}
+        </div>
+      </Question>
+
+      <Question title={t('onboarding.level')}>
+        <div className="options">
+          {LEVELS.map((l) => (
+            <Option key={l} on={a.level === l} label={t(`onboarding.levels.${l}.label`)} hint={t(`onboarding.levels.${l}.hint`)} onClick={() => setA({ ...a, level: l })} />
+          ))}
+        </div>
+      </Question>
+
+      <div className="thumb-zone">
+        <button type="button" className="btn btn-primary btn-xl" disabled={!complete} onClick={() => { setStep('preview'); window.scrollTo(0, 0) }}>
+          {t('onboarding.next')}
+        </button>
+      </div>
+    </main>
+  )
+}
+
+function Question({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <section className="question">
+      <h2 className="card-title">{title}</h2>
+      {hint && <p className="muted small">{hint}</p>}
+      {children}
+    </section>
+  )
+}
+
+function Option({ on, label, hint, onClick }: { on: boolean; label: string; hint: string; onClick: () => void }) {
+  return (
+    <button type="button" role="radio" aria-checked={on} className={`option ${on ? 'is-on' : ''}`} onClick={onClick}>
+      <span className="option-label">{label}</span>
+      <span className="option-hint">{hint}</span>
+    </button>
+  )
+}
