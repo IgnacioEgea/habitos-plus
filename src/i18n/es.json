@@ -110,13 +110,21 @@
     "subtitle": "Cuatro preguntas. Puedes cambiarlas cuando quieras en Ajustes.",
     "goal": "¿Qué buscas?",
     "goals": {
+      "hypertrophy": {
+        "label": "Músculo",
+        "hint": "Ganar volumen. Repeticiones medias."
+      },
       "strength": {
         "label": "Fuerza",
         "hint": "Mover más peso. Pocas repeticiones y descansos largos."
       },
-      "hypertrophy": {
-        "label": "Músculo",
-        "hint": "Ganar volumen. Repeticiones medias."
+      "fatLoss": {
+        "label": "Perder grasa",
+        "hint": "Conservar músculo con sesiones densas y descansos cortos. La dieta queda fuera de la app."
+      },
+      "endurance": {
+        "label": "Resistencia",
+        "hint": "Aguantar más repeticiones. Series largas y descansos cortos."
       },
       "general": {
         "label": "Forma general",

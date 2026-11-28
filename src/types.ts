@@ -4,7 +4,7 @@ export type Localized = Record<Locale, string>
 
 export type Equipment = 'barbell' | 'dumbbell' | 'machine' | 'cable' | 'bodyweight'
 export type Level = 'beginner' | 'intermediate' | 'advanced'
-export type Goal = 'strength' | 'hypertrophy' | 'general'
+export type Goal = 'strength' | 'hypertrophy' | 'fatLoss' | 'endurance' | 'general'
 export type Pattern =
   | 'horizontal-push' | 'vertical-push' | 'horizontal-pull' | 'vertical-pull'
   | 'squat' | 'hinge' | 'lunge' | 'knee-flexion' | 'knee-extension' | 'calf'

@@ -26,7 +26,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 ## How it works
 
 ### Routine generator
-Four onboarding questions (goal, days per week, equipment, level) produce a weekly routine. The function is deterministic, so the routine is derived from the profile rather than stored.
+Four onboarding questions (goal: muscle, strength, fat loss, endurance or general fitness; days per week; equipment; level) produce a weekly routine. The function is deterministic, so the routine is derived from the profile rather than stored.
 
 | Days | Split |
 | --- | --- |

@@ -5,7 +5,7 @@ import type { Equipment, Goal, Level } from '../types'
 
 const ALL: Equipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight']
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
-const GOALS: Goal[] = ['strength', 'hypertrophy', 'general']
+const GOALS: Goal[] = ['strength', 'hypertrophy', 'fatLoss', 'endurance', 'general']
 
 describe('exercise catalog', () => {
   it('has around 50+ exercises with unique ids', () => {
@@ -55,6 +55,14 @@ describe('generateRoutine', () => {
   it('is deterministic', () => {
     const p = { daysPerWeek: 4, level: 'intermediate' as const, goal: 'strength' as const, equipment: ALL }
     expect(generateRoutine(p)).toEqual(generateRoutine(p))
+  })
+
+  it('endurance uses the highest reps and shortest rests', () => {
+    const e = generateRoutine({ daysPerWeek: 3, level: 'intermediate', goal: 'endurance', equipment: ALL })[0].slots[0]
+    const f = generateRoutine({ daysPerWeek: 3, level: 'intermediate', goal: 'fatLoss', equipment: ALL })[0].slots[0]
+    const h = generateRoutine({ daysPerWeek: 3, level: 'intermediate', goal: 'hypertrophy', equipment: ALL })[0].slots[0]
+    expect(e.repMin).toBeGreaterThan(f.repMax - 1)
+    expect(f.restSec).toBeLessThan(h.restSec)
   })
 
   it('strength uses heavier prescriptions than general', () => {

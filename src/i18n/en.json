@@ -110,13 +110,21 @@
     "subtitle": "Four questions. You can change them any time in Settings.",
     "goal": "What are you after?",
     "goals": {
+      "hypertrophy": {
+        "label": "Muscle",
+        "hint": "Build size. Moderate reps."
+      },
       "strength": {
         "label": "Strength",
         "hint": "Lift heavier. Low reps and long rests."
       },
-      "hypertrophy": {
-        "label": "Muscle",
-        "hint": "Build size. Moderate reps."
+      "fatLoss": {
+        "label": "Lose fat",
+        "hint": "Keep your muscle with dense sessions and short rests. Diet is outside this app."
+      },
+      "endurance": {
+        "label": "Endurance",
+        "hint": "Last longer. High reps and short rests."
       },
       "general": {
         "label": "General fitness",

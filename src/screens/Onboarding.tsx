@@ -7,7 +7,7 @@ import { loc } from '../i18n'
 import { generateRoutine } from '../lib/routine'
 import type { Equipment, Goal, Level, Profile } from '../types'
 
-const GOALS: Goal[] = ['hypertrophy', 'strength', 'general']
+const GOALS: Goal[] = ['hypertrophy', 'strength', 'fatLoss', 'endurance', 'general']
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
 const EQUIPMENT: Equipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight']
 const DAYS = [2, 3, 4, 5, 6]

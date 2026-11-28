@@ -66,6 +66,19 @@ export const PRESCRIPTION: Record<Goal, Record<SlotRole, Omit<RoutineSlot, 'exer
     secondary: { sets: 3, repMin: 8, repMax: 12, restSec: 120 },
     accessory: { sets: 3, repMin: 12, repMax: 15, restSec: 60 },
   },
+  // Losing fat: keep lifting reasonably heavy to hold on to muscle, with shorter rests
+  // so sessions stay dense. Diet does the rest and is outside this app.
+  fatLoss: {
+    main: { sets: 3, repMin: 8, repMax: 12, restSec: 90 },
+    secondary: { sets: 3, repMin: 10, repMax: 12, restSec: 75 },
+    accessory: { sets: 3, repMin: 12, repMax: 15, restSec: 45 },
+  },
+  // Muscular endurance: high reps, short rests.
+  endurance: {
+    main: { sets: 3, repMin: 12, repMax: 15, restSec: 60 },
+    secondary: { sets: 3, repMin: 15, repMax: 20, restSec: 45 },
+    accessory: { sets: 2, repMin: 15, repMax: 20, restSec: 30 },
+  },
   general: {
     main: { sets: 3, repMin: 8, repMax: 12, restSec: 120 },
     secondary: { sets: 3, repMin: 10, repMax: 12, restSec: 90 },
