@@ -4,6 +4,7 @@
 
 A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whether your habits actually move your training.
 
+🔗 **Live app:** [habitos-plus.vercel.app](https://habitos-plus.vercel.app) (open the demo from the first screen)  
 📖 **Case study:** [English](docs/case-study.md) · [Español](docs/caso-de-estudio.md)
 
 ![Habits +](docs/img/hero-en.png)

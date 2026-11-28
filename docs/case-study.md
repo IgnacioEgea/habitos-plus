@@ -4,7 +4,7 @@
 
 ![Today, one exercise per screen, and the habits-and-performance analysis](img/hero-en.png)
 
-**Role:** product design, data science and front-end (solo project) · **When:** November 2026 · **Stack:** React, TypeScript, Vite, IndexedDB, PWA · **Status:** v1 complete, 108 automated tests, zero axe accessibility violations
+**Role:** product design, data science and front-end (solo project) · **When:** November 2026 · **Stack:** React, TypeScript, Vite, IndexedDB, PWA · **Live:** [habitos-plus.vercel.app](https://habitos-plus.vercel.app) · **Status:** v1 complete, 108 automated tests, zero axe accessibility violations
 
 ---
 

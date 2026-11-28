@@ -4,7 +4,7 @@
 
 ![Hoy, un ejercicio por pantalla y el análisis de hábitos y rendimiento](img/hero-es.png)
 
-**Rol:** diseño de producto, ciencia de datos y front-end (proyecto en solitario) · **Cuándo:** noviembre de 2026 · **Tecnología:** React, TypeScript, Vite, IndexedDB, PWA · **Estado:** v1 completa, 108 tests automáticos y 0 errores de accesibilidad en axe
+**Rol:** diseño de producto, ciencia de datos y front-end (proyecto en solitario) · **Cuándo:** noviembre de 2026 · **Tecnología:** React, TypeScript, Vite, IndexedDB, PWA · **En vivo:** [habitos-plus.vercel.app](https://habitos-plus.vercel.app) · **Estado:** v1 completa, 108 tests automáticos y 0 errores de accesibilidad en axe
 
 ---
 
