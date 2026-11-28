@@ -4,6 +4,10 @@
 
 A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whether your habits actually move your training.
 
+📖 **Case study:** [English](docs/case-study.md) · [Español](docs/caso-de-estudio.md)
+
+![Habits +](docs/img/hero-en.png)
+
 - **One-handed workout flow** – one exercise per screen, the next set pre-filled by a progression rule, one tap to log it, automatic rest timer, and a "machine busy" button that swaps to a linked alternative.
 - **10-second habit check-in** – sleep, caffeine, steps, mood and energy (1–5).
 - **Honest statistics** – habit ↔ performance relationships only appear after 21 check-in days and 12 matching workouts, always with a 95% confidence interval.
