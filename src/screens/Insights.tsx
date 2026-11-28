@@ -4,6 +4,7 @@ import { finishedSessions, getDb } from '../db/db'
 import { fmt } from '../lib/format'
 import { analyse, MIN_HABIT_DAYS, MIN_LINKED_SESSIONS, type HabitEffect, type InsightsResult } from '../lib/insights'
 import { ForestPlot } from '../components/ForestPlot'
+import { HelpTip } from '../components/HelpTip'
 
 const pct = (x: number) => fmt(Math.round(x * 1000) / 10)
 
@@ -54,7 +55,7 @@ export function Insights({ onBack }: { onBack: () => void }) {
       ) : (
         <section className="card effects">
           {res.effects.map((e) => <EffectRow key={e.key} e={e} domain={domain} />)}
-          <p className="muted tiny">{t('insights.axis')}</p>
+          <p className="muted small with-help">{t('glossary.terms.ci.title')}<HelpTip term="ci" /></p>
         </section>
       )}
 

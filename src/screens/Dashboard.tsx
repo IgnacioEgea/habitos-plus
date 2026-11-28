@@ -7,6 +7,7 @@ import { fmt } from '../lib/format'
 import { bestLifts, dayStreak, e1rmSeries, trackedExercises, weekStreak, weeklyVolume } from '../lib/stats'
 import type { HabitDay, Profile, Session, SetEntry } from '../types'
 import { ColumnChart, LineChart } from '../components/charts'
+import { HelpTip, type Term } from '../components/HelpTip'
 
 const shortDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
@@ -71,15 +72,15 @@ function Content({ sessions, sets, habits, profile }: { sessions: Session[]; set
   return (
     <>
       <section className="tiles">
-        <Tile label={t('dashboard.weekStreak')} value={t('dashboard.weekStreakUnit', { count: weekStreak(sessions, profile.daysPerWeek) })} hint={t('dashboard.weekStreakHint', { days: profile.daysPerWeek })} />
-        <Tile label={t('dashboard.dayStreak')} value={t('dashboard.dayStreakUnit', { count: dayStreak(habits.map((h) => h.date)) })} hint={t('dashboard.dayStreakHint')} />
+        <Tile help="streak" label={t('dashboard.weekStreak')} value={t('dashboard.weekStreakUnit', { count: weekStreak(sessions, profile.daysPerWeek) })} hint={t('dashboard.weekStreakHint', { days: profile.daysPerWeek })} />
+        <Tile help="checkin" label={t('dashboard.dayStreak')} value={t('dashboard.dayStreakUnit', { count: dayStreak(habits.map((h) => h.date)) })} hint={t('dashboard.dayStreakHint')} />
         <Tile label={t('dashboard.sessions')} value={String(sessions.length)} hint={t('dashboard.sessionsHint')} />
-        <Tile label={t('dashboard.prs')} value={String(recentPrs)} hint={t('dashboard.prsHint')} />
+        <Tile help="record" label={t('dashboard.prs')} value={String(recentPrs)} hint={t('dashboard.prsHint')} />
       </section>
 
       <section className="card">
         <div>
-          <h2 className="card-title">{t('dashboard.volume')}</h2>
+          <h2 className="card-title with-help">{t('dashboard.volume')}<HelpTip term="volume" /></h2>
           <p className="muted small">{t('dashboard.volumeSub')}</p>
         </div>
         <p className="readout tabular" aria-live="polite">
@@ -103,7 +104,7 @@ function Content({ sessions, sets, habits, profile }: { sessions: Session[]; set
 
       <section className="card">
         <div>
-          <h2 className="card-title">{t('dashboard.strength')}</h2>
+          <h2 className="card-title with-help">{t('dashboard.strength')}<HelpTip term="oneRm" /></h2>
           <p className="muted small">{t('dashboard.strengthSub')}</p>
         </div>
         {tracked.length === 0 ? (
@@ -159,10 +160,10 @@ function Content({ sessions, sets, habits, profile }: { sessions: Session[]; set
   )
 }
 
-function Tile({ label, value, hint }: { label: string; value: string; hint: string }) {
+function Tile({ label, value, hint, help }: { label: string; value: string; hint: string; help?: Term }) {
   return (
     <div className="stat">
-      <span className="muted small">{label}</span>
+      <span className="muted small with-help">{label}{help && <HelpTip term={help} />}</span>
       <span className="stat-value tabular">{value}</span>
       <span className="muted tiny">{hint}</span>
     </div>

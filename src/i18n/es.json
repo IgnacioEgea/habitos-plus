@@ -55,7 +55,13 @@
       "add-weight": "Completaste todas las series arriba del rango: sube peso.",
       "add-reps": "Mismo peso, intenta una repetición más.",
       "repeat": "Repite lo de la última vez."
-    }
+    },
+    "plan": "{{sets}} series de {{reps}} repeticiones",
+    "planRange": "{{sets}} series de {{min}}–{{max}} repeticiones",
+    "planBw": "{{sets}} series de {{reps}} repeticiones con tu peso corporal",
+    "planWith": "Con {{weight}} kg · tu rango: {{min}} a {{max}} repeticiones",
+    "planWithBw": "Tu rango: {{min}} a {{max}} repeticiones",
+    "thisSet": "Esta serie"
   },
   "rest": {
     "title": "Descanso",
@@ -296,5 +302,72 @@
     "decrease": "Bajar {{label}}",
     "increase": "Subir {{label}}",
     "chartKeys": "Usa las flechas izquierda y derecha para recorrer los datos."
+  },
+  "glossary": {
+    "help": "¿Qué es esto?",
+    "close": "Entendido",
+    "example": "Ejemplo",
+    "terms": {
+      "set": {
+        "title": "Serie",
+        "body": "Una tanda de repeticiones seguidas, sin parar. Al acabarla descansas y haces la siguiente.",
+        "example": "\"3 series de 10\" = haces 10, descansas, haces otras 10, descansas y haces 10 más."
+      },
+      "rep": {
+        "title": "Repetición (rep)",
+        "body": "Hacer el movimiento completo una vez: bajar y subir.",
+        "example": "En sentadilla, bajar y volver a ponerte de pie es 1 repetición."
+      },
+      "range": {
+        "title": "Rango de repeticiones",
+        "body": "Cuántas repeticiones buscas en cada serie. La app te propone un número concreto dentro del rango; si te sobran fuerzas, puedes hacer alguna más.",
+        "example": "Rango 6–10: si hoy haces 8, perfecto. Cuando llegues a 10 en todas las series, la app te subirá el peso."
+      },
+      "rest": {
+        "title": "Descanso",
+        "body": "El tiempo entre una serie y la siguiente para recuperar. Los ejercicios pesados necesitan más.",
+        "example": "Sentadilla: unos 2–3 min. Curl de bíceps: 1 min."
+      },
+      "weight": {
+        "title": "Peso",
+        "body": "Los kilos que mueves. Elige uno con el que hagas todas las repeticiones con buena técnica y te queden 1 o 2 en reserva.",
+        "example": "Si con 40 kg haces 10 repeticiones limpias y podrías hacer 1 o 2 más, es un buen peso."
+      },
+      "progression": {
+        "title": "Progresión",
+        "body": "La app sube poco a poco: primero repeticiones y, cuando completas el rango en todas las series, más peso.",
+        "example": "Semana 1: 50 kg × 8. Semana 3: 50 kg × 10. Semana 4: 52,5 kg × 6."
+      },
+      "volume": {
+        "title": "Volumen",
+        "body": "Una forma de medir cuánto trabajo has hecho: suma de peso × repeticiones de todas tus series.",
+        "example": "3 series de 10 con 50 kg = 1.500 kg de volumen."
+      },
+      "oneRm": {
+        "title": "1RM estimado",
+        "body": "El peso máximo que podrías levantar una sola vez. No hace falta probarlo: se estima a partir de tus series (fórmula de Epley).",
+        "example": "60 kg × 8 repeticiones ≈ 76 kg de 1RM."
+      },
+      "record": {
+        "title": "Récord",
+        "body": "Cuando tu 1RM estimado supera el de todas tus sesiones anteriores en ese ejercicio. La primera vez no cuenta como récord.",
+        "example": "Si tu mejor marca era ≈ 76 kg y hoy sale ≈ 78 kg, es récord."
+      },
+      "streak": {
+        "title": "Racha",
+        "body": "Semanas seguidas cumpliendo los días que te propusiste, o días seguidos haciendo el check-in. La semana en curso no te la rompe.",
+        "example": "Objetivo 4 días: si las 3 últimas semanas entrenaste 4 días, llevas 3 semanas de racha."
+      },
+      "checkin": {
+        "title": "Check-in",
+        "body": "Un registro rápido de cómo llegas al día. Sirve para ver después si tus hábitos influyen en tu rendimiento.",
+        "example": "Dormí 7,5 h, 1 café, ánimo 4, energía 3."
+      },
+      "ci": {
+        "title": "Intervalo de confianza",
+        "body": "El rango donde probablemente está el efecto real. Si incluye el 0, puede que no haya ninguna diferencia.",
+        "example": "+2,7 % (de +1,3 % a +4,1 %): casi seguro que hay efecto, de entre 1 y 4 %."
+      }
+    }
   }
 }

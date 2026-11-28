@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { HelpTip } from '../components/HelpTip'
 
 interface Props {
   seconds: number
@@ -37,7 +38,7 @@ export function Rest({ seconds, nextLabel, onDone }: Props) {
 
   return (
     <div className="rest" role="timer" aria-live="off">
-      <h1 className="eyebrow" tabIndex={-1} data-autofocus>{t('rest.title')}</h1>
+      <div className="with-help"><h1 className="eyebrow" tabIndex={-1} data-autofocus>{t('rest.title')}</h1><HelpTip term="rest" /></div>
       <div className="ring">
         <svg viewBox="0 0 280 280" aria-hidden>
           <circle cx="140" cy="140" r={r} className="ring-track" />

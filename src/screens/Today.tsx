@@ -5,6 +5,7 @@ import { lastFinishedSession } from '../db/db'
 import { loc } from '../i18n'
 import type { RoutineDay } from '../types'
 import { HabitCheckin } from '../components/HabitCheckin'
+import { HelpTip } from '../components/HelpTip'
 
 interface Props {
   routine: RoutineDay[]
@@ -55,12 +56,11 @@ export function Today({ routine, onStart, onSettings, onLibrary, onProgress }: P
         <section className="card card-hero">
           <p className="eyebrow">{t('today.workoutTitle')}</p>
           <h2 className="h2">{loc(day.name)}</h2>
-          <p className="muted">{t('today.exercises', { count: day.slots.length, sets: totalSets })}</p>
+          <p className="muted with-help">{t('today.exercises', { count: day.slots.length, sets: totalSets })}<HelpTip term="set" /></p>
           <ol className="ex-preview">
             {day.slots.map((s) => (
               <li key={s.exerciseId}>
-                <span>{loc(getExercise(s.exerciseId).name)}</span>
-                <span className="muted tabular">{s.sets}×{s.repMin}–{s.repMax}</span>
+                <span>{loc(getExercise(s.exerciseId).name)}<span className="ex-sub">{t('workout.planRange', { sets: s.sets, min: s.repMin, max: s.repMax })}</span></span>
               </li>
             ))}
           </ol>

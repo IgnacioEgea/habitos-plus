@@ -4,6 +4,7 @@ import { getDb, getHabitDay, saveHabitDay } from '../db/db'
 import type { HabitDay } from '../types'
 import { Stepper } from './Stepper'
 import { Scale } from './Scale'
+import { HelpTip } from './HelpTip'
 
 type Values = Pick<HabitDay, 'sleepHours' | 'caffeineCups' | 'steps' | 'mood' | 'energy'>
 
@@ -60,7 +61,7 @@ export function HabitCheckin() {
 
   return (
     <section className="card">
-      <h2 className="card-title">{t('habits.title')}</h2>
+      <h2 className="card-title with-help">{t('habits.title')}<HelpTip term="checkin" /></h2>
       <p className="muted small">{t('habits.subtitle')}</p>
               <Stepper label={t('habits.sleep')} value={v.sleepHours ?? 7} step={0.5} max={14}
           display={t('habits.sleepUnit', { value: v.sleepHours ?? 7 })} onChange={(x) => setV({ ...v, sleepHours: x })} />

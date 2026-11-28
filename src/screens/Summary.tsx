@@ -6,6 +6,7 @@ import { loc } from '../i18n'
 import { estimated1RM, volume } from '../lib/progression'
 import type { RoutineDay, Session, SetEntry } from '../types'
 import { fmt } from '../lib/format'
+import { HelpTip } from '../components/HelpTip'
 import { MIN_HABIT_DAYS } from '../lib/insights'
 
 
@@ -63,13 +64,13 @@ export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
       <header className="topbar"><h1 className="h1">{t('summary.title')}</h1></header>
 
       <section className="stats">
-        <div className="stat"><span className="stat-value tabular">{fmt(Math.round(volume(sets)))} kg</span><span className="muted small">{t('summary.volume')}</span></div>
+        <div className="stat"><span className="stat-value tabular">{fmt(Math.round(volume(sets)))} kg</span><span className="muted small with-help">{t('summary.volume')}<HelpTip term="volume" /></span></div>
         <div className="stat"><span className="stat-value tabular">{sets.length}</span><span className="muted small">{t('summary.sets')}</span></div>
         <div className="stat"><span className="stat-value tabular">{t('summary.minutes', { count: minutes })}</span><span className="muted small">{t('summary.duration')}</span></div>
       </section>
 
       <section className="card">
-        <h2 className="card-title">{t('summary.prs')}</h2>
+        <h2 className="card-title with-help">{t('summary.prs')}<HelpTip term="record" /></h2>
         {prs.length === 0 ? (
           <p className="muted">{t('summary.noPrs')}</p>
         ) : (

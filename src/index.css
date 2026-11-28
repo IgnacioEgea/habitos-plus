@@ -97,8 +97,9 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .stepper-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .stepper-value { font-size: 18px; font-weight: 700; text-align: center; flex: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stepper-lg { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; gap: 2px; }
-.stepper-lg .stepper-value { font-size: 40px; font-weight: 750; letter-spacing: -0.02em; }
-.stepper-lg .round-btn { width: 60px; height: 60px; font-size: 30px; }
+.stepper-lg .stepper-value { font-size: 34px; font-weight: 750; letter-spacing: -0.02em; padding: 2px 0 6px; }
+.stepper-lg .round-btn { width: auto; height: 56px; border-radius: 16px; font-size: 28px; }
+.stepper-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .scale { display: flex; flex-direction: column; gap: 6px; }
 .scale-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .scale-btn { min-height: 48px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); font-weight: 700; font-size: 17px; }
@@ -117,7 +118,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .set-dots .is-now { border-color: var(--accent); }
 .link-row { display: flex; justify-content: space-between; gap: 12px; }
 .technique { background: var(--surface); border-radius: 14px; padding: 12px 14px; font-size: 15px; color: #d6dbe0; }
-.controls { display: flex; flex-direction: column; gap: 12px; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* Rest */
 .rest { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; flex: 1; justify-content: center; width: 100%; }
@@ -232,3 +233,20 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .scale-btn.is-on, .chip.is-on, .option.is-on { outline: 3px solid Highlight; }
   .btn, .chip, .option, .scale-btn, .round-btn { border: 1px solid ButtonText; }
 }
+
+/* Help tips & plan */
+.help-tip { width: 32px; height: 32px; margin: -4px -6px -4px -2px; background: none; border: 0; display: inline-grid; place-items: center; vertical-align: middle; flex: none; }
+.help-tip span { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--muted); color: var(--muted); font-size: 13px; font-weight: 700; line-height: 19px; text-align: center; }
+.help-tip:hover span, .help-tip:focus-visible span { border-color: var(--accent); color: var(--accent); }
+.help-body { font-size: 17px; }
+.help-example { background: var(--surface-2); border-radius: 14px; padding: 12px 14px; color: #d6dbe0; }
+.with-help { display: inline-flex; align-items: center; gap: 4px; }
+.plan-card { background: var(--accent-soft); border: 1px solid #4a5a26; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.plan-big { font-size: 22px; font-weight: 750; color: var(--accent); letter-spacing: -0.01em; }
+.ex-preview li .ex-sub { display: block; color: var(--muted); font-size: 14px; }
+.set-row { display: flex; align-items: center; gap: 12px; }
+.exercise { gap: 6px !important; }
+.sheet .help-body { font-size: 17px; font-weight: 400; color: var(--text); }
+.stepper-lg .stepper-value-sm { font-size: 20px; white-space: normal; text-align: left; }
+.stepper-lg .stepper-value { text-align: left; }
+.plan-card { gap: 4px; }

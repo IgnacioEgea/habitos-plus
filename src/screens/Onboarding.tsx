@@ -51,8 +51,7 @@ export function Onboarding({ initial, onDone, onCancel }: Props) {
             <ol className="ex-preview">
               {day.slots.map((s) => (
                 <li key={s.exerciseId}>
-                  <span>{loc(getExercise(s.exerciseId).name)}</span>
-                  <span className="muted tabular">{s.sets}×{s.repMin}–{s.repMax}</span>
+                  <span>{loc(getExercise(s.exerciseId).name)}<span className="ex-sub">{t('workout.planRange', { sets: s.sets, min: s.repMin, max: s.repMax })}</span></span>
                 </li>
               ))}
             </ol>

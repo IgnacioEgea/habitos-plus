@@ -8,6 +8,7 @@ import type { Profile, RoutineDay, Session, SetEntry } from '../types'
 import { Stepper } from '../components/Stepper'
 import { Rest } from './Rest'
 import { Sheet } from '../components/Sheet'
+import { HelpTip } from '../components/HelpTip'
 import { fmt } from '../lib/format'
 import { useFocusHeading } from '../lib/useFocusHeading'
 
@@ -119,16 +120,31 @@ export function Workout({ session, day, profile, onFinish }: Props) {
         {exerciseId !== slot.exerciseId && (
           <p className="muted small">{t('workout.swappedFrom', { name: loc(getExercise(slot.exerciseId).name) })}</p>
         )}
-        <p className="eyebrow">{t('workout.setOf', { current: setIndex + 1, total: slot.sets })}</p>
-        <div className="set-dots" aria-hidden>
-          {Array.from({ length: slot.sets }, (_, i) => (
-            <span key={i} className={i < setIndex ? 'is-done' : i === setIndex ? 'is-now' : ''} />
-          ))}
+        <div className="plan-card">
+          <p className="plan-big">
+            {isBodyweight
+              ? t('workout.planBw', { sets: slot.sets, reps: target?.reps ?? slot.repMin })
+              : t('workout.plan', { sets: slot.sets, reps: target?.reps ?? slot.repMin })}
+            <HelpTip term="set" />
+          </p>
+          <p className="small muted with-help">
+            {isBodyweight
+              ? t('workout.planWithBw', { min: slot.repMin, max: slot.repMax })
+              : t('workout.planWith', { weight: fmt(target?.weightKg ?? weight), min: slot.repMin, max: slot.repMax })}
+            <HelpTip term="range" />
+          </p>
+          {target && setIndex === 0 && (
+            <p className="muted small with-help">{t(`workout.reason.${target.reason}`)}<HelpTip term="progression" /></p>
+          )}
         </div>
-        <p className="muted small">
-          {t('workout.target', { min: slot.repMin, max: slot.repMax })}
-          {target && setIndex === 0 ? ` · ${t(`workout.reason.${target.reason}`)}` : ''}
-        </p>
+        <div className="set-row">
+          <p className="eyebrow">{t('workout.setOf', { current: setIndex + 1, total: slot.sets })}</p>
+          <div className="set-dots" aria-hidden>
+            {Array.from({ length: slot.sets }, (_, i) => (
+              <span key={i} className={i < setIndex ? 'is-done' : i === setIndex ? 'is-now' : ''} />
+            ))}
+          </div>
+        </div>
         {prevSummary && <p className="muted small">{t('workout.previous', { summary: prevSummary })}</p>}
 
         <div className="link-row">
@@ -144,11 +160,11 @@ export function Workout({ session, day, profile, onFinish }: Props) {
 
       <section className="controls">
         {isBodyweight ? (
-          <div className="stepper stepper-lg"><span className="stepper-label">{t('workout.weight')}</span><p className="stepper-value">{t('workout.bodyweight')}</p></div>
+          <div className="stepper stepper-lg"><span className="stepper-label with-help">{t('workout.weight')}<HelpTip term="weight" /></span><p className="stepper-value stepper-value-sm">{t('workout.bodyweight')}</p></div>
         ) : (
-          <Stepper size="lg" label={t('workout.weight')} value={weight} step={ex.incrementKg} display={`${fmt(weight)} kg`} onChange={setWeight} />
+          <Stepper size="lg" label={t('workout.weight')} value={weight} step={ex.incrementKg} display={`${fmt(weight)} kg`} onChange={setWeight} help={<HelpTip term="weight" />} />
         )}
-        <Stepper size="lg" label={t('workout.reps')} value={reps} step={1} min={1} max={50} display={String(reps)} onChange={setReps} />
+        <Stepper size="lg" label={t('workout.reps')} value={reps} step={1} min={1} max={50} display={String(reps)} onChange={setReps} help={<HelpTip term="rep" />} />
       </section>
 
       <div className="thumb-zone">
