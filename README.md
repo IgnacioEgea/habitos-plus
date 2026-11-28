@@ -1,12 +1,13 @@
 # Hábitos + · Habits +
 
-> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes y siempre con su incertidumbre. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
+> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes (21 días) y siempre con su intervalo de confianza del 95 %. Incluye un modo demo con 12 semanas de datos sintéticos y efectos plantados: la app detecta el efecto del sueño (plantado +5 %, detectado +2,7 %, IC 1,3–4,1 %) y no se inventa efectos donde no los hay. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
 
 A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whether your habits actually move your training.
 
 - **One-handed workout flow** – one exercise per screen, the next set pre-filled by a progression rule, one tap to log it, automatic rest timer, and a "machine busy" button that swaps to a linked alternative.
 - **10-second habit check-in** – sleep, caffeine, steps, mood and energy (1–5).
-- **Honest statistics** – habit ↔ performance relationships only appear after enough days of data, with confidence intervals (coming in a later step).
+- **Honest statistics** – habit ↔ performance relationships only appear after 21 check-in days and 12 matching workouts, always with a 95% confidence interval.
+- **Demo mode** – one tap loads 12 weeks of synthetic data with known, planted effects, so you can see the full app and check that the statistics find what was planted.
 - **Local-first** – everything lives in IndexedDB on the device. Export/import a JSON backup at any time. No accounts, no tracking.
 - **Installable & offline** – a PWA with a service worker; works in the gym basement.
 - **Bilingual** – Spanish and English, following the phone's language by default.
@@ -20,7 +21,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 | A | PWA skeleton, i18n, data layer, Today → exercise → summary flow with a few exercises | ✅ |
 | B | Profile setup (goal, days, equipment, level), routine generator, 61-exercise library | ✅ |
 | C | Dashboard: weekly volume, estimated 1RM trend, streaks, records | ✅ |
-| D | Correlations with confidence intervals + 12-week demo mode with planted effects | ⏳ |
+| D | Habit ↔ performance analysis with confidence intervals + 12-week demo mode with planted effects | ✅ |
 
 ## How it works
 
@@ -57,6 +58,34 @@ A PR is an estimated 1RM (Epley) above every earlier session for that exercise. 
 - **Streaks**: weeks in a row hitting your weekly target (an unfinished current week never breaks it) and days in a row with a check-in.
 - Every chart has a table view, and the charts are hand-built SVG (no chart library) following thin-mark, single-axis rules.
 
+### Habits ↔ performance (the honest part)
+
+**Outcome.** For each exercise the app fits a straight line to log(estimated 1RM) over time, which is your own progress trend. A session's score is the average distance of its exercises from their trends (+3% = 3% stronger than expected that day). Detrending matters: without it, "later weeks" would look like "better habits" simply because you keep getting stronger.
+
+**Comparison.** Each habit becomes a yes/no split that reads in one line (slept more than 7 h; 2+ coffees; 8,000+ steps the day before; mood 4–5; energy 4–5). The app reports the difference in mean score with a **95% Welch t interval** (t distribution implemented in [`src/lib/tdist.ts`](src/lib/tdist.ts), no stats library).
+
+**Guardrails.**
+- Nothing is shown before **21 check-in days and 12 workouts with a same-day check-in**; until then the screen says exactly what's missing.
+- Each group needs at least 4 workouts, or the habit reads "too little data".
+- If the interval crosses 0 the app says "no clear difference". It never says "no effect".
+- The screen spells out that this is correlation, not causation, and that comparing 5 habits means one may show up by chance.
+
+### Demo mode: planted vs detected
+
+`generateDemo()` ([`src/lib/demo.ts`](src/lib/demo.ts)) builds 12 weeks of a 4-day Upper/Lower routine with a fixed seed (42), using the app's own routine generator and progression rule. Reps come from a hidden "true strength" that grows ~0.5%/week, multiplied by that day's form:
+
+| Habit | Planted | Detected by the app (95% CI) | Verdict |
+| --- | --- | --- | --- |
+| Sleep > 7 h | **+5%** | **+2.7%** (+1.3% to +4.1%) | ✅ effect found, size underestimated |
+| 2+ coffees | +1.5% | +0.7% (−0.9% to +2.3%) | ✅ "no clear difference": too small to detect in 12 weeks |
+| 8,000+ steps | 0 | −0.7% (−2.5% to +1.0%) | ✅ correctly not claimed |
+| Mood 4–5 | 0 | +0.3% (−1.3% to +1.9%) | ✅ correctly not claimed |
+| Energy 4–5 | 0 (but energy follows sleep) | −0.3% (−2.2% to +1.5%) | ✅ not claimed |
+
+*Numbers from the seeded run in `src/lib/insights.test.ts`; dates shift with the day you open the demo but the values don't.*
+
+**Why is the sleep effect underestimated?** The app can only see strength through whole reps at the prescribed weight, and the simulated lifter (like real ones) stops at most two reps past the target. On a great day part of the extra capacity stays in the tank and is never logged. Debugging the generator showed the session score captures about 70% of the true day-to-day form. The direction and significance are recovered and the size is conservative, which is the right way round for a tool that gives advice. A future "reps in reserve" input would close most of that gap.
+
 ### Data model
 IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date). Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
 
@@ -78,7 +107,7 @@ src/
   data/       exercises.json (catalog with linked alternatives), muscle groups
   db/         IndexedDB layer, export/import
   i18n/       es.json, en.json
-  lib/        routine generator, progression rule, metrics, dates
+  lib/        routine generator, progression, stats & insights, t distribution, demo data
   components/ stepper, 1–5 scale, habit check-in
-  screens/    Onboarding, Today, Workout, Rest, Summary, Library, Settings
+  screens/    Onboarding, Today, Workout, Rest, Summary, Dashboard, Insights, Library, Settings
 ```

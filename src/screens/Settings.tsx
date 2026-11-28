@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { exportAll, importAll } from '../db/db'
+import { exportAll, importAll, isDemoMode } from '../db/db'
+import { enterDemo, exitDemo } from '../lib/demoMode'
 import { LOCALES, currentLocale } from '../i18n'
 import { localDate } from '../lib/dates'
 
@@ -61,6 +62,13 @@ export function Settings({ onBack, onProfile }: { onBack: () => void; onProfile:
         <input ref={fileRef} type="file" accept="application/json,.json" hidden
           onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = '' }} />
         {msg && <p className="notice" role="status">{msg}</p>}
+      </section>
+
+      <section className="card">
+        <h2 className="card-title">{t('demo.settingsTitle')}</h2>
+        <p className="muted small">{t('demo.settingsHint')}</p>
+        <button type="button" className="btn btn-ghost" onClick={enterDemo}>{isDemoMode() ? t('demo.reload') : t('demo.enter')}</button>
+        {isDemoMode() && <button type="button" className="btn btn-ghost" onClick={exitDemo}>{t('demo.exit')}</button>}
       </section>
 
       <p className="disclaimer">{t('settings.disclaimer')}</p>

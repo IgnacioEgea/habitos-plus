@@ -226,5 +226,61 @@
     "colSet": "Set",
     "empty": "No workouts yet. Finish your first one and your progress shows up here.",
     "prKey": "Hollow dots are records: they beat every earlier session."
+  },
+  "insights": {
+    "title": "Habits and performance",
+    "intro": "We compare your workouts by how you came into them. Performance is how much stronger (or weaker) you were than your own progress line.",
+    "notReady": "There isn't enough data yet for honest conclusions.",
+    "needDays_one": "{{count}} more check-in day needed",
+    "needDays_other": "{{count}} more check-in days needed",
+    "needSessions_one": "{{count}} more workout with a same-day check-in needed",
+    "needSessions_other": "{{count}} more workouts with a same-day check-in needed",
+    "progress": "{{days}} of 21 days · {{sessions}} of 12 workouts",
+    "habit": {
+      "sleep": {
+        "yes": "More than 7 h of sleep",
+        "no": "7 h or less"
+      },
+      "caffeine": {
+        "yes": "2+ coffees",
+        "no": "0–1 coffees"
+      },
+      "steps": {
+        "yes": "8,000+ steps the day before",
+        "no": "under 8,000"
+      },
+      "mood": {
+        "yes": "Mood 4–5",
+        "no": "mood 1–3"
+      },
+      "energy": {
+        "yes": "Energy 4–5",
+        "no": "energy 1–3"
+      }
+    },
+    "vs": "vs {{no}}",
+    "positive": "You perform {{diff}}% better",
+    "negative": "You perform {{diff}}% worse",
+    "unclear": "No clear difference",
+    "tooFew": "Too little data in one group",
+    "ci": "95% confidence interval: {{low}}% to {{high}}%",
+    "n": "{{yes}} workouts vs {{no}}",
+    "tooFewDetail": "Each group needs at least 4 workouts ({{yes}} and {{no}} so far).",
+    "axis": "Performance difference",
+    "howTitle": "How to read this",
+    "how1": "The dot is the best estimate and the line is the range where the real effect probably lies (95%). If the line crosses 0, we can't tell it apart from chance.",
+    "how2": "It's a relationship, not proof of cause: sleeping more might coincide with less stressful days, for example.",
+    "how3": "We compare 5 habits at once, so now and then one may show up by chance.",
+    "how4": "Only loaded sets count. Since you usually stop at the target reps, a great day only partly shows: real effects may be somewhat larger.",
+    "open": "See habits and performance"
+  },
+  "demo": {
+    "banner": "Demo mode: made-up data",
+    "exit": "Exit",
+    "settingsTitle": "Demo mode",
+    "settingsHint": "12 weeks of synthetic data with known effects (sleeping over 7 h ≈ +5%, slight caffeine, steps none) to see the full app. Stored separately: your data isn't touched.",
+    "enter": "Open the demo",
+    "reload": "Regenerate the demo",
+    "onboarding": "Just looking around? Open the demo with 12 weeks of data"
   }
 }

@@ -14,7 +14,7 @@ const shortDate = (iso: string) => {
 }
 const r1 = (n: number) => fmt(Math.round(n * 10) / 10)
 
-export function Dashboard({ profile, onBack }: { profile: Profile; onBack: () => void }) {
+export function Dashboard({ profile, onBack, onInsights }: { profile: Profile; onBack: () => void; onInsights: () => void }) {
   const { t } = useTranslation()
   const [data, setData] = useState<{ sessions: Session[]; sets: SetEntry[]; habits: HabitDay[] } | null>(null)
 
@@ -37,6 +37,7 @@ export function Dashboard({ profile, onBack }: { profile: Profile; onBack: () =>
         <h1 className="h2">{t('dashboard.title')}</h1>
         <span />
       </header>
+      <button type="button" className="btn btn-secondary" onClick={onInsights}>{t('insights.open')} →</button>
       {data.sessions.length === 0 ? (
         <section className="card"><p className="muted">{t('dashboard.empty')}</p></section>
       ) : (

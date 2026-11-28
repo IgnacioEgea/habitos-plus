@@ -1,0 +1,15 @@
+import { clearAll, importAll, setDemoMode } from '../db/db'
+import { generateDemo } from './demo'
+
+/** Switch to the demo database, (re)fill it and reload the app. */
+export async function enterDemo(): Promise<void> {
+  setDemoMode(true)
+  await clearAll()
+  await importAll(generateDemo())
+  location.reload()
+}
+
+export function exitDemo(): void {
+  setDemoMode(false)
+  location.reload()
+}

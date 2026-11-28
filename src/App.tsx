@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { finishSession, getProfile, startSession } from './db/db'
+import { finishSession, getProfile, isDemoMode, startSession } from './db/db'
+import { exitDemo } from './lib/demoMode'
+import { useTranslation } from 'react-i18next'
 import { generateRoutine } from './lib/routine'
 import type { Profile, RoutineDay, Session } from './types'
 import { Today } from './screens/Today'
@@ -9,6 +11,7 @@ import { Settings } from './screens/Settings'
 import { Onboarding } from './screens/Onboarding'
 import { Library } from './screens/Library'
 import { Dashboard } from './screens/Dashboard'
+import { Insights } from './screens/Insights'
 
 type Screen =
   | { name: 'today' }
@@ -18,8 +21,26 @@ type Screen =
   | { name: 'profile' }
   | { name: 'library' }
   | { name: 'dashboard' }
+  | { name: 'insights'; from: 'dashboard' | 'summary' | 'today' }
 
 export default function App() {
+  const { t } = useTranslation()
+  const demo = isDemoMode()
+  const view = <Screens />
+  return (
+    <>
+      {demo && (
+        <div className="demo-banner" role="status">
+          {t('demo.banner')}
+          <button type="button" onClick={exitDemo}>{t('demo.exit')}</button>
+        </div>
+      )}
+      {view}
+    </>
+  )
+}
+
+function Screens() {
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
   const [screen, setScreen] = useState<Screen>({ name: 'today' })
   const routine = useMemo(() => (profile ? generateRoutine(profile) : []), [profile])
@@ -55,7 +76,7 @@ export default function App() {
         />
       )
     case 'summary':
-      return <Summary sessionId={screen.sessionId} routine={routine} onHome={() => go({ name: 'today' })} />
+      return <Summary sessionId={screen.sessionId} routine={routine} onHome={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'today' })} />
     case 'settings':
       return <Settings onBack={() => go({ name: 'today' })} onProfile={() => go({ name: 'profile' })} />
     case 'profile':
@@ -67,7 +88,9 @@ export default function App() {
         />
       )
     case 'dashboard':
-      return <Dashboard profile={profile} onBack={() => go({ name: 'today' })} />
+      return <Dashboard profile={profile} onBack={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'dashboard' })} />
+    case 'insights':
+      return <Insights onBack={() => go({ name: screen.from === 'dashboard' ? 'dashboard' : 'today' })} />
     case 'library':
       return <Library profile={profile} onBack={() => go({ name: 'today' })} />
   }

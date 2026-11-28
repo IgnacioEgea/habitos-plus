@@ -6,14 +6,14 @@ import { loc } from '../i18n'
 import { estimated1RM, volume } from '../lib/progression'
 import type { RoutineDay, Session, SetEntry } from '../types'
 import { fmt } from '../lib/format'
+import { MIN_HABIT_DAYS } from '../lib/insights'
 
-/** Check-in days needed before showing habit ↔ performance relationships. */
-export const MIN_HABIT_DAYS = 21
 
 interface Props {
   sessionId: string
   routine: RoutineDay[]
   onHome: () => void
+  onInsights: () => void
 }
 
 interface Pr {
@@ -21,7 +21,7 @@ interface Pr {
   e1rm: number
 }
 
-export function Summary({ sessionId, routine, onHome }: Props) {
+export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
   const { t } = useTranslation()
   const [session, setSession] = useState<Session>()
   const [sets, setSets] = useState<SetEntry[]>([])
@@ -99,7 +99,7 @@ export function Summary({ sessionId, routine, onHome }: Props) {
             <p className="muted">{t('summary.needMoreData', { count: missing })}</p>
           </>
         ) : (
-          <p className="muted">{t('summary.insightsSoon')}</p>
+          <button type="button" className="btn btn-secondary" onClick={onInsights}>{t('insights.open')} →</button>
         )}
       </section>
 

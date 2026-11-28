@@ -203,3 +203,23 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .data-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
 .best-row { flex-direction: column; gap: 2px !important; }
 .key-pr { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+
+/* Insights */
+.effects { gap: 22px; }
+.effect { display: flex; flex-direction: column; gap: 4px; }
+.effect + .effect { border-top: 1px solid var(--line); padding-top: 18px; }
+.effect-title { font-weight: 650; }
+.effect-verdict { font-size: 17px; color: var(--muted); }
+.effect-verdict.is-strong { color: var(--text); font-weight: 700; }
+.chart .zero { stroke: var(--muted); stroke-width: 1.5; }
+.chart .fp-ci { stroke-width: 2; stroke-linecap: round; }
+.chart .fp-strong .fp-ci { stroke: var(--accent); }
+.chart .fp-strong .fp-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.chart .fp-weak .fp-ci { stroke: var(--muted); }
+.chart .fp-weak .fp-dot { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.how-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: #d6dbe0; font-size: 15px; }
+
+/* Demo banner */
+.demo-banner { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 10px;
+  background: #2b2410; color: #ffd98a; font-size: 14px; font-weight: 600; padding: calc(env(safe-area-inset-top) + 6px) 12px 6px; }
+.demo-banner button { background: none; border: 1px solid #6b5a2a; border-radius: 999px; padding: 4px 12px; min-height: 32px; color: inherit; font-weight: 700; }

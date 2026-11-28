@@ -226,5 +226,61 @@
     "colSet": "Serie",
     "empty": "Aún no hay entrenos. Cuando termines el primero, aquí verás tu progreso.",
     "prKey": "Los puntos huecos son récords: superan todas las sesiones anteriores."
+  },
+  "insights": {
+    "title": "Hábitos y rendimiento",
+    "intro": "Comparamos tus entrenos según cómo llegaste a ellos. El rendimiento es cuánto más (o menos) fuerte estuviste que tu propia línea de progreso.",
+    "notReady": "Todavía no hay datos suficientes para sacar conclusiones honestas.",
+    "needDays_one": "Falta {{count}} día de check-in",
+    "needDays_other": "Faltan {{count}} días de check-in",
+    "needSessions_one": "Falta {{count}} entreno con check-in ese día",
+    "needSessions_other": "Faltan {{count}} entrenos con check-in ese día",
+    "progress": "{{days}} de 21 días · {{sessions}} de 12 entrenos",
+    "habit": {
+      "sleep": {
+        "yes": "Más de 7 h de sueño",
+        "no": "7 h o menos"
+      },
+      "caffeine": {
+        "yes": "2 cafés o más",
+        "no": "0–1 cafés"
+      },
+      "steps": {
+        "yes": "8.000+ pasos el día antes",
+        "no": "menos de 8.000"
+      },
+      "mood": {
+        "yes": "Ánimo 4–5",
+        "no": "ánimo 1–3"
+      },
+      "energy": {
+        "yes": "Energía 4–5",
+        "no": "energía 1–3"
+      }
+    },
+    "vs": "frente a {{no}}",
+    "positive": "Rindes un {{diff}} % más",
+    "negative": "Rindes un {{diff}} % menos",
+    "unclear": "Sin diferencia clara",
+    "tooFew": "Pocos datos en algún grupo",
+    "ci": "Intervalo de confianza 95 %: {{low}} % a {{high}} %",
+    "n": "{{yes}} entrenos frente a {{no}}",
+    "tooFewDetail": "Hacen falta al menos 4 entrenos en cada grupo ({{yes}} y {{no}} ahora).",
+    "axis": "Diferencia de rendimiento",
+    "howTitle": "Cómo leer esto",
+    "how1": "El punto es la mejor estimación y la línea, el rango donde probablemente está el efecto real (95 %). Si la línea cruza el 0, no podemos distinguirlo del azar.",
+    "how2": "Es una relación, no una prueba de causa: dormir más puede coincidir con días menos estresantes, por ejemplo.",
+    "how3": "Comparamos 5 hábitos a la vez, así que de vez en cuando alguno puede salir por casualidad.",
+    "how4": "Solo cuentan las series con peso. Como sueles parar en las repeticiones objetivo, un día muy bueno se ve solo en parte: los efectos reales pueden ser algo mayores.",
+    "open": "Ver hábitos y rendimiento"
+  },
+  "demo": {
+    "banner": "Modo demo: datos inventados",
+    "exit": "Salir",
+    "settingsTitle": "Modo demo",
+    "settingsHint": "12 semanas de datos sintéticos con efectos conocidos (dormir más de 7 h ≈ +5 %, cafeína leve, pasos nada) para ver la app completa. Se guarda aparte: no toca tus datos.",
+    "enter": "Ver la demo",
+    "reload": "Regenerar la demo",
+    "onboarding": "¿Solo quieres echar un vistazo? Ver la demo con 12 semanas de datos"
   }
 }

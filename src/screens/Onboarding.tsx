@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getExercise } from '../data/catalog'
 import { saveProfile } from '../db/db'
+import { enterDemo } from '../lib/demoMode'
 import { loc } from '../i18n'
 import { generateRoutine } from '../lib/routine'
 import type { Equipment, Goal, Level, Profile } from '../types'
@@ -77,6 +78,8 @@ export function Onboarding({ initial, onDone, onCancel }: Props) {
         </div>
         {onCancel && <button type="button" className="btn btn-ghost btn-sm" onClick={onCancel}>✕</button>}
       </header>
+
+      {!initial && <button type="button" className="link-btn" onClick={enterDemo}>{t('demo.onboarding')} →</button>}
 
       <Question title={t('onboarding.goal')}>
         <div className="options">

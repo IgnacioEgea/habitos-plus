@@ -3,7 +3,24 @@ import type { BaseRecord, HabitDay, Profile, Session, SetEntry } from '../types'
 import { localDate, nowIso } from '../lib/dates'
 
 export const DB_NAME = 'habitos-plus'
+export const DEMO_DB_NAME = 'habitos-plus-demo'
 export const SCHEMA_VERSION = 1
+const MODE_KEY = 'habitos-mode'
+
+/**
+ * Demo data lives in its own database so it can never mix with real records.
+ * The flag sits in localStorage; switching mode reloads the app.
+ */
+export function isDemoMode(): boolean {
+  try { return globalThis.localStorage?.getItem(MODE_KEY) === 'demo' } catch { return false }
+}
+export function setDemoMode(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(MODE_KEY, 'demo')
+    else localStorage.removeItem(MODE_KEY)
+  } catch { /* private mode: demo stays off */ }
+  dbPromise = null
+}
 
 interface HabitosDB extends DBSchema {
   profile: { key: string; value: Profile }
@@ -18,7 +35,7 @@ const STORES: StoreName[] = ['profile', 'sessions', 'sets', 'habits']
 let dbPromise: Promise<IDBPDatabase<HabitosDB>> | null = null
 
 export function getDb(): Promise<IDBPDatabase<HabitosDB>> {
-  dbPromise ??= openDB<HabitosDB>(DB_NAME, SCHEMA_VERSION, {
+  dbPromise ??= openDB<HabitosDB>(isDemoMode() ? DEMO_DB_NAME : DB_NAME, SCHEMA_VERSION, {
     upgrade(db) {
       db.createObjectStore('profile', { keyPath: 'id' })
       const sessions = db.createObjectStore('sessions', { keyPath: 'id' })
@@ -31,6 +48,14 @@ export function getDb(): Promise<IDBPDatabase<HabitosDB>> {
     },
   })
   return dbPromise
+}
+
+/** Wipe the current database's records (used to reload the demo). */
+export async function clearAll(): Promise<void> {
+  const db = await getDb()
+  const tx = db.transaction(STORES, 'readwrite')
+  await Promise.all(STORES.map((n) => tx.objectStore(n).clear()))
+  await tx.done
 }
 
 /** Test helper: forget the cached connection. */
