@@ -11,7 +11,10 @@
     "start": "Start",
     "settings": "Settings",
     "library": "Exercises",
-    "progress": "Progress"
+    "progress": "Progress",
+    "greeting_morning_name": "Good morning, {{name}}",
+    "greeting_afternoon_name": "Good afternoon, {{name}}",
+    "greeting_evening_name": "Good evening, {{name}}"
   },
   "habits": {
     "title": "Today's check-in",
@@ -99,8 +102,8 @@
     "importNewer": "This backup is from a newer version of the app. Update before importing it.",
     "back": "Back",
     "disclaimer": "Habits + is a tracking tool. It doesn't replace advice from a doctor, physiotherapist or qualified coach.",
-    "profile": "My profile and routine",
-    "editProfile": "Change goal, days or equipment"
+    "profile": "My profile",
+    "editProfile": "Edit profile and routine"
   },
   "offline": {
     "ready": "Ready to use offline"
@@ -162,7 +165,13 @@
     "previewSubtitle_other": "{{count}} training days, in rotation: miss a day and you simply pick up where you left off.",
     "back": "Change answers",
     "confirm": "Start with this routine",
-    "save": "Save changes"
+    "save": "Save changes",
+    "aboutTitle": "First, about you",
+    "aboutEditTitle": "Your details",
+    "aboutSubtitle": "Used to estimate calories and check whether you will reach your goals. Then four questions about your training.",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "prev": "Back"
   },
   "library": {
     "title": "Exercises",
@@ -369,5 +378,42 @@
         "example": "+2.7% (+1.3% to +4.1%): almost certainly an effect, of between 1 and 4%."
       }
     }
+  },
+  "about": {
+    "name": "Name",
+    "age": "Age",
+    "ageUnit": "yrs",
+    "ageValue_one": "{{count}} year",
+    "ageValue_other": "{{count}} years",
+    "height": "Height",
+    "weight": "Weight",
+    "range": "Between {{min}} and {{max}}",
+    "sex": "Sex (optional)",
+    "sexHint": "It only changes the calorie formula. If you prefer not to say, we use an average.",
+    "sexes": {
+      "female": "Female",
+      "male": "Male",
+      "none": "Prefer not to say"
+    },
+    "privacy": "Everything stays on this device. No accounts, no servers."
+  },
+  "profiles": {
+    "whoTitle": "Who's training?",
+    "whoSubtitle": "Each person has their own routine, logs and stats.",
+    "unnamed": "No name",
+    "last": "Last used",
+    "add": "Add a person",
+    "slots_one": "{{count}} spot left",
+    "slots_other": "{{count}} spots left",
+    "privacy": "Each person's data is kept apart and never leaves the device.",
+    "title": "People on this device",
+    "hint": "Up to {{max}} people, for example if you share a phone or tablet.",
+    "you": "you",
+    "switch": "Switch person",
+    "notYou": "Not {{name}}? Switch",
+    "delete": "Delete {{name}} and their data",
+    "deleteConfirm": "{{name}}'s routine, workouts and check-ins will be deleted for good. Export a copy first if you want to keep them.",
+    "keep": "Keep",
+    "deleteYes": "Yes, delete"
   }
 }

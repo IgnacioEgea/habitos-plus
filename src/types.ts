@@ -49,7 +49,20 @@ export interface RoutineDay {
   slots: RoutineSlot[]
 }
 
-export interface Profile extends BaseRecord {
+export type Sex = 'male' | 'female'
+
+/** Personal details. Optional in the type because profiles from before v1.1 lack them. */
+export interface PersonalInfo {
+  name?: string
+  /** Stored instead of age so the age stays right as years pass. */
+  birthYear?: number
+  heightCm?: number
+  weightKg?: number
+  /** Only used for calorie estimates; left out means "prefer not to say". */
+  sex?: Sex
+}
+
+export interface Profile extends BaseRecord, PersonalInfo {
   goal: Goal
   daysPerWeek: number
   equipment: Equipment[]

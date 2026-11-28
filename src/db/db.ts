@@ -1,10 +1,13 @@
-import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import { openDB, type IDBPDatabase } from 'idb'
 import type { BaseRecord, HabitDay, Profile, Session, SetEntry } from '../types'
 import { localDate, nowIso } from '../lib/dates'
+import { activeProfile } from './profiles'
+import { SCHEMA_VERSION, STORES, upgradeSchema, type HabitosDB } from './schema'
+
+export { SCHEMA_VERSION } from './schema'
 
 export const DB_NAME = 'habitos-plus'
 export const DEMO_DB_NAME = 'habitos-plus-demo'
-export const SCHEMA_VERSION = 1
 const MODE_KEY = 'habitos-mode'
 
 /**
@@ -22,30 +25,18 @@ export function setDemoMode(on: boolean): void {
   dbPromise = null
 }
 
-interface HabitosDB extends DBSchema {
-  profile: { key: string; value: Profile }
-  sessions: { key: string; value: Session; indexes: { byStartedAt: string } }
-  sets: { key: string; value: SetEntry; indexes: { bySession: string; byExercise: string } }
-  habits: { key: string; value: HabitDay; indexes: { byDate: string } }
-}
-
-type StoreName = 'profile' | 'sessions' | 'sets' | 'habits'
-const STORES: StoreName[] = ['profile', 'sessions', 'sets', 'habits']
-
 let dbPromise: Promise<IDBPDatabase<HabitosDB>> | null = null
 
+/** Demo data, or the active person's own database. */
+export function currentDbName(): string {
+  return isDemoMode() ? DEMO_DB_NAME : activeProfile()?.dbName ?? DB_NAME
+}
+
 export function getDb(): Promise<IDBPDatabase<HabitosDB>> {
-  dbPromise ??= openDB<HabitosDB>(isDemoMode() ? DEMO_DB_NAME : DB_NAME, SCHEMA_VERSION, {
-    upgrade(db) {
-      db.createObjectStore('profile', { keyPath: 'id' })
-      const sessions = db.createObjectStore('sessions', { keyPath: 'id' })
-      sessions.createIndex('byStartedAt', 'startedAt')
-      const sets = db.createObjectStore('sets', { keyPath: 'id' })
-      sets.createIndex('bySession', 'sessionId')
-      sets.createIndex('byExercise', 'exerciseId')
-      const habits = db.createObjectStore('habits', { keyPath: 'id' })
-      habits.createIndex('byDate', 'date', { unique: true })
-    },
+  dbPromise ??= openDB<HabitosDB>(currentDbName(), SCHEMA_VERSION, {
+    upgrade: upgradeSchema,
+    // Another tab wants to delete or upgrade this database: let it.
+    blocking() { void resetDbConnection() },
   })
   return dbPromise
 }
@@ -58,9 +49,11 @@ export async function clearAll(): Promise<void> {
   await tx.done
 }
 
-/** Test helper: forget the cached connection. */
-export function resetDbConnection(): void {
+/** Forget the cached connection (after switching person, and in tests). */
+export async function resetDbConnection(): Promise<void> {
+  const open = dbPromise
   dbPromise = null
+  try { (await open)?.close() } catch { /* never opened */ }
 }
 
 export function newRecord(): BaseRecord {

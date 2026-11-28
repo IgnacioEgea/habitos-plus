@@ -54,7 +54,7 @@ export function generateDemo(today = new Date(), seed = DEMO_SEED): ExportFile {
   const stamp = (d: Date) => d.toISOString()
   const rec = (d: Date) => ({ id: r.uuid(), createdAt: stamp(d), updatedAt: stamp(d) })
 
-  const profile: Profile = { ...rec(start), goal: 'hypertrophy', daysPerWeek: 4, level: 'intermediate', equipment: ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'] }
+  const profile: Profile = { ...rec(start), name: 'Alex', birthYear: today.getFullYear() - 29, heightCm: 178, weightKg: 78, sex: 'male', goal: 'hypertrophy', daysPerWeek: 4, level: 'intermediate', equipment: ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'] }
   const routine = generateRoutine(profile)
   const sessions: Session[] = [], sets: SetEntry[] = [], habits: HabitDay[] = []
   const lastSets = new Map<string, SetEntry[]>()

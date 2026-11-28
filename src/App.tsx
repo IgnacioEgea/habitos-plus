@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { finishSession, getProfile, isDemoMode, startSession } from './db/db'
+import { finishSession, getProfile, isDemoMode, resetDbConnection, saveProfile, startSession } from './db/db'
+import {
+  activeProfile, addProfileEntry, bootstrapProfiles, listProfiles, pickedThisSession,
+  removeProfileEntry, renameProfileEntry, setActiveProfile, type ProfileEntry,
+} from './db/profiles'
+import { WhoTrains } from './screens/WhoTrains'
 import { exitDemo } from './lib/demoMode'
 import { useTranslation } from 'react-i18next'
 import { useFocusHeading } from './lib/useFocusHeading'
@@ -27,7 +32,7 @@ type Screen =
 export default function App() {
   const { t } = useTranslation()
   const demo = isDemoMode()
-  const view = <Screens />
+  const view = demo ? <Screens key="demo" /> : <People />
   return (
     <>
       {demo && (
@@ -41,7 +46,94 @@ export default function App() {
   )
 }
 
-function Screens() {
+export interface PeopleApi {
+  entries: ProfileEntry[]
+  activeId: string
+  onSwitch: () => void
+  onAdd: () => void
+  onDelete: () => Promise<void>
+}
+
+type PeopleMode = { name: 'app' } | { name: 'pick'; canGoBack: boolean } | { name: 'add'; from: 'app' | 'pick' }
+
+/** Chooses whose database is open; everything below it works on one person. */
+function People() {
+  const [entries, setEntries] = useState<ProfileEntry[] | null>(null)
+  const [activeId, setActiveId] = useState<string | undefined>()
+  const [mode, setModeRaw] = useState<PeopleMode>({ name: 'app' })
+  const setMode = (m: PeopleMode) => { setModeRaw(m); window.scrollTo(0, 0) }
+  useFocusHeading([mode.name])
+
+  const refresh = () => {
+    const list = listProfiles()
+    setEntries(list)
+    setActiveId(activeProfile()?.id)
+    return list
+  }
+
+  useEffect(() => {
+    bootstrapProfiles().then(() => {
+      const list = refresh()
+      if (list.length > 1 && !pickedThisSession()) setModeRaw({ name: 'pick', canGoBack: false })
+    })
+  }, [])
+
+  const switchTo = async (id: string) => {
+    setActiveProfile(id)
+    await resetDbConnection()
+    refresh()
+    setMode({ name: 'app' })
+  }
+
+  if (entries === null) return <main className="screen" aria-busy />
+
+  if (entries.length === 0 || mode.name === 'add') {
+    const cancel = mode.name === 'add' ? () => setMode(mode.from === 'pick' ? { name: 'pick', canGoBack: false } : { name: 'app' }) : undefined
+    return (
+      <Onboarding
+        key={`new-${entries.length}`}
+        hideDemo={entries.length > 0}
+        onCancel={cancel}
+        save={async (answers) => {
+          const entry = addProfileEntry(answers.name?.trim() ?? '')
+          setActiveProfile(entry.id)
+          await resetDbConnection()
+          return saveProfile(answers)
+        }}
+        onDone={() => { refresh(); setMode({ name: 'app' }) }}
+      />
+    )
+  }
+
+  if (mode.name === 'pick') {
+    return (
+      <WhoTrains
+        profiles={entries}
+        activeId={activeId}
+        onPick={switchTo}
+        onAdd={() => setMode({ name: 'add', from: 'pick' })}
+        onBack={mode.canGoBack ? () => setMode({ name: 'app' }) : undefined}
+      />
+    )
+  }
+
+  const api: PeopleApi = {
+    entries,
+    activeId: activeId ?? entries[0].id,
+    onSwitch: () => setMode({ name: 'pick', canGoBack: true }),
+    onAdd: () => setMode({ name: 'add', from: 'app' }),
+    onDelete: async () => {
+      await resetDbConnection()
+      await removeProfileEntry(activeId ?? entries[0].id)
+      const rest = refresh()
+      if (rest.length === 1) await switchTo(rest[0].id)
+      else if (rest.length > 1) setMode({ name: 'pick', canGoBack: false })
+    },
+  }
+  return <Screens key={api.activeId} people={api} />
+}
+
+function Screens({ people }: { people?: PeopleApi }) {
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
   const [screen, setScreen] = useState<Screen>({ name: 'today' })
   const routine = useMemo(() => (profile ? generateRoutine(profile) : []), [profile])
@@ -51,13 +143,23 @@ function Screens() {
   useFocusHeading([screen, profile === null])
 
   if (profile === undefined) return <main className="screen" aria-busy />
-  if (profile === null) return <Onboarding onDone={(p) => { setProfile(p); go({ name: 'today' }) }} />
+  const saved = (p: Profile) => {
+    setProfile(p)
+    if (people && p.name) renameProfileEntry(people.activeId, p.name)
+    go({ name: 'today' })
+  }
+  if (profile === null) return <Onboarding onDone={saved} />
+  // Profiles from before names existed: ask for the personal details once.
+  if (!profile.name) return <Onboarding initial={profile} onDone={saved} />
+  const multi = people && people.entries.length > 1 ? people : undefined
 
   switch (screen.name) {
     case 'today':
       return (
         <Today
           routine={routine}
+          name={profile.name}
+          onSwitchPerson={multi?.onSwitch}
           onSettings={() => go({ name: 'settings' })}
           onLibrary={() => go({ name: 'library' })}
           onProgress={() => go({ name: 'dashboard' })}
@@ -80,13 +182,13 @@ function Screens() {
     case 'summary':
       return <Summary sessionId={screen.sessionId} routine={routine} onHome={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'today' })} />
     case 'settings':
-      return <Settings onBack={() => go({ name: 'today' })} onProfile={() => go({ name: 'profile' })} />
+      return <Settings people={people} profile={profile} onBack={() => go({ name: 'today' })} onProfile={() => go({ name: 'profile' })} />
     case 'profile':
       return (
         <Onboarding
           initial={profile}
           onCancel={() => go({ name: 'settings' })}
-          onDone={(p) => { setProfile(p); go({ name: 'today' }) }}
+          onDone={saved}
         />
       )
     case 'dashboard':

@@ -13,6 +13,9 @@ interface Props {
   onSettings: () => void
   onLibrary: () => void
   onProgress: () => void
+  name?: string
+  /** Present only when the device has more than one person. */
+  onSwitchPerson?: () => void
 }
 
 function greetingKey(h = new Date().getHours()) {
@@ -21,7 +24,7 @@ function greetingKey(h = new Date().getHours()) {
   return 'today.greeting_evening'
 }
 
-export function Today({ routine, onStart, onSettings, onLibrary, onProgress }: Props) {
+export function Today({ routine, onStart, onSettings, onLibrary, onProgress, name, onSwitchPerson }: Props) {
   const { t } = useTranslation()
   const [day, setDay] = useState<RoutineDay | null>(null)
 
@@ -37,7 +40,7 @@ export function Today({ routine, onStart, onSettings, onLibrary, onProgress }: P
       <header className="topbar">
         <div>
           <p className="muted small cap">{dateLabel}</p>
-          <h1 className="h1">{t(greetingKey())}</h1>
+          <h1 className="h1">{name ? t(`${greetingKey()}_name`, { name }) : t(greetingKey())}</h1>
         </div>
         <div className="topbar-actions">
         <button type="button" className="icon-btn" aria-label={t('today.progress')} onClick={onProgress}>
@@ -51,6 +54,12 @@ export function Today({ routine, onStart, onSettings, onLibrary, onProgress }: P
         </button>
         </div>
       </header>
+
+      {onSwitchPerson && (
+        <button type="button" className="switch-chip" onClick={onSwitchPerson}>
+          <span aria-hidden>⇄</span>{t('profiles.notYou', { name })}
+        </button>
+      )}
 
       {day && (
         <section className="card card-hero">

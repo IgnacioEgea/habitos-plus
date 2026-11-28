@@ -4,9 +4,28 @@ import { exportAll, importAll, isDemoMode } from '../db/db'
 import { enterDemo, exitDemo } from '../lib/demoMode'
 import { LOCALES, currentLocale } from '../i18n'
 import { localDate } from '../lib/dates'
+import { fmt } from '../lib/format'
+import { ageFrom, MAX_PROFILES } from '../db/profiles'
+import { Avatar } from '../components/Avatar'
+import type { PeopleApi } from '../App'
+import type { Profile } from '../types'
 
-export function Settings({ onBack, onProfile }: { onBack: () => void; onProfile: () => void }) {
+interface Props {
+  profile: Profile
+  people?: PeopleApi
+  onBack: () => void
+  onProfile: () => void
+}
+
+export function Settings({ profile, people, onBack, onProfile }: Props) {
   const { t, i18n } = useTranslation()
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const age = ageFrom(profile.birthYear)
+  const facts = [
+    age !== undefined && t('about.ageValue', { count: age }),
+    profile.heightCm && `${profile.heightCm} cm`,
+    profile.weightKg && `${fmt(profile.weightKg)} kg`,
+  ].filter(Boolean).join(' · ')
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
 
@@ -39,8 +58,40 @@ export function Settings({ onBack, onProfile }: { onBack: () => void; onProfile:
 
       <section className="card">
         <h2 className="card-title">{t('settings.profile')}</h2>
+        <div className="profile-row">
+          <Avatar entry={{ name: profile.name ?? '' }} index={Math.max(0, people?.entries.findIndex((e) => e.id === people.activeId) ?? 0)} />
+          <p className="grow">{profile.name}<span className="muted small" style={{ display: 'block', fontWeight: 500 }}>{facts}</span></p>
+        </div>
         <button type="button" className="btn btn-secondary" onClick={onProfile}>{t('settings.editProfile')}</button>
       </section>
+
+      {people && (
+        <section className="card">
+          <h2 className="card-title">{t('profiles.title')}</h2>
+          <p className="muted small">{t('profiles.hint', { max: MAX_PROFILES })}</p>
+          <ul className="who-list" role="list">
+            {people.entries.map((e, i) => (
+              <li key={e.id} className="profile-row">
+                <Avatar entry={e} index={i} small />
+                <span className="grow">{e.name || t('profiles.unnamed')}{e.id === people.activeId && <span className="muted"> · {t('profiles.you')}</span>}</span>
+              </li>
+            ))}
+          </ul>
+          {people.entries.length > 1 && <button type="button" className="btn btn-ghost" onClick={people.onSwitch}>{t('profiles.switch')}</button>}
+          {people.entries.length < MAX_PROFILES && <button type="button" className="btn btn-ghost" onClick={people.onAdd}>{t('profiles.add')}</button>}
+          {!confirmDelete
+            ? <button type="button" className="btn btn-ghost" onClick={() => setConfirmDelete(true)}>{t('profiles.delete', { name: profile.name })}</button>
+            : (
+              <div className="notice" role="alert">
+                <p>{t('profiles.deleteConfirm', { name: profile.name })}</p>
+                <div className="row-2" style={{ marginTop: 10 }}>
+                  <button type="button" className="btn btn-ghost" onClick={() => setConfirmDelete(false)}>{t('profiles.keep')}</button>
+                  <button type="button" className="btn btn-danger" onClick={people.onDelete}>{t('profiles.deleteYes')}</button>
+                </div>
+              </div>
+            )}
+        </section>
+      )}
 
       <section className="card">
         <h2 className="card-title">{t('settings.language')}</h2>

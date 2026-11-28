@@ -250,3 +250,35 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .stepper-lg .stepper-value-sm { font-size: 20px; white-space: normal; text-align: left; }
 .stepper-lg .stepper-value { text-align: left; }
 .plan-card { gap: 4px; }
+
+/* Forms (About you) */
+.form { display: flex; flex-direction: column; gap: 18px; }
+.form-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-label { font-weight: 650; font-size: 15px; padding: 0; }
+.field-box { display: flex; align-items: center; min-height: var(--tap); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 14px; gap: 6px; }
+.field-box:focus-within { border-color: var(--accent); }
+.field-box.is-invalid { border-color: var(--danger); }
+.field-box input { flex: 1; min-width: 0; background: none; border: 0; color: var(--text); font: inherit; font-size: 18px; font-weight: 600; padding: 12px 0; outline: none; }
+.field-unit { color: var(--muted); font-size: 14px; }
+.field-error { color: var(--danger); font-size: 13px; }
+.field-set { border: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* Profiles */
+.avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 750; font-size: 20px; color: var(--accent-ink); flex: none; }
+.avatar-0 { background: #c8f560; }
+.avatar-1 { background: #7cc8ff; }
+.avatar-2 { background: #ffb86b; }
+.avatar-sm { width: 32px; height: 32px; font-size: 15px; }
+.who-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.who-btn { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-align: left; font-size: 19px; font-weight: 650; }
+.who-btn .who-meta { display: block; color: var(--muted); font-size: 14px; font-weight: 500; }
+.who-add { border-style: dashed; color: var(--muted); }
+.profile-row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.profile-row .grow { flex: 1; min-width: 0; font-weight: 600; }
+.switch-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted); align-self: flex-start; }
+.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+@media (forced-colors: active) {
+  .avatar { border: 2px solid CanvasText; }
+  .field-box { border-color: CanvasText; }
+}

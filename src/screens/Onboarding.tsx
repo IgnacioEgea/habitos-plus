@@ -6,6 +6,8 @@ import { enterDemo } from '../lib/demoMode'
 import { loc } from '../i18n'
 import { generateRoutine } from '../lib/routine'
 import type { Equipment, Goal, Level, Profile } from '../types'
+import { AboutYou } from '../components/AboutYou'
+import { aboutComplete } from '../lib/personal'
 
 const GOALS: Goal[] = ['hypertrophy', 'strength', 'fatLoss', 'endurance', 'general']
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
@@ -18,14 +20,25 @@ interface Props {
   initial?: Profile
   onDone: (p: Profile) => void
   onCancel?: () => void
+  /** Defaults to saving into the active database; a new person passes their own. */
+  save?: (answers: Answers) => Promise<Profile>
+  /** Hide the demo link (e.g. when adding a second person). */
+  hideDemo?: boolean
 }
 
-export function Onboarding({ initial, onDone, onCancel }: Props) {
+type Step = 'about' | 'questions' | 'preview'
+
+export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hideDemo }: Props) {
   const { t } = useTranslation()
   const [a, setA] = useState<Partial<Answers>>(
     initial ?? { equipment: [...EQUIPMENT] },
   )
-  const [step, setStep] = useState<'questions' | 'preview'>('questions')
+  const [step, setStepRaw] = useState<Step>('about')
+  const setStep = (s: Step) => {
+    setStepRaw(s)
+    window.scrollTo(0, 0)
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus())
+  }
   const complete = a.goal && a.daysPerWeek && a.level && a.equipment?.length
   const routine = useMemo(() => (complete ? generateRoutine(a as Answers) : []), [a, complete])
 
@@ -60,8 +73,31 @@ export function Onboarding({ initial, onDone, onCancel }: Props) {
         <p className="disclaimer">{t('settings.disclaimer')}</p>
         <div className="thumb-zone">
           <button type="button" className="btn btn-ghost" onClick={() => setStep('questions')}>{t('onboarding.back')}</button>
-          <button type="button" className="btn btn-primary btn-xl" onClick={async () => onDone(await saveProfile(a as Answers))}>
+          <button type="button" className="btn btn-primary btn-xl" onClick={async () => onDone(await save(a as Answers))}>
             {initial ? t('onboarding.save') : t('onboarding.confirm')}
+          </button>
+        </div>
+      </main>
+    )
+  }
+
+  const cancel = onCancel && <button type="button" className="btn btn-ghost btn-sm" aria-label={t('onboarding.cancel')} onClick={onCancel}>✕</button>
+
+  if (step === 'about') {
+    return (
+      <main className="screen">
+        <header className="topbar">
+          <div>
+            <h1 className="h1" tabIndex={-1}>{initial?.name ? t('onboarding.aboutEditTitle') : t('onboarding.aboutTitle')}</h1>
+            <p className="muted small">{t('onboarding.aboutSubtitle')}</p>
+          </div>
+          {cancel}
+        </header>
+        {!initial && !hideDemo && <button type="button" className="link-btn" onClick={enterDemo}>{t('demo.onboarding')} →</button>}
+        <AboutYou value={a} onChange={(v) => setA({ ...a, ...v })} />
+        <div className="thumb-zone">
+          <button type="button" className="btn btn-primary btn-xl" disabled={!aboutComplete(a)} onClick={() => setStep('questions')}>
+            {t('onboarding.continue')}
           </button>
         </div>
       </main>
@@ -72,13 +108,11 @@ export function Onboarding({ initial, onDone, onCancel }: Props) {
     <main className="screen">
       <header className="topbar">
         <div>
-          <h1 className="h1">{t('onboarding.title')}</h1>
+          <h1 className="h1" tabIndex={-1}>{t('onboarding.title')}</h1>
           <p className="muted small">{t('onboarding.subtitle')}</p>
         </div>
-        {onCancel && <button type="button" className="btn btn-ghost btn-sm" onClick={onCancel}>✕</button>}
+        {cancel}
       </header>
-
-      {!initial && <button type="button" className="link-btn" onClick={enterDemo}>{t('demo.onboarding')} →</button>}
 
       <Question title={t('onboarding.goal')}>
         <div className="options">
@@ -121,7 +155,8 @@ export function Onboarding({ initial, onDone, onCancel }: Props) {
       </Question>
 
       <div className="thumb-zone">
-        <button type="button" className="btn btn-primary btn-xl" disabled={!complete} onClick={() => { setStep('preview'); window.scrollTo(0, 0); requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus()) }}>
+        <button type="button" className="btn btn-ghost" onClick={() => setStep('about')}>{t('onboarding.prev')}</button>
+        <button type="button" className="btn btn-primary btn-xl" disabled={!complete} onClick={() => setStep('preview')}>
           {t('onboarding.next')}
         </button>
       </div>

@@ -11,7 +11,10 @@
     "start": "Empezar",
     "settings": "Ajustes",
     "library": "Ejercicios",
-    "progress": "Progreso"
+    "progress": "Progreso",
+    "greeting_morning_name": "Buenos días, {{name}}",
+    "greeting_afternoon_name": "Buenas tardes, {{name}}",
+    "greeting_evening_name": "Buenas noches, {{name}}"
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -99,8 +102,8 @@
     "importNewer": "Esta copia es de una versión más nueva de la app. Actualiza antes de importarla.",
     "back": "Volver",
     "disclaimer": "Hábitos + es una herramienta de registro. No sustituye el consejo de un médico, fisioterapeuta o entrenador profesional.",
-    "profile": "Mi perfil y rutina",
-    "editProfile": "Cambiar objetivo, días o material"
+    "profile": "Mi perfil",
+    "editProfile": "Editar perfil y rutina"
   },
   "offline": {
     "ready": "Lista para usar sin conexión"
@@ -162,7 +165,13 @@
     "previewSubtitle_other": "{{count}} días de entreno, en rotación: si un día no vas, sigues por donde lo dejaste.",
     "back": "Cambiar respuestas",
     "confirm": "Empezar con esta rutina",
-    "save": "Guardar cambios"
+    "save": "Guardar cambios",
+    "aboutTitle": "Primero, sobre ti",
+    "aboutEditTitle": "Tus datos",
+    "aboutSubtitle": "Sirven para estimar calorías y ver si llegas a tus objetivos. Luego, cuatro preguntas sobre tu entreno.",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "prev": "Atrás"
   },
   "library": {
     "title": "Ejercicios",
@@ -369,5 +378,42 @@
         "example": "+2,7 % (de +1,3 % a +4,1 %): casi seguro que hay efecto, de entre 1 y 4 %."
       }
     }
+  },
+  "about": {
+    "name": "Nombre",
+    "age": "Edad",
+    "ageUnit": "años",
+    "ageValue_one": "{{count}} año",
+    "ageValue_other": "{{count}} años",
+    "height": "Altura",
+    "weight": "Peso",
+    "range": "Entre {{min}} y {{max}}",
+    "sex": "Sexo (opcional)",
+    "sexHint": "Solo cambia la fórmula de calorías. Si prefieres no decirlo, usamos un valor medio.",
+    "sexes": {
+      "female": "Mujer",
+      "male": "Hombre",
+      "none": "Prefiero no decirlo"
+    },
+    "privacy": "Todo se queda en este dispositivo. No hay cuentas ni servidores."
+  },
+  "profiles": {
+    "whoTitle": "¿Quién entrena?",
+    "whoSubtitle": "Cada persona tiene su rutina, sus registros y sus estadísticas.",
+    "unnamed": "Sin nombre",
+    "last": "Último perfil usado",
+    "add": "Añadir persona",
+    "slots_one": "Queda {{count}} hueco",
+    "slots_other": "Quedan {{count}} huecos",
+    "privacy": "Los datos de cada persona van por separado y nunca salen del dispositivo.",
+    "title": "Personas en este dispositivo",
+    "hint": "Hasta {{max}} personas, por ejemplo si compartís móvil o tablet.",
+    "you": "tú",
+    "switch": "Cambiar de persona",
+    "notYou": "¿No eres {{name}}? Cambiar",
+    "delete": "Borrar a {{name}} y sus datos",
+    "deleteConfirm": "Se borrarán para siempre la rutina, los entrenos y los check-ins de {{name}}. Exporta una copia antes si la quieres guardar.",
+    "keep": "Mejor no",
+    "deleteYes": "Sí, borrar"
   }
 }
