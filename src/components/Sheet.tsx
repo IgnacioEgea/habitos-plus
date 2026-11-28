@@ -1,0 +1,37 @@
+import { useEffect, useId, useRef } from 'react'
+
+/**
+ * Bottom sheet dialog: named by its title, focus moves in on open, Tab stays
+ * inside, Escape or a tap outside closes it, and focus returns to the opener.
+ */
+export function Sheet({ title, children, onClose }: { title: React.ReactNode; children: React.ReactNode; onClose: () => void }) {
+  const id = useId()
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
+    const focusables = () => [...(ref.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, [tabindex]:not([tabindex="-1"])') ?? [])]
+    focusables()[0]?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose() }
+      if (e.key === 'Tab') {
+        const els = focusables()
+        if (!els.length) return
+        const first = els[0], last = els[els.length - 1]
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('keydown', onKey); opener?.focus?.() }
+  }, [onClose])
+
+  return (
+    <div className="sheet-backdrop" onClick={onClose}>
+      <div ref={ref} className="sheet" role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
+        <h2 id={id} className="h2">{title}</h2>
+        {children}
+      </div>
+    </div>
+  )
+}

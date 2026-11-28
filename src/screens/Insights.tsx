@@ -89,7 +89,7 @@ function EffectRow({ e, domain }: { e: HabitEffect; domain: [number, number] }) 
   return (
     <div className="effect">
       <p className="effect-title">{yes} <span className="muted">{t('insights.vs', { no })}</span></p>
-      <p className={`effect-verdict ${strong ? 'is-strong' : ''}`}>{strong ? '● ' : '○ '}{headline}</p>
+      <p className={`effect-verdict ${strong ? 'is-strong' : ''}`}><span aria-hidden>{strong ? '● ' : '○ '}</span>{headline}</p>
       {e.verdict === 'too-few' ? (
         <p className="muted small">{t('insights.tooFewDetail', { yes: e.nYes, no: e.nNo })}</p>
       ) : (

@@ -89,6 +89,16 @@ A PR is an estimated 1RM (Epley) above every earlier session for that exercise. 
 ### Data model
 IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date). Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
 
+## Accessibility
+
+Audited with axe-core (WCAG 2.2 AA + best practices) on every screen in an emulated iPhone, plus manual keyboard and screen-reader checks. Zero violations remain.
+
+- **Contrast**: text and data marks pass AA on the dark surfaces (muted text ≈ 6.6:1).
+- **Touch targets**: every control is at least 44 × 44 px; the main actions are 72 px tall and sit in the bottom thumb zone.
+- **Screen readers**: steppers say "Increase weight" and announce the new value; each new screen (and each rest or set change) moves focus to its heading so it gets announced; charts have a text readout, a label and a table view; verdicts never rely on colour or symbols alone.
+- **Keyboard**: sheets are named dialogs that trap focus, close with Esc and return focus to the button that opened them; charts move with ← → / Home / End.
+- **Motion & colour modes**: `prefers-reduced-motion` turns off transitions and the sheet animation; a `forced-colors` stylesheet keeps charts and selected states visible in Windows High Contrast.
+
 ## Tech
 
 React 19 · TypeScript · Vite · vite-plugin-pwa (Workbox) · idb · i18next · Vitest + fake-indexeddb. Deployed on Vercel.

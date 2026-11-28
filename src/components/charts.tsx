@@ -14,6 +14,14 @@ function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] 
   return [ref, w]
 }
 
+/** Left/right arrows (and Home/End) move the selection, so charts work without touch. */
+function arrowSelect(e: React.KeyboardEvent, selected: number, n: number, onSelect: (i: number) => void) {
+  const next = e.key === 'ArrowLeft' ? selected - 1 : e.key === 'ArrowRight' ? selected + 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null
+  if (next === null) return
+  e.preventDefault()
+  onSelect(Math.max(0, Math.min(n - 1, next)))
+}
+
 const PAD = { top: 12, right: 8, bottom: 26, left: 40 }
 
 interface ColumnProps {
@@ -36,7 +44,8 @@ export function ColumnChart({ data, selected, onSelect, height = 180, ariaLabel 
 
   return (
     <div ref={ref} className="chart">
-      <svg width={width} height={height} role="img" aria-label={ariaLabel}>
+      <svg width={width} height={height} role="img" aria-label={ariaLabel} tabIndex={0}
+        onKeyDown={(e) => arrowSelect(e, selected, data.length, onSelect)}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} className="grid" />
@@ -98,7 +107,8 @@ export function LineChart({ data, selected, onSelect, height = 180, ariaLabel }:
 
   return (
     <div ref={ref} className="chart">
-      <svg width={width} height={height} role="img" aria-label={ariaLabel}
+      <svg width={width} height={height} role="img" aria-label={ariaLabel} tabIndex={0}
+        onKeyDown={(e) => arrowSelect(e, selected, data.length, onSelect)}
         onPointerDown={pick} onPointerMove={(e) => e.buttons && pick(e)} style={{ touchAction: 'pan-y' }}>
         {ticks.map((t) => (
           <g key={t}>

@@ -37,13 +37,13 @@ export function Rest({ seconds, nextLabel, onDone }: Props) {
 
   return (
     <div className="rest" role="timer" aria-live="off">
-      <p className="eyebrow">{t('rest.title')}</p>
+      <h1 className="eyebrow" tabIndex={-1} data-autofocus>{t('rest.title')}</h1>
       <div className="ring">
         <svg viewBox="0 0 280 280" aria-hidden>
           <circle cx="140" cy="140" r={r} className="ring-track" />
           <circle cx="140" cy="140" r={r} className="ring-fill" strokeDasharray={c} strokeDashoffset={c * (1 - pct)} />
         </svg>
-        <span className="ring-time tabular">{mm}:{ss}</span>
+        <span className="ring-time tabular" aria-label={t('rest.remaining', { mm, ss })}>{mm}:{ss}</span>
       </div>
       <p className="muted">{nextLabel}</p>
       <div className="thumb-zone row-2">

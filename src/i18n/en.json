@@ -62,7 +62,8 @@
     "next": "Next: {{name}}",
     "nextSet": "Next: set {{n}}",
     "skip": "Skip",
-    "add15": "+15 s"
+    "add15": "+15 s",
+    "remaining": "{{mm}} min {{ss}} s left"
   },
   "summary": {
     "title": "Workout complete",
@@ -290,5 +291,10 @@
     "enter": "Open the demo",
     "reload": "Regenerate the demo",
     "onboarding": "Just looking around? Open the demo with 12 weeks of data"
+  },
+  "a11y": {
+    "decrease": "Decrease {{label}}",
+    "increase": "Increase {{label}}",
+    "chartKeys": "Use the left and right arrow keys to move through the data."
   }
 }

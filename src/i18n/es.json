@@ -62,7 +62,8 @@
     "next": "Siguiente: {{name}}",
     "nextSet": "Siguiente: serie {{n}}",
     "skip": "Saltar",
-    "add15": "+15 s"
+    "add15": "+15 s",
+    "remaining": "Quedan {{mm}} min {{ss}} s"
   },
   "summary": {
     "title": "Entreno completado",
@@ -290,5 +291,10 @@
     "enter": "Ver la demo",
     "reload": "Regenerar la demo",
     "onboarding": "¿Solo quieres echar un vistazo? Ver la demo con 12 semanas de datos"
+  },
+  "a11y": {
+    "decrease": "Bajar {{label}}",
+    "increase": "Subir {{label}}",
+    "chartKeys": "Usa las flechas izquierda y derecha para recorrer los datos."
   }
 }

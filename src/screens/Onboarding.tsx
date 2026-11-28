@@ -40,7 +40,7 @@ export function Onboarding({ initial, onDone, onCancel }: Props) {
       <main className="screen">
         <header className="topbar">
           <div>
-            <h1 className="h1">{t('onboarding.previewTitle')}</h1>
+            <h1 className="h1" tabIndex={-1}>{t('onboarding.previewTitle')}</h1>
             <p className="muted small">{t('onboarding.previewSubtitle', { count: routine.length })}</p>
           </div>
         </header>
@@ -122,7 +122,7 @@ export function Onboarding({ initial, onDone, onCancel }: Props) {
       </Question>
 
       <div className="thumb-zone">
-        <button type="button" className="btn btn-primary btn-xl" disabled={!complete} onClick={() => { setStep('preview'); window.scrollTo(0, 0) }}>
+        <button type="button" className="btn btn-primary btn-xl" disabled={!complete} onClick={() => { setStep('preview'); window.scrollTo(0, 0); requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus()) }}>
           {t('onboarding.next')}
         </button>
       </div>

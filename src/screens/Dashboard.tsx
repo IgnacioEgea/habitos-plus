@@ -87,7 +87,7 @@ function Content({ sessions, sets, habits, profile }: { sessions: Session[]; set
           {w.partial && <span className="muted"> · {t('dashboard.inProgress')}</span>}
         </p>
         <ColumnChart
-          ariaLabel={t('dashboard.volume')}
+          ariaLabel={`${t('dashboard.volume')}. ${t('a11y.chartKeys')}`}
           data={weeks.map((x) => ({ label: shortDate(x.weekStart).split(' ')[0], value: x.volume, muted: x.partial }))}
           selected={weekSel}
           onSelect={setWeekSel}
@@ -125,7 +125,7 @@ function Content({ sessions, sets, habits, profile }: { sessions: Session[]; set
               </p>
             )}
             <LineChart
-              ariaLabel={`${t('dashboard.strength')}: ${loc(getExercise(exId).name)}`}
+              ariaLabel={`${t('dashboard.strength')}: ${loc(getExercise(exId).name)}. ${t('a11y.chartKeys')}`}
               data={series.map((x) => ({ label: shortDate(x.date), value: x.e1rm, mark: x.isPr }))}
               selected={sel}
               onSelect={setPointSel}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { finishSession, getProfile, isDemoMode, startSession } from './db/db'
 import { exitDemo } from './lib/demoMode'
 import { useTranslation } from 'react-i18next'
+import { useFocusHeading } from './lib/useFocusHeading'
 import { generateRoutine } from './lib/routine'
 import type { Profile, RoutineDay, Session } from './types'
 import { Today } from './screens/Today'
@@ -47,6 +48,7 @@ function Screens() {
   const go = (s: Screen) => { setScreen(s); window.scrollTo(0, 0) }
 
   useEffect(() => { getProfile().then((p) => setProfile(p ?? null)) }, [])
+  useFocusHeading([screen, profile === null])
 
   if (profile === undefined) return <main className="screen" aria-busy />
   if (profile === null) return <Onboarding onDone={(p) => { setProfile(p); go({ name: 'today' }) }} />

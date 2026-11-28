@@ -7,7 +7,9 @@ import { nextTarget, type SetTarget } from '../lib/progression'
 import type { Profile, RoutineDay, Session, SetEntry } from '../types'
 import { Stepper } from '../components/Stepper'
 import { Rest } from './Rest'
+import { Sheet } from '../components/Sheet'
 import { fmt } from '../lib/format'
+import { useFocusHeading } from '../lib/useFocusHeading'
 
 interface Props {
   session: Session
@@ -51,6 +53,10 @@ export function Workout({ session, day, profile, onFinish }: Props) {
     })
     return () => { alive = false }
   }, [exerciseId, exIndex]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useFocusHeading([phase === 'rest', exIndex, setIndex])
+
+  const closeSheet = useCallback(() => setPhase('set'), [])
 
   const confirmSet = async () => {
     await addSet({
@@ -152,8 +158,7 @@ export function Workout({ session, day, profile, onFinish }: Props) {
       </div>
 
       {phase === 'swap' && (
-        <Sheet onClose={() => setPhase('set')}>
-          <h2 className="h2">{t('workout.chooseAlternative')}</h2>
+        <Sheet title={t('workout.chooseAlternative')} onClose={closeSheet}>
           {alternativesFor(slot.exerciseId, exerciseId, profile).length === 0 && <p className="muted">{t('workout.noAlternatives')}</p>}
           <ul className="alt-list">
             {alternativesFor(slot.exerciseId, exerciseId, profile).map((id) => {
@@ -173,8 +178,7 @@ export function Workout({ session, day, profile, onFinish }: Props) {
       )}
 
       {phase === 'confirm-finish' && (
-        <Sheet onClose={() => setPhase('set')}>
-          <p className="h2">{t('workout.confirmFinish')}</p>
+        <Sheet title={t('workout.confirmFinish')} onClose={closeSheet}>
           <div className="row-2">
             <button type="button" className="btn btn-ghost" onClick={() => setPhase('set')}>{t('workout.no')}</button>
             <button type="button" className="btn btn-primary" onClick={onFinish}>{t('workout.yes')}</button>
@@ -191,12 +195,3 @@ function alternativesFor(plannedId: string, currentId: string, profile: Profile)
   return ids.filter((id) => id !== currentId && profile.equipment.includes(getExercise(id).equipment))
 }
 
-function Sheet({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
-  return (
-    <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
-        {children}
-      </div>
-    </div>
-  )
-}
