@@ -14,7 +14,7 @@ export interface SetTarget {
  */
 export function nextTarget(ex: Exercise, slot: RoutineSlot, lastSets: SetEntry[], level: Level = 'beginner'): SetTarget {
   if (lastSets.length === 0) {
-    return { weightKg: startWeight(ex, level), reps: slot.repMin, reason: 'first-time' }
+    return { weightKg: slot.startKg ?? startWeight(ex, level), reps: slot.repMin, reason: 'first-time' }
   }
   // Use the heaviest weight that was used last time as the reference.
   const weight = Math.max(...lastSets.map((s) => s.weightKg))

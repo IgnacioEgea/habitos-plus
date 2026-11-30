@@ -1,6 +1,9 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { exportAll, importAll, isDemoMode } from '../db/db'
+import { exportAll, importAll, isDemoMode, saveProfile } from '../db/db'
+import { ModeChoice } from '../components/ModeChoice'
+import { isCustom, usesRestTimer } from '../lib/routineMode'
+import type { RoutineMode } from '../types'
 import { enterDemo, exitDemo } from '../lib/demoMode'
 import { LOCALES, currentLocale } from '../i18n'
 import { localDate } from '../lib/dates'
@@ -15,12 +18,26 @@ interface Props {
   people?: PeopleApi
   onBack: () => void
   onProfile: () => void
+  onEditRoutine: () => void
+  onProfileChange: (p: Profile) => void
 }
 
-export function Settings({ profile, people, onBack, onProfile }: Props) {
+export function Settings({ profile, people, onBack, onProfile, onEditRoutine, onProfileChange }: Props) {
   const { t, i18n } = useTranslation()
   const [confirmDelete, setConfirmDelete] = useState(false)
   const age = ageFrom(profile.birthYear)
+  const update = async (values: Partial<Profile>) => {
+    const { id: _i, createdAt: _c, updatedAt: _u, ...rest } = profile
+    void _i; void _c; void _u
+    onProfileChange(await saveProfile({ ...rest, ...values }))
+  }
+  const chooseMode = (mode: RoutineMode) => {
+    if (mode === (profile.mode ?? 'guided')) return
+    // First time on an own routine: open the editor, starting from the guided one.
+    if (mode === 'custom' && !profile.customRoutine?.length) return onEditRoutine()
+    void update({ mode })
+  }
+  const timerOn = usesRestTimer(profile)
   const facts = [
     age !== undefined && t('about.ageValue', { count: age }),
     profile.heightCm && `${profile.heightCm} cm`,
@@ -63,6 +80,16 @@ export function Settings({ profile, people, onBack, onProfile }: Props) {
           <p className="grow">{profile.name}<span className="muted small" style={{ display: 'block', fontWeight: 500 }}>{facts}</span></p>
         </div>
         <button type="button" className="btn btn-secondary" onClick={onProfile}>{t('settings.editProfile')}</button>
+      </section>
+
+      <section className="card">
+        <h2 className="card-title">{t('mode.settingsTitle')}</h2>
+        <ModeChoice value={profile.mode ?? 'guided'} onChange={chooseMode} />
+        {isCustom(profile) && <button type="button" className="btn btn-secondary" onClick={onEditRoutine}>✎ {t('today.editRoutine')}</button>}
+        <button type="button" className="btn btn-ghost toggle-row" role="switch" aria-checked={timerOn} onClick={() => update({ restTimer: !timerOn })}>
+          <span>{t('mode.timer')}<span className="muted small" style={{ display: 'block', fontWeight: 500 }}>{t('mode.timerHint')}</span></span>
+          <span className={`switch ${timerOn ? 'is-on' : ''}`} aria-hidden />
+        </button>
       </section>
 
       {people && (

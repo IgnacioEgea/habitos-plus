@@ -8,6 +8,9 @@ import { generateRoutine } from '../lib/routine'
 import type { Equipment, Goal, Level, Profile } from '../types'
 import { AboutYou } from '../components/AboutYou'
 import { aboutComplete } from '../lib/personal'
+import { ModeChoice } from '../components/ModeChoice'
+import { RoutineEditor } from './RoutineEditor'
+import { copyRoutine } from '../lib/routineMode'
 
 const GOALS: Goal[] = ['hypertrophy', 'strength', 'fatLoss', 'endurance', 'general']
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
@@ -26,7 +29,7 @@ interface Props {
   hideDemo?: boolean
 }
 
-type Step = 'about' | 'questions' | 'preview'
+type Step = 'about' | 'mode' | 'questions' | 'preview' | 'editor'
 
 export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hideDemo }: Props) {
   const { t } = useTranslation()
@@ -39,8 +42,9 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
     window.scrollTo(0, 0)
     requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus())
   }
-  const complete = a.goal && a.daysPerWeek && a.level && a.equipment?.length
-  const routine = useMemo(() => (complete ? generateRoutine(a as Answers) : []), [a, complete])
+  const custom = a.mode === 'custom'
+  const complete = custom ? !!a.goal : !!(a.goal && a.daysPerWeek && a.level && a.equipment?.length)
+  const routine = useMemo(() => (complete && !custom ? generateRoutine(a as Answers) : []), [a, complete, custom])
 
   const toggleEq = (eq: Equipment) => {
     const cur = a.equipment ?? []
@@ -73,7 +77,7 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
         <p className="disclaimer">{t('settings.disclaimer')}</p>
         <div className="thumb-zone">
           <button type="button" className="btn btn-ghost" onClick={() => setStep('questions')}>{t('onboarding.back')}</button>
-          <button type="button" className="btn btn-primary btn-xl" onClick={async () => onDone(await save(a as Answers))}>
+          <button type="button" className="btn btn-primary btn-xl" onClick={async () => onDone(await save({ ...(a as Answers), mode: 'guided' }))}>
             {initial ? t('onboarding.save') : t('onboarding.confirm')}
           </button>
         </div>
@@ -96,7 +100,7 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
         {!initial && !hideDemo && <button type="button" className="link-btn" onClick={enterDemo}>{t('demo.onboarding')} →</button>}
         <AboutYou value={a} onChange={(v) => setA({ ...a, ...v })} />
         <div className="thumb-zone">
-          <button type="button" className="btn btn-primary btn-xl" disabled={!aboutComplete(a)} onClick={() => setStep('questions')}>
+          <button type="button" className="btn btn-primary btn-xl" disabled={!aboutComplete(a)} onClick={() => setStep('mode')}>
             {t('onboarding.continue')}
           </button>
         </div>
@@ -104,12 +108,59 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
     )
   }
 
+  if (step === 'mode') {
+    return (
+      <main className="screen">
+        <header className="topbar">
+          <div>
+            <h1 className="h1" tabIndex={-1}>{t('mode.question')}</h1>
+            <p className="muted small">{t('mode.subtitle')}</p>
+          </div>
+          {cancel}
+        </header>
+        <ModeChoice value={a.mode} onChange={(mode) => setA({ ...a, mode })} />
+        <div className="thumb-zone">
+          <button type="button" className="btn btn-ghost" onClick={() => setStep('about')}>{t('onboarding.prev')}</button>
+          <button type="button" className="btn btn-primary btn-xl" disabled={!a.mode} onClick={() => setStep('questions')}>
+            {t('onboarding.continue')}
+          </button>
+        </div>
+      </main>
+    )
+  }
+
+  if (step === 'editor') {
+    // Switching from a guided routine: start from it so nothing has to be retyped.
+    const start = a.customRoutine?.length ? a.customRoutine
+      : initial && initial.mode !== 'custom' ? copyRoutine(generateRoutine(initial)) : []
+    return (
+      <RoutineEditor
+        title={t('editor.title')}
+        subtitle={start.length && !a.customRoutine?.length ? t('editor.subtitleFromGuided') : t('editor.subtitle')}
+        initial={start}
+        initialCustom={a.customExercises ?? []}
+        backLabel={t('onboarding.prev')}
+        onBack={() => setStep('questions')}
+        saveLabel={initial ? t('onboarding.save') : t('editor.saveFirst')}
+        onSave={async (days, customExercises) => onDone(await save({
+          ...(a as Answers),
+          mode: 'custom',
+          customRoutine: days,
+          customExercises,
+          daysPerWeek: Math.min(7, days.length),
+          level: a.level ?? 'intermediate',
+          equipment: a.equipment?.length ? a.equipment : [...EQUIPMENT],
+        }))}
+      />
+    )
+  }
+
   return (
     <main className="screen">
       <header className="topbar">
         <div>
-          <h1 className="h1" tabIndex={-1}>{t('onboarding.title')}</h1>
-          <p className="muted small">{t('onboarding.subtitle')}</p>
+          <h1 className="h1" tabIndex={-1}>{custom ? t('onboarding.titleCustom') : t('onboarding.title')}</h1>
+          <p className="muted small">{custom ? t('onboarding.subtitleCustom') : t('onboarding.subtitle')}</p>
         </div>
         {cancel}
       </header>
@@ -122,6 +173,7 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
         </div>
       </Question>
 
+      {!custom && (<>
       <Question title={t('onboarding.days')}>
         <div className="chips chips-days" role="radiogroup" aria-label={t('onboarding.days')}>
           {DAYS.map((d) => (
@@ -153,10 +205,11 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
           ))}
         </div>
       </Question>
+      </>)}
 
       <div className="thumb-zone">
-        <button type="button" className="btn btn-ghost" onClick={() => setStep('about')}>{t('onboarding.prev')}</button>
-        <button type="button" className="btn btn-primary btn-xl" disabled={!complete} onClick={() => setStep('preview')}>
+        <button type="button" className="btn btn-ghost" onClick={() => setStep('mode')}>{t('onboarding.prev')}</button>
+        <button type="button" className="btn btn-primary btn-xl" disabled={!complete} onClick={() => setStep(custom ? 'editor' : 'preview')}>
           {t('onboarding.next')}
         </button>
       </div>

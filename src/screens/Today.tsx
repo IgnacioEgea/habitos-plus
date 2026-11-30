@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { getExercise, nextRoutineDay } from '../data/catalog'
 import { lastFinishedSession } from '../db/db'
 import { loc } from '../i18n'
-import type { RoutineDay } from '../types'
+import type { RoutineDay, RoutineMode } from '../types'
 import { HabitCheckin } from '../components/HabitCheckin'
 import { HelpTip } from '../components/HelpTip'
 
@@ -14,6 +14,8 @@ interface Props {
   onLibrary: () => void
   onProgress: () => void
   name?: string
+  mode: RoutineMode
+  onEditRoutine: () => void
   /** Present only when the device has more than one person. */
   onSwitchPerson?: () => void
 }
@@ -24,11 +26,13 @@ function greetingKey(h = new Date().getHours()) {
   return 'today.greeting_evening'
 }
 
-export function Today({ routine, onStart, onSettings, onLibrary, onProgress, name, onSwitchPerson }: Props) {
+export function Today({ routine, onStart, onSettings, onLibrary, onProgress, name, onSwitchPerson, mode, onEditRoutine }: Props) {
   const { t } = useTranslation()
   const [day, setDay] = useState<RoutineDay | null>(null)
+  const [choosing, setChoosing] = useState(false)
 
   useEffect(() => {
+    if (routine.length === 0) { setDay(null); return }
     lastFinishedSession().then((s) => setDay(nextRoutineDay(routine, s?.routineDayId)))
   }, [routine])
 
@@ -61,18 +65,46 @@ export function Today({ routine, onStart, onSettings, onLibrary, onProgress, nam
         </button>
       )}
 
+      {routine.length === 0 && (
+        <section className="card card-hero">
+          <span className="mode-badge">✍️ {t('mode.custom.badge')}</span>
+          <h2 className="h2">{t('today.noRoutine')}</h2>
+          <p className="muted">{t('today.noRoutineHint')}</p>
+          <button type="button" className="btn btn-secondary" onClick={onEditRoutine}>{t('today.writeRoutine')}</button>
+        </section>
+      )}
+
       {day && (
         <section className="card card-hero">
-          <p className="eyebrow">{t('today.workoutTitle')}</p>
+          <div className="day-head">
+            <p className="eyebrow">{t('today.workoutTitle')}</p>
+            <span className="mode-badge">{mode === 'custom' ? `✍️ ${t('mode.custom.badge')}` : `🧭 ${t('mode.guided.badge')}`}</span>
+          </div>
           <h2 className="h2">{loc(day.name)}</h2>
+          {routine.length > 1 && (
+            <button type="button" className="link-btn" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>
+              {t('today.otherDay')} {choosing ? '▴' : '▾'}
+            </button>
+          )}
+          {choosing && (
+            <div className="chips" role="radiogroup" aria-label={t('today.otherDay')}>
+              {routine.map((d) => (
+                <button key={d.id} type="button" role="radio" aria-checked={d.id === day.id} className={`chip ${d.id === day.id ? 'is-on' : ''}`}
+                  onClick={() => { setDay(d); setChoosing(false) }}>{loc(d.name)}</button>
+              ))}
+            </div>
+          )}
           <p className="muted with-help">{t('today.exercises', { count: day.slots.length, sets: totalSets })}<HelpTip term="set" /></p>
           <ol className="ex-preview">
             {day.slots.map((s) => (
               <li key={s.exerciseId}>
-                <span>{loc(getExercise(s.exerciseId).name)}<span className="ex-sub">{t('workout.planRange', { sets: s.sets, min: s.repMin, max: s.repMax })}</span></span>
+                <span>{loc(getExercise(s.exerciseId).name)}<span className="ex-sub">{s.repMin === s.repMax ? t('workout.planFixed', { sets: s.sets, reps: s.repMin }) : t('workout.planRange', { sets: s.sets, min: s.repMin, max: s.repMax })}</span></span>
               </li>
             ))}
           </ol>
+          <button type="button" className="link-btn" onClick={onEditRoutine}>
+            {mode === 'custom' ? `✎ ${t('today.editRoutine')}` : `✍️ ${t('today.ownRoutine')}`}
+          </button>
         </section>
       )}
 

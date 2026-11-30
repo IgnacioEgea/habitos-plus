@@ -41,6 +41,8 @@ export interface RoutineSlot {
   repMin: number
   repMax: number
   restSec: number
+  /** Own routines only: the weight to start with when there is no history yet. */
+  startKg?: number
 }
 
 export interface RoutineDay {
@@ -62,7 +64,20 @@ export interface PersonalInfo {
   sex?: Sex
 }
 
+/**
+ * guided: the app builds the routine from goal, days, equipment and level.
+ * custom: the person writes their own days and exercises.
+ */
+export type RoutineMode = 'guided' | 'custom'
+
 export interface Profile extends BaseRecord, PersonalInfo {
+  /** Missing on profiles from before modes existed, which means guided. */
+  mode?: RoutineMode
+  customRoutine?: RoutineDay[]
+  /** Exercises the person typed in that are not in the built-in list. */
+  customExercises?: Exercise[]
+  /** Auto-start the rest timer after each set. Defaults to on when guided, off for an own routine. */
+  restTimer?: boolean
   goal: Goal
   daysPerWeek: number
   equipment: Equipment[]

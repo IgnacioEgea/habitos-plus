@@ -11,6 +11,8 @@ import { Sheet } from '../components/Sheet'
 import { HelpTip } from '../components/HelpTip'
 import { fmt } from '../lib/format'
 import { useFocusHeading } from '../lib/useFocusHeading'
+import { usesRestTimer } from '../lib/routineMode'
+import { mmss } from '../lib/routineText'
 
 interface Props {
   session: Session
@@ -33,6 +35,10 @@ export function Workout({ session, day, profile, onFinish }: Props) {
   const [previous, setPrevious] = useState<SetEntry[]>([])
   const [phase, setPhase] = useState<Phase>('set')
   const [showTech, setShowTech] = useState(false)
+  // Own-routine users can turn the automatic timer off and start it by hand.
+  const autoRest = usesRestTimer(profile)
+  const [manualRest, setManualRest] = useState(false)
+  const [savedNote, setSavedNote] = useState<string | null>(null)
 
   const slot = day.slots[exIndex]
   const exerciseId = swaps[exIndex] ?? slot.exerciseId
@@ -70,7 +76,9 @@ export function Workout({ session, day, profile, onFinish }: Props) {
     })
     navigator.vibrate?.(30)
     if (isLastSet && isLastExercise) return onFinish()
-    setPhase('rest')
+    if (autoRest) return setPhase('rest')
+    setSavedNote(t('workout.setSaved', { n: setIndex + 1 }))
+    afterRest()
   }
 
   const afterRest = useCallback(() => {
@@ -84,6 +92,14 @@ export function Workout({ session, day, profile, onFinish }: Props) {
     }
     setPhase('set')
   }, [isLastSet])
+
+  if (phase === 'rest' && manualRest) {
+    return (
+      <main className="screen screen-center">
+        <Rest seconds={slot.restSec} nextLabel={t('rest.nextSet', { n: setIndex + 1 })} onDone={() => { setManualRest(false); setPhase('set') }} />
+      </main>
+    )
+  }
 
   if (phase === 'rest') {
     const nextLabel = isLastSet
@@ -146,6 +162,7 @@ export function Workout({ session, day, profile, onFinish }: Props) {
           </div>
         </div>
         {prevSummary && <p className="muted small">{t('workout.previous', { summary: prevSummary })}</p>}
+        {!autoRest && savedNote && <p className="notice" role="status">✓ {savedNote}</p>}
 
         <div className="link-row">
           <button type="button" className="link-btn" aria-expanded={showTech} onClick={() => setShowTech((s) => !s)}>
@@ -154,6 +171,11 @@ export function Workout({ session, day, profile, onFinish }: Props) {
           <button type="button" className="link-btn" onClick={() => setPhase('swap')}>
             ⇄ {t('workout.machineBusy')}
           </button>
+          {!autoRest && (exIndex > 0 || setIndex > 0) && (
+            <button type="button" className="link-btn" onClick={() => { setManualRest(true); setPhase('rest') }}>
+              ⏱ {t('workout.startRest', { time: mmss(slot.restSec) })}
+            </button>
+          )}
         </div>
         {showTech && <p className="technique">{loc(ex.technique)}</p>}
       </section>

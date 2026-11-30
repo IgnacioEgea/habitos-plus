@@ -8,7 +8,9 @@ import { WhoTrains } from './screens/WhoTrains'
 import { exitDemo } from './lib/demoMode'
 import { useTranslation } from 'react-i18next'
 import { useFocusHeading } from './lib/useFocusHeading'
+import { copyRoutine, isCustom, routineFor } from './lib/routineMode'
 import { generateRoutine } from './lib/routine'
+import { RoutineEditor } from './screens/RoutineEditor'
 import type { Profile, RoutineDay, Session } from './types'
 import { Today } from './screens/Today'
 import { Workout } from './screens/Workout'
@@ -26,6 +28,7 @@ type Screen =
   | { name: 'settings' }
   | { name: 'profile' }
   | { name: 'library' }
+  | { name: 'editRoutine'; from: 'today' | 'settings' }
   | { name: 'dashboard' }
   | { name: 'insights'; from: 'dashboard' | 'summary' | 'today' }
 
@@ -134,9 +137,10 @@ function People() {
 }
 
 function Screens({ people }: { people?: PeopleApi }) {
+  const { t } = useTranslation()
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
   const [screen, setScreen] = useState<Screen>({ name: 'today' })
-  const routine = useMemo(() => (profile ? generateRoutine(profile) : []), [profile])
+  const routine = useMemo(() => (profile ? routineFor(profile) : []), [profile])
   const go = (s: Screen) => { setScreen(s); window.scrollTo(0, 0) }
 
   useEffect(() => { getProfile().then((p) => setProfile(p ?? null)) }, [])
@@ -159,6 +163,8 @@ function Screens({ people }: { people?: PeopleApi }) {
         <Today
           routine={routine}
           name={profile.name}
+          mode={profile.mode ?? 'guided'}
+          onEditRoutine={() => go({ name: 'editRoutine', from: 'today' })}
           onSwitchPerson={multi?.onSwitch}
           onSettings={() => go({ name: 'settings' })}
           onLibrary={() => go({ name: 'library' })}
@@ -182,7 +188,32 @@ function Screens({ people }: { people?: PeopleApi }) {
     case 'summary':
       return <Summary sessionId={screen.sessionId} routine={routine} onHome={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'today' })} />
     case 'settings':
-      return <Settings people={people} profile={profile} onBack={() => go({ name: 'today' })} onProfile={() => go({ name: 'profile' })} />
+      return (
+        <Settings people={people} profile={profile} onBack={() => go({ name: 'today' })} onProfile={() => go({ name: 'profile' })}
+          onEditRoutine={() => go({ name: 'editRoutine', from: 'settings' })}
+          onProfileChange={setProfile} />
+      )
+    case 'editRoutine': {
+      const fromGuided = !isCustom(profile)
+      const back = () => go({ name: screen.from })
+      return (
+        <RoutineEditor
+          title={t('editor.title')}
+          subtitle={fromGuided ? t('editor.subtitleFromGuided') : t('editor.subtitle')}
+          initial={fromGuided ? copyRoutine(generateRoutine(profile)) : profile.customRoutine ?? []}
+          initialCustom={profile.customExercises ?? []}
+          backLabel={t('settings.back')}
+          onBack={back}
+          saveLabel={fromGuided ? t('editor.saveSwitch') : t('onboarding.save')}
+          onSave={async (days, customExercises) => {
+            const { id: _id, createdAt: _c, updatedAt: _u, ...rest } = profile
+            void _id; void _c; void _u
+            setProfile(await saveProfile({ ...rest, mode: 'custom', customRoutine: days, customExercises, daysPerWeek: Math.min(7, days.length) }))
+            go({ name: 'today' })
+          }}
+        />
+      )
+    }
     case 'profile':
       return (
         <Onboarding

@@ -14,7 +14,13 @@
     "progress": "Progress",
     "greeting_morning_name": "Good morning, {{name}}",
     "greeting_afternoon_name": "Good afternoon, {{name}}",
-    "greeting_evening_name": "Good evening, {{name}}"
+    "greeting_evening_name": "Good evening, {{name}}",
+    "noRoutine": "You haven’t written your routine yet",
+    "noRoutineHint": "Add your days and exercises and start logging.",
+    "writeRoutine": "Write my routine",
+    "otherDay": "Do a different day",
+    "editRoutine": "Edit my routine",
+    "ownRoutine": "Have your own routine? Write it yourself"
   },
   "habits": {
     "title": "Today's check-in",
@@ -64,7 +70,10 @@
     "planBw": "{{sets}} sets of {{reps}} reps with your bodyweight",
     "planWith": "At {{weight}} kg · your range: {{min}} to {{max}} reps",
     "planWithBw": "Your range: {{min}} to {{max}} reps",
-    "thisSet": "This set"
+    "thisSet": "This set",
+    "planFixed": "{{sets}} sets of {{reps}} reps",
+    "setSaved": "Set {{n}} saved",
+    "startRest": "Rest {{time}}"
   },
   "rest": {
     "title": "Rest",
@@ -171,7 +180,9 @@
     "aboutSubtitle": "Used to estimate calories and check whether you will reach your goals. Then four questions about your training.",
     "cancel": "Cancel",
     "continue": "Continue",
-    "prev": "Back"
+    "prev": "Back",
+    "titleCustom": "What are you after?",
+    "subtitleCustom": "One question, then you write your routine."
   },
   "library": {
     "title": "Exercises",
@@ -415,5 +426,68 @@
     "deleteConfirm": "{{name}}'s routine, workouts and check-ins will be deleted for good. Export a copy first if you want to keep them.",
     "keep": "Keep",
     "deleteYes": "Yes, delete"
+  },
+  "mode": {
+    "question": "How do you want to train?",
+    "subtitle": "You can change this any time in Settings.",
+    "settingsTitle": "How you train",
+    "timer": "Automatic rest timer",
+    "timerHint": "Turn it off to go straight to the next set; you can still start a rest by hand.",
+    "guided": {
+      "title": "Guide me",
+      "badge": "Guided",
+      "for": "For beginners, or if you’d rather not plan.",
+      "points": [
+        "I build the routine from your goal, days and equipment",
+        "I tell you sets, reps and weight for every exercise",
+        "Rest timer, and every term explained with “?”"
+      ]
+    },
+    "custom": {
+      "title": "I have my own routine",
+      "badge": "My routine",
+      "for": "If you already train and know your plan.",
+      "points": [
+        "Write your own days and exercises, with sets, reps and weight",
+        "Log fast; the timer is optional",
+        "The app works out your progress, records and stats"
+      ]
+    }
+  },
+  "editor": {
+    "title": "My routine",
+    "subtitle": "Write your days and exercises. Tap an exercise to change sets, reps, weight and rest.",
+    "subtitleFromGuided": "We start from your guided routine so you don’t start from scratch. Change, remove or add anything.",
+    "dayN": "Day {{n}}",
+    "dayPlaceholder": "Day name, e.g. Chest and triceps",
+    "removeDay": "Remove day",
+    "emptyDay": "No exercises on this day yet.",
+    "addExercise": "Add exercise",
+    "addDay": "Add day",
+    "invalid": "Each day needs a name and at least one exercise.",
+    "saveFirst": "Save and start",
+    "saveSwitch": "Save and use my routine",
+    "editSlot": "Edit {{name}}",
+    "up": "Move {{name}} up",
+    "down": "Move {{name}} down",
+    "summary": "{{sets}} sets × {{reps}} reps",
+    "restShort": "rest {{time}}",
+    "pickTitle": "Pick an exercise",
+    "create": "Create an exercise that isn’t listed",
+    "createNamed": "Create “{{name}}”",
+    "createTitle": "New exercise",
+    "createName": "Name",
+    "createGroup": "Body area",
+    "createEquipment": "Equipment",
+    "createSave": "Create and add",
+    "sets": "Sets",
+    "rest": "Rest",
+    "repMin": "Min reps",
+    "repMax": "Max reps",
+    "startKg": "Starting weight",
+    "startKgUnset": "I’ll set it at the gym",
+    "slotHint": "If min and max are equal, reps are fixed. Otherwise the app adds weight once you hit the max on every set.",
+    "slotSave": "Done",
+    "slotRemove": "Remove from this day"
   }
 }

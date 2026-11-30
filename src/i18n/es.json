@@ -14,7 +14,13 @@
     "progress": "Progreso",
     "greeting_morning_name": "Buenos días, {{name}}",
     "greeting_afternoon_name": "Buenas tardes, {{name}}",
-    "greeting_evening_name": "Buenas noches, {{name}}"
+    "greeting_evening_name": "Buenas noches, {{name}}",
+    "noRoutine": "Aún no has escrito tu rutina",
+    "noRoutineHint": "Añade tus días y ejercicios y empieza a registrar.",
+    "writeRoutine": "Escribir mi rutina",
+    "otherDay": "Hacer otro día",
+    "editRoutine": "Editar mi rutina",
+    "ownRoutine": "¿Ya tienes tu rutina? Escríbela tú"
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -64,7 +70,10 @@
     "planBw": "{{sets}} series de {{reps}} repeticiones con tu peso corporal",
     "planWith": "Con {{weight}} kg · tu rango: {{min}} a {{max}} repeticiones",
     "planWithBw": "Tu rango: {{min}} a {{max}} repeticiones",
-    "thisSet": "Esta serie"
+    "thisSet": "Esta serie",
+    "planFixed": "{{sets}} series de {{reps}} repeticiones",
+    "setSaved": "Serie {{n}} guardada",
+    "startRest": "Descansar {{time}}"
   },
   "rest": {
     "title": "Descanso",
@@ -171,7 +180,9 @@
     "aboutSubtitle": "Sirven para estimar calorías y ver si llegas a tus objetivos. Luego, cuatro preguntas sobre tu entreno.",
     "cancel": "Cancelar",
     "continue": "Continuar",
-    "prev": "Atrás"
+    "prev": "Atrás",
+    "titleCustom": "¿Qué buscas?",
+    "subtitleCustom": "Una pregunta y después escribes tu rutina."
   },
   "library": {
     "title": "Ejercicios",
@@ -415,5 +426,68 @@
     "deleteConfirm": "Se borrarán para siempre la rutina, los entrenos y los check-ins de {{name}}. Exporta una copia antes si la quieres guardar.",
     "keep": "Mejor no",
     "deleteYes": "Sí, borrar"
+  },
+  "mode": {
+    "question": "¿Cómo quieres entrenar?",
+    "subtitle": "Puedes cambiarlo cuando quieras en Ajustes.",
+    "settingsTitle": "Cómo entrenas",
+    "timer": "Temporizador de descanso automático",
+    "timerHint": "Si lo apagas, pasas a la siguiente serie al momento y puedes lanzar el descanso a mano.",
+    "guided": {
+      "title": "Guíame",
+      "badge": "Guiado",
+      "for": "Para empezar o si no quieres pensar qué hacer.",
+      "points": [
+        "Te creo la rutina según tu objetivo, días y material",
+        "Te digo series, repeticiones y peso en cada ejercicio",
+        "Cuenta los descansos y explica cada término con «?»"
+      ]
+    },
+    "custom": {
+      "title": "Ya tengo mi rutina",
+      "badge": "Mi rutina",
+      "for": "Si ya entrenas y sabes lo que haces.",
+      "points": [
+        "Escribes tus días y ejercicios, con series, repeticiones y peso",
+        "Apuntas rápido; el temporizador es opcional",
+        "La app calcula tu progreso, récords y estadísticas"
+      ]
+    }
+  },
+  "editor": {
+    "title": "Mi rutina",
+    "subtitle": "Escribe tus días y ejercicios. Toca un ejercicio para cambiar series, repeticiones, peso y descanso.",
+    "subtitleFromGuided": "Partimos de tu rutina guiada para que no empieces de cero. Cambia, quita o añade lo que quieras.",
+    "dayN": "Día {{n}}",
+    "dayPlaceholder": "Nombre del día, p. ej. Pecho y tríceps",
+    "removeDay": "Quitar día",
+    "emptyDay": "Este día aún no tiene ejercicios.",
+    "addExercise": "Añadir ejercicio",
+    "addDay": "Añadir día",
+    "invalid": "Cada día necesita un nombre y al menos un ejercicio.",
+    "saveFirst": "Guardar y empezar",
+    "saveSwitch": "Guardar y usar mi rutina",
+    "editSlot": "Editar {{name}}",
+    "up": "Subir {{name}}",
+    "down": "Bajar {{name}}",
+    "summary": "{{sets}} series × {{reps}} reps",
+    "restShort": "descanso {{time}}",
+    "pickTitle": "Elige un ejercicio",
+    "create": "Crear un ejercicio que no está en la lista",
+    "createNamed": "Crear «{{name}}»",
+    "createTitle": "Nuevo ejercicio",
+    "createName": "Nombre",
+    "createGroup": "Zona que trabaja",
+    "createEquipment": "Material",
+    "createSave": "Crear y añadir",
+    "sets": "Series",
+    "rest": "Descanso",
+    "repMin": "Reps mínimas",
+    "repMax": "Reps máximas",
+    "startKg": "Peso para empezar",
+    "startKgUnset": "Lo pongo en el gimnasio",
+    "slotHint": "Si mínimas y máximas son iguales, son repeticiones fijas. Si no, la app te sube el peso cuando llegues a las máximas en todas las series.",
+    "slotSave": "Listo",
+    "slotRemove": "Quitar de este día"
   }
 }

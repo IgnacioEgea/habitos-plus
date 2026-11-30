@@ -18,7 +18,7 @@ export function Library({ profile, onBack }: { profile: Profile; onBack: () => v
     const nq = norm(q.trim())
     return EXERCISES.filter((e) =>
       (!group || PATTERN_GROUP[e.pattern] === group) &&
-      (!nq || norm(`${e.name.es} ${e.name.en}`).includes(nq)),
+      nq.split(/\s+/).every((w) => norm(`${e.name.es} ${e.name.en}`).includes(w)),
     ).sort((a, b) => loc(a.name).localeCompare(loc(b.name)))
   }, [q, group])
 
