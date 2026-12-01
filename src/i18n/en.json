@@ -77,7 +77,8 @@
     "thisSet": "This set",
     "planFixed": "{{sets}} sets of {{reps}} reps",
     "setSaved": "Set {{n}} saved",
-    "startRest": "Rest {{time}}"
+    "startRest": "Rest {{time}}",
+    "upNext": "Up next:"
   },
   "rest": {
     "title": "Rest",
@@ -101,7 +102,9 @@
     "needMoreData_one": "{{count}} more day of check-ins needed for reliable insights.",
     "needMoreData_other": "{{count}} more days of check-ins needed for reliable insights.",
     "insightsSoon": "You have enough data. The analysis arrives in the next step.",
-    "home": "Back to Today"
+    "home": "Back to Today",
+    "byExercise": "Volume by exercise",
+    "delta": "{{value}}% volume vs the last time you did this day"
   },
   "settings": {
     "title": "Settings",

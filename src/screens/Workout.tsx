@@ -9,6 +9,7 @@ import { Stepper } from '../components/Stepper'
 import { Rest } from './Rest'
 import { Sheet } from '../components/Sheet'
 import { HelpTip } from '../components/HelpTip'
+import { GROUP_COLOR, groupOf } from '../data/groupStyle'
 import { fmt } from '../lib/format'
 import { useFocusHeading } from '../lib/useFocusHeading'
 import { usesRestTimer } from '../lib/routineMode'
@@ -117,7 +118,7 @@ export function Workout({ session, day, profile, onFinish }: Props) {
     : null
 
   return (
-    <main className="screen">
+    <main className="screen screen-wide workout" style={{ '--g': GROUP_COLOR[groupOf(exerciseId)] } as React.CSSProperties}>
       <header className="topbar">
         <p className="muted small">{t('workout.exerciseOf', { current: exIndex + 1, total: day.slots.length })}</p>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setPhase('confirm-finish')}>
@@ -131,7 +132,9 @@ export function Workout({ session, day, profile, onFinish }: Props) {
         ))}
       </div>
 
+      <div className="workout-grid">
       <section className="exercise">
+        <p className="ex-group-tag"><i aria-hidden />{t(`groups.${groupOf(exerciseId)}`)} · {t(`equipment.${ex.equipment}`)}</p>
         <h1 className="h1">{loc(ex.name)}</h1>
         {exerciseId !== slot.exerciseId && (
           <p className="muted small">{t('workout.swappedFrom', { name: loc(getExercise(slot.exerciseId).name) })}</p>
@@ -155,9 +158,9 @@ export function Workout({ session, day, profile, onFinish }: Props) {
         </div>
         <div className="set-row">
           <p className="eyebrow">{t('workout.setOf', { current: setIndex + 1, total: slot.sets })}</p>
-          <div className="set-dots" aria-hidden>
+          <div className="set-pills" aria-hidden>
             {Array.from({ length: slot.sets }, (_, i) => (
-              <span key={i} className={i < setIndex ? 'is-done' : i === setIndex ? 'is-now' : ''} />
+              <span key={i} className={i < setIndex ? 'is-done' : i === setIndex ? 'is-now' : ''}>{i < setIndex ? '✓' : i + 1}</span>
             ))}
           </div>
         </div>
@@ -178,7 +181,12 @@ export function Workout({ session, day, profile, onFinish }: Props) {
           )}
         </div>
         {showTech && <p className="technique">{loc(ex.technique)}</p>}
+        {day.slots[exIndex + 1] && (
+          <p className="up-next muted small">{t('workout.upNext')} <strong>{loc(getExercise(day.slots[exIndex + 1].exerciseId).name)}</strong></p>
+        )}
       </section>
+
+      <div className="workout-side">
 
       <section className="controls">
         {isBodyweight ? (
@@ -193,6 +201,8 @@ export function Workout({ session, day, profile, onFinish }: Props) {
         <button type="button" className="btn btn-primary btn-xl" disabled={!target} onClick={confirmSet}>
           {t('workout.done')} ✓
         </button>
+      </div>
+      </div>
       </div>
 
       {phase === 'swap' && (

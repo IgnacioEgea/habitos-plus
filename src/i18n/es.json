@@ -77,7 +77,8 @@
     "thisSet": "Esta serie",
     "planFixed": "{{sets}} series de {{reps}} repeticiones",
     "setSaved": "Serie {{n}} guardada",
-    "startRest": "Descansar {{time}}"
+    "startRest": "Descansar {{time}}",
+    "upNext": "Después:"
   },
   "rest": {
     "title": "Descanso",
@@ -101,7 +102,9 @@
     "needMoreData_one": "Falta {{count}} día de check-in para ver relaciones fiables.",
     "needMoreData_other": "Faltan {{count}} días de check-in para ver relaciones fiables.",
     "insightsSoon": "Ya hay datos suficientes. El análisis llega en el siguiente paso.",
-    "home": "Volver a Hoy"
+    "home": "Volver a Hoy",
+    "byExercise": "Volumen por ejercicio",
+    "delta": "{{value}} % de volumen frente a la última vez que hiciste este día"
   },
   "settings": {
     "title": "Ajustes",
