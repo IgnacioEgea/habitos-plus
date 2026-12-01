@@ -15,7 +15,7 @@ const shortDate = (iso: string) => {
 }
 const r1 = (n: number) => fmt(Math.round(n * 10) / 10)
 
-export function Dashboard({ profile, onBack, onInsights }: { profile: Profile; onBack: () => void; onInsights: () => void }) {
+export function Dashboard({ profile, onInsights }: { profile: Profile; onInsights: () => void }) {
   const { t } = useTranslation()
   const [data, setData] = useState<{ sessions: Session[]; sets: SetEntry[]; habits: HabitDay[] } | null>(null)
 
@@ -32,11 +32,9 @@ export function Dashboard({ profile, onBack, onInsights }: { profile: Profile; o
   if (!data) return <main className="screen" aria-busy />
 
   return (
-    <main className="screen">
-      <header className="topbar">
-        <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>← {t('settings.back')}</button>
-        <h1 className="h2">{t('dashboard.title')}</h1>
-        <span />
+    <main className="screen screen-wide cols">
+      <header className="page-head">
+        <h1 className="h1">{t('dashboard.title')}</h1>
       </header>
       <button type="button" className="btn btn-secondary" onClick={onInsights}>{t('insights.open')} →</button>
       {data.sessions.length === 0 ? (

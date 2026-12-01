@@ -489,5 +489,13 @@
     "slotHint": "Si mínimas y máximas son iguales, son repeticiones fijas. Si no, la app te sube el peso cuando llegues a las máximas en todas las series.",
     "slotSave": "Listo",
     "slotRemove": "Quitar de este día"
+  },
+  "nav": {
+    "label": "Menú principal",
+    "today": "Hoy",
+    "progress": "Progreso",
+    "library": "Ejercicios",
+    "settings": "Ajustes",
+    "close": "Cerrar"
   }
 }

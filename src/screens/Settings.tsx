@@ -16,13 +16,12 @@ import type { Profile } from '../types'
 interface Props {
   profile: Profile
   people?: PeopleApi
-  onBack: () => void
   onProfile: () => void
   onEditRoutine: () => void
   onProfileChange: (p: Profile) => void
 }
 
-export function Settings({ profile, people, onBack, onProfile, onEditRoutine, onProfileChange }: Props) {
+export function Settings({ profile, people, onProfile, onEditRoutine, onProfileChange }: Props) {
   const { t, i18n } = useTranslation()
   const [confirmDelete, setConfirmDelete] = useState(false)
   const age = ageFrom(profile.birthYear)
@@ -66,11 +65,9 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
   }
 
   return (
-    <main className="screen">
-      <header className="topbar">
-        <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>← {t('settings.back')}</button>
-        <h1 className="h2">{t('settings.title')}</h1>
-        <span />
+    <main className="screen screen-wide cols">
+      <header className="page-head">
+        <h1 className="h1">{t('settings.title')}</h1>
       </header>
 
       <section className="card">

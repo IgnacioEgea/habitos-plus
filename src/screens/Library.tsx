@@ -8,7 +8,7 @@ import type { Profile } from '../types'
 /** Case- and accent-insensitive search. */
 const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
-export function Library({ profile, onBack }: { profile: Profile; onBack: () => void }) {
+export function Library({ profile }: { profile: Profile }) {
   const { t } = useTranslation()
   const [q, setQ] = useState('')
   const [group, setGroup] = useState<Group | null>(null)
@@ -23,11 +23,9 @@ export function Library({ profile, onBack }: { profile: Profile; onBack: () => v
   }, [q, group])
 
   return (
-    <main className="screen">
-      <header className="topbar">
-        <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>← {t('settings.back')}</button>
-        <h1 className="h2">{t('library.title')}</h1>
-        <span />
+    <main className="screen screen-wide">
+      <header className="page-head">
+        <h1 className="h1">{t('library.title')}</h1>
       </header>
 
       <input className="search" type="search" placeholder={t('library.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('library.search')} />

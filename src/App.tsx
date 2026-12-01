@@ -20,6 +20,7 @@ import { Onboarding } from './screens/Onboarding'
 import { Library } from './screens/Library'
 import { Dashboard } from './screens/Dashboard'
 import { Insights } from './screens/Insights'
+import { AppShell, type Tab } from './components/AppShell'
 
 type Screen =
   | { name: 'today' }
@@ -157,6 +158,15 @@ function Screens({ people }: { people?: PeopleApi }) {
   if (!profile.name) return <Onboarding initial={profile} onDone={saved} />
   const multi = people && people.entries.length > 1 ? people : undefined
 
+  const tabOf: Partial<Record<Screen['name'], Tab>> = { today: 'today', dashboard: 'progress', insights: 'progress', library: 'library', settings: 'settings' }
+  const tab = tabOf[screen.name]
+  const page = pageFor()
+  if (!tab) return page
+  const toTab = (k: Tab) => go({ name: k === 'progress' ? 'dashboard' : k })
+  return <AppShell tab={tab} onTab={toTab}>{page}</AppShell>
+
+  function pageFor() {
+  if (!profile) return null
   switch (screen.name) {
     case 'today':
       return (
@@ -166,9 +176,6 @@ function Screens({ people }: { people?: PeopleApi }) {
           mode={profile.mode ?? 'guided'}
           onEditRoutine={() => go({ name: 'editRoutine', from: 'today' })}
           onSwitchPerson={multi?.onSwitch}
-          onSettings={() => go({ name: 'settings' })}
-          onLibrary={() => go({ name: 'library' })}
-          onProgress={() => go({ name: 'dashboard' })}
           onStart={async (day) => go({ name: 'workout', session: await startSession(day.id), day })}
         />
       )
@@ -189,7 +196,7 @@ function Screens({ people }: { people?: PeopleApi }) {
       return <Summary sessionId={screen.sessionId} routine={routine} onHome={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'today' })} />
     case 'settings':
       return (
-        <Settings people={people} profile={profile} onBack={() => go({ name: 'today' })} onProfile={() => go({ name: 'profile' })}
+        <Settings people={people} profile={profile} onProfile={() => go({ name: 'profile' })}
           onEditRoutine={() => go({ name: 'editRoutine', from: 'settings' })}
           onProfileChange={setProfile} />
       )
@@ -223,10 +230,11 @@ function Screens({ people }: { people?: PeopleApi }) {
         />
       )
     case 'dashboard':
-      return <Dashboard profile={profile} onBack={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'dashboard' })} />
+      return <Dashboard profile={profile} onInsights={() => go({ name: 'insights', from: 'dashboard' })} />
     case 'insights':
       return <Insights onBack={() => go({ name: screen.from === 'dashboard' ? 'dashboard' : 'today' })} />
     case 'library':
-      return <Library profile={profile} onBack={() => go({ name: 'today' })} />
+      return <Library profile={profile} />
+  }
   }
 }

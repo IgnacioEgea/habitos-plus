@@ -489,5 +489,13 @@
     "slotHint": "If min and max are equal, reps are fixed. Otherwise the app adds weight once you hit the max on every set.",
     "slotSave": "Done",
     "slotRemove": "Remove from this day"
+  },
+  "nav": {
+    "label": "Main menu",
+    "today": "Today",
+    "progress": "Progress",
+    "library": "Exercises",
+    "settings": "Settings",
+    "close": "Close"
   }
 }
