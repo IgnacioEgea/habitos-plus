@@ -174,6 +174,7 @@ function Screens({ people }: { people?: PeopleApi }) {
           routine={routine}
           name={profile.name}
           mode={profile.mode ?? 'guided'}
+          daysPerWeek={profile.daysPerWeek}
           onEditRoutine={() => go({ name: 'editRoutine', from: 'today' })}
           onSwitchPerson={multi?.onSwitch}
           onStart={async (day) => go({ name: 'workout', session: await startSession(day.id), day })}

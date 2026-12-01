@@ -18,9 +18,13 @@
     "noRoutine": "You haven’t written your routine yet",
     "noRoutineHint": "Add your days and exercises and start logging.",
     "writeRoutine": "Write my routine",
-    "otherDay": "Do a different day",
+    "otherDay": "Another day? Pick one",
     "editRoutine": "Edit my routine",
-    "ownRoutine": "Have your own routine? Write it yourself"
+    "ownRoutine": "Have your own routine? Write it yourself",
+    "muscles": "Muscles",
+    "statExercises": "exercises",
+    "statSets": "sets",
+    "statMinutes": "minutes"
   },
   "habits": {
     "title": "Today's check-in",
@@ -497,5 +501,23 @@
     "library": "Exercises",
     "settings": "Settings",
     "close": "Close"
+  },
+  "week": {
+    "title": "Your week",
+    "goalAria": "{{done}} of {{goal}} workouts this week",
+    "goalMet": "Weekly goal met. Nice!",
+    "left_one": "{{count}} workout left to hit your goal",
+    "left_other": "{{count}} workouts left to hit your goal",
+    "daysAria": "Days this week",
+    "trained": "trained",
+    "rest": "no workout",
+    "checkin": "check-in",
+    "legendTrain": "workout (height = volume)",
+    "streak_one": "week in a row on target",
+    "streak_other": "weeks in a row on target",
+    "last": "last workout",
+    "todayShort": "today",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
   }
 }

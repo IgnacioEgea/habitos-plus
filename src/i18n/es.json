@@ -18,9 +18,13 @@
     "noRoutine": "Aún no has escrito tu rutina",
     "noRoutineHint": "Añade tus días y ejercicios y empieza a registrar.",
     "writeRoutine": "Escribir mi rutina",
-    "otherDay": "Hacer otro día",
+    "otherDay": "¿Otro día? Elige cuál",
     "editRoutine": "Editar mi rutina",
-    "ownRoutine": "¿Ya tienes tu rutina? Escríbela tú"
+    "ownRoutine": "¿Ya tienes tu rutina? Escríbela tú",
+    "muscles": "Músculos",
+    "statExercises": "ejercicios",
+    "statSets": "series",
+    "statMinutes": "minutos"
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -497,5 +501,23 @@
     "library": "Ejercicios",
     "settings": "Ajustes",
     "close": "Cerrar"
+  },
+  "week": {
+    "title": "Tu semana",
+    "goalAria": "{{done}} de {{goal}} entrenos esta semana",
+    "goalMet": "Objetivo de la semana cumplido. ¡Bien!",
+    "left_one": "Te queda {{count}} entreno para tu objetivo",
+    "left_other": "Te quedan {{count}} entrenos para tu objetivo",
+    "daysAria": "Días de esta semana",
+    "trained": "entrenado",
+    "rest": "sin entreno",
+    "checkin": "check-in",
+    "legendTrain": "entreno (altura = volumen)",
+    "streak_one": "semana seguida cumpliendo",
+    "streak_other": "semanas seguidas cumpliendo",
+    "last": "último entreno",
+    "todayShort": "hoy",
+    "daysAgo_one": "hace {{count}} día",
+    "daysAgo_other": "hace {{count}} días"
   }
 }
