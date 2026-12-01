@@ -519,5 +519,21 @@
     "todayShort": "hoy",
     "daysAgo_one": "hace {{count}} día",
     "daysAgo_other": "hace {{count}} días"
+  },
+  "progress": {
+    "setsPerWeek": "{{value}} series/sem",
+    "heatAria": "Entrenaste {{count}} días en las últimas {{weeks}} semanas",
+    "less": "Menos",
+    "more": "Más",
+    "cupsDay": "{{value}} /día",
+    "steps": "Pasos",
+    "habitsEmpty": "Haz unos cuantos check-ins y aquí verás cómo van tus hábitos.",
+    "musclesTitle": "Músculos trabajados",
+    "musclesSub": "Series por semana de cada grupo, media de las últimas 4 semanas.",
+    "heatTitle": "Constancia",
+    "heatSub": "Cada cuadro es un día de las últimas 12 semanas; cuanto más intenso, más volumen.",
+    "habitsTitle": "Tus hábitos, últimos 30 días",
+    "habitsSub": "Media de cada hábito y cómo ha ido día a día.",
+    "insightsTeaser": "Descubre si dormir más, la cafeína o los pasos cambian tu rendimiento, con su margen de error."
   }
 }

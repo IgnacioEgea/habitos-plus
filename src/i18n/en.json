@@ -519,5 +519,21 @@
     "todayShort": "today",
     "daysAgo_one": "{{count}} day ago",
     "daysAgo_other": "{{count}} days ago"
+  },
+  "progress": {
+    "setsPerWeek": "{{value}} sets/wk",
+    "heatAria": "You trained {{count}} days in the last {{weeks}} weeks",
+    "less": "Less",
+    "more": "More",
+    "cupsDay": "{{value}} /day",
+    "steps": "Steps",
+    "habitsEmpty": "Do a few check-ins and you'll see your habits here.",
+    "musclesTitle": "Muscles worked",
+    "musclesSub": "Sets per week for each group, averaged over the last 4 weeks.",
+    "heatTitle": "Consistency",
+    "heatSub": "Each square is a day in the last 12 weeks; brighter means more volume.",
+    "habitsTitle": "Your habits, last 30 days",
+    "habitsSub": "Each habit's average and how it went day by day.",
+    "insightsTeaser": "Find out whether more sleep, caffeine or steps change your performance, with a margin of error."
   }
 }

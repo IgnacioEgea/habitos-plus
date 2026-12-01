@@ -7,6 +7,7 @@ import { fmt } from '../lib/format'
 import { bestLifts, dayStreak, e1rmSeries, trackedExercises, weekStreak, weeklyVolume } from '../lib/stats'
 import type { HabitDay, Profile, Session, SetEntry } from '../types'
 import { ColumnChart, LineChart } from '../components/charts'
+import { ConsistencyGrid, HabitSparks, MuscleBars } from '../components/progressCharts'
 import { HelpTip, type Term } from '../components/HelpTip'
 
 const shortDate = (iso: string) => {
@@ -36,18 +37,17 @@ export function Dashboard({ profile, onInsights }: { profile: Profile; onInsight
       <header className="page-head">
         <h1 className="h1">{t('dashboard.title')}</h1>
       </header>
-      <button type="button" className="btn btn-secondary" onClick={onInsights}>{t('insights.open')} →</button>
       {data.sessions.length === 0 ? (
         <section className="card"><p className="muted">{t('dashboard.empty')}</p></section>
       ) : (
-        <Content {...data} profile={profile} />
+        <Content {...data} profile={profile} onInsights={onInsights} />
       )}
       <div style={{ height: 24 }} />
     </main>
   )
 }
 
-function Content({ sessions, sets, habits, profile }: { sessions: Session[]; sets: SetEntry[]; habits: HabitDay[]; profile: Profile }) {
+function Content({ sessions, sets, habits, profile, onInsights }: { sessions: Session[]; sets: SetEntry[]; habits: HabitDay[]; profile: Profile; onInsights: () => void }) {
   const { t } = useTranslation()
   const weeks = useMemo(() => weeklyVolume(sessions, sets), [sessions, sets])
   const tracked = useMemo(() => trackedExercises(sets), [sets])
@@ -139,6 +139,38 @@ function Content({ sessions, sets, habits, profile }: { sessions: Session[]; set
             )}
           </>
         )}
+      </section>
+
+      <section className="card">
+        <div>
+          <h2 className="card-title">{t('progress.musclesTitle')}</h2>
+          <p className="muted small">{t('progress.musclesSub')}</p>
+        </div>
+        <MuscleBars sessions={sessions} sets={sets} />
+      </section>
+
+      <section className="card">
+        <div>
+          <h2 className="card-title">{t('progress.heatTitle')}</h2>
+          <p className="muted small">{t('progress.heatSub')}</p>
+        </div>
+        <ConsistencyGrid sessions={sessions} sets={sets} habits={habits} />
+      </section>
+
+      <section className="card card-span">
+        <div>
+          <h2 className="card-title">{t('progress.habitsTitle')}</h2>
+          <p className="muted small">{t('progress.habitsSub')}</p>
+        </div>
+        <HabitSparks habits={habits} />
+      </section>
+
+      <section className="card card-hero insights-teaser">
+        <div>
+          <h2 className="card-title">{t('insights.title')}</h2>
+          <p className="muted small">{t('progress.insightsTeaser')}</p>
+        </div>
+        <button type="button" className="btn btn-primary" onClick={onInsights}>{t('insights.open')} →</button>
       </section>
 
       {best.length > 0 && (
