@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { EXERCISES, getExercise } from '../data/catalog'
 import { GROUPS, PATTERN_GROUP, type Group } from '../data/groups'
 import { loc } from '../i18n'
+import { GROUP_COLOR } from '../data/groupStyle'
 import type { Profile } from '../types'
 
 /** Case- and accent-insensitive search. */
@@ -32,8 +33,8 @@ export function Library({ profile }: { profile: Profile }) {
       <div className="chips chips-scroll">
         <button type="button" aria-pressed={!group} className={`chip ${!group ? 'is-on' : ''}`} onClick={() => setGroup(null)}>{t('library.all')}</button>
         {GROUPS.map((g) => (
-          <button key={g} type="button" aria-pressed={group === g} className={`chip ${group === g ? 'is-on' : ''}`} onClick={() => setGroup(g)}>
-            {t(`groups.${g}`)}
+          <button key={g} type="button" aria-pressed={group === g} className={`chip chip-dot ${group === g ? 'is-on' : ''}`} onClick={() => setGroup(group === g ? null : g)}>
+            <i style={{ background: GROUP_COLOR[g] }} aria-hidden />{t(`groups.${g}`)}
           </button>
         ))}
       </div>
@@ -45,10 +46,10 @@ export function Library({ profile }: { profile: Profile }) {
           const available = profile.equipment.includes(e.equipment)
           const isOpen = open === e.id
           return (
-            <li key={e.id} className={`lib-item ${available ? '' : 'is-dim'}`}>
+            <li key={e.id} className={`lib-item ${available ? '' : 'is-dim'}`} style={{ '--g': GROUP_COLOR[PATTERN_GROUP[e.pattern]] } as React.CSSProperties}>
               <button type="button" className="lib-head" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : e.id)}>
                 <span className="lib-name">{loc(e.name)}</span>
-                <span className="muted small">{t(`equipment.${e.equipment}`)} · {t(`levels.${e.level}`)}</span>
+                <span className="muted small"><b className="lib-group">{t(`groups.${PATTERN_GROUP[e.pattern]}`)}</b> · {t(`equipment.${e.equipment}`)} · {t(`levels.${e.level}`)}</span>
               </button>
               {isOpen && (
                 <div className="lib-body">
