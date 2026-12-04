@@ -8,6 +8,7 @@ import { HabitCheckin } from '../components/HabitCheckin'
 import { HelpTip } from '../components/HelpTip'
 import { WeekCard } from '../components/WeekCard'
 import { GROUP_COLOR, dayGroups, groupOf } from '../data/groupStyle'
+import { MuscleMap, Pictogram } from '../components/illustrations'
 
 interface Props {
   routine: RoutineDay[]
@@ -39,6 +40,9 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
   // Rough length: ~40 s per set plus the planned rest after it.
   const minutes = Math.max(5, Math.round((day?.slots.reduce((n, s) => n + s.sets * (40 + s.restSec), 0) ?? 0) / 300) * 5)
   const groups = day ? dayGroups(day.slots.map((s) => s.exerciseId)) : []
+  // Muscles of the day: each exercise's main muscle lights up strong, the rest soft.
+  const mains = day ? [...new Set(day.slots.map((s) => getExercise(s.exerciseId).muscles[0]))] : []
+  const extras = day ? [...new Set(day.slots.flatMap((s) => getExercise(s.exerciseId).muscles.slice(1)))].filter((m) => !mains.includes(m)) : []
   const dateLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
@@ -73,10 +77,15 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
             <p className="eyebrow">{t('today.workoutTitle')}</p>
             <span className="mode-badge">{mode === 'custom' ? `✍️ ${t('mode.custom.badge')}` : `🧭 ${t('mode.guided.badge')}`}</span>
           </div>
-          <h2 id="plan-title" className="plan-title">{loc(day.name)}</h2>
+          <div className="plan-head">
+            <div className="plan-head-text">
+              <h2 id="plan-title" className="plan-title">{loc(day.name)}</h2>
           <ul className="group-tags" aria-label={t('today.muscles')}>
             {groups.map((g) => <li key={g}><i style={{ background: GROUP_COLOR[g] }} aria-hidden />{t(`groups.${g}`)}</li>)}
           </ul>
+            </div>
+            <span className="plan-map"><MuscleMap muscles={[...mains, ...extras]} mainCount={mains.length} color={GROUP_COLOR[groups[0] ?? 'legs']} width={44} /></span>
+          </div>
           <div className="plan-stats">
             <div><span className="stat-value tabular">{day.slots.length}</span><span className="muted tiny">{t('today.statExercises')}</span></div>
             <div><span className="stat-value tabular">{totalSets}</span><span className="muted tiny with-help">{t('today.statSets')}<HelpTip term="set" /></span></div>
@@ -98,6 +107,7 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
               const g = groupOf(s.exerciseId)
               return (
                 <li key={s.exerciseId} style={{ '--g': GROUP_COLOR[g] } as React.CSSProperties}>
+                  <span className="ex-pic"><Pictogram pattern={getExercise(s.exerciseId).pattern} color={GROUP_COLOR[g]} width={56} /></span>
                   <span className="ex-name">{loc(getExercise(s.exerciseId).name)}</span>
                   <span className="ex-sub">{s.repMin === s.repMax ? t('workout.planFixed', { sets: s.sets, reps: s.repMin }) : t('workout.planRange', { sets: s.sets, min: s.repMin, max: s.repMax })}</span>
                   <span className="ex-group">{t(`groups.${g}`)}</span>
@@ -126,3 +136,4 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
     </main>
   )
 }
+

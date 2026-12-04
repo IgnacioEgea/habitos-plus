@@ -163,7 +163,8 @@ function Screens({ people }: { people?: PeopleApi }) {
   const page = pageFor()
   if (!tab) return page
   const toTab = (k: Tab) => go({ name: k === 'progress' ? 'dashboard' : k })
-  return <AppShell tab={tab} onTab={toTab}>{page}</AppShell>
+  const me = { name: profile.name, index: Math.max(0, people?.entries.findIndex((e) => e.id === people.activeId) ?? 0) }
+  return <AppShell tab={tab} onTab={toTab} me={me}>{page}</AppShell>
 
   function pageFor() {
   if (!profile) return null

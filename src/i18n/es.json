@@ -193,13 +193,18 @@
   },
   "library": {
     "title": "Ejercicios",
-    "search": "Buscar ejercicio",
+    "search": "Buscar ejercicio o músculo",
     "all": "Todos",
     "count_one": "{{count}} ejercicio",
     "count_other": "{{count}} ejercicios",
     "alternatives": "Alternativas",
     "notAvailable": "No tienes este material",
-    "empty": "Ningún ejercicio coincide."
+    "empty": "Ningún ejercicio coincide.",
+    "main": "Músculo principal",
+    "secondary": "También trabaja",
+    "how": "Cómo se hace",
+    "open": "Ver ficha de {{name}}",
+    "equipmentFilter": "Material"
   },
   "groups": {
     "chest": "Pecho",
@@ -503,7 +508,8 @@
     "progress": "Progreso",
     "library": "Ejercicios",
     "settings": "Ajustes",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "me": "Tu perfil y ajustes"
   },
   "week": {
     "title": "Tu semana",

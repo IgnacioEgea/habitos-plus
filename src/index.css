@@ -1,19 +1,26 @@
 :root {
-  --bg: #0d0f10;
-  --surface: #171a1c;
-  --surface-2: #20252a;
-  --line: #2c3238;
-  --text: #f2f4f5;
-  --muted: #9aa3ab;
+  --bg: #0b0e14;
+  --surface: #141823;
+  --surface-2: #1c2130;
+  --line: #262c3b;
+  --text: #eef1f6;
+  --muted: #959eb0;
   --accent: #c8f560;
-  --accent-ink: #12160a;
-  --accent-soft: rgb(200 245 96 / 0.14);
+  --accent-ink: #11160a;
+  --accent-soft: rgb(200 245 96 / 0.13);
   --danger: #ff7a6b;
-  --radius: 20px;
+  --radius: 24px;
   --tap: 56px;
-  --gutter: 16px;
+  --gutter: 18px;
+  /* One colour per section */
+  --c-train: #c8f560;
+  --c-plan: #7cc8ff;
+  --c-food: #ff9b71;
+  --c-habits: #a99bff;
+  --c-water: #5ad1f0;
+  --display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
   color-scheme: dark;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.45;
   color: var(--text);
   background: var(--bg);
@@ -521,4 +528,98 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .workout .thumb-zone, .summary .thumb-zone { position: static; background: none; padding: 0; margin-top: 8px; }
   .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
   .summary .thumb-zone { max-width: 420px; }
+}
+
+
+/* ================= v3 visual system ================= */
+.h1, .h2, .plan-title, .card-title, .stat-value, .nav-brand, .ring-time, .plan-big, .who-btn, .mode-title, .lib-name, .summary-hero h1 { font-family: var(--display); }
+.h1 { font-size: 32px; font-weight: 750; letter-spacing: -0.03em; }
+.h2 { letter-spacing: -0.02em; }
+.stat-value { letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.card { border-radius: var(--radius); }
+.card-hero { background: radial-gradient(120% 90% at 100% 0%, rgb(200 245 96 / 0.2), transparent 55%), linear-gradient(170deg, #1a2113, var(--surface) 70%); border-color: #344220; }
+.eyebrow { font-size: 12px; letter-spacing: 0.1em; }
+.btn { border-radius: 18px; font-family: var(--display); font-weight: 700; }
+.btn-xl { border-radius: 22px; }
+.chip { display: inline-flex; align-items: center; justify-content: center; }
+.chip.chip-static { cursor: default; }
+.ex-muscles dd::first-letter { text-transform: uppercase; }
+
+/* Floating menu on phones */
+.nav { left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 10px); border: 1px solid var(--line); border-radius: 26px; background: rgb(20 24 35 / 0.9); backdrop-filter: blur(16px); padding: 6px; }
+.nav ul { grid-template-columns: repeat(3, 1fr); }
+.nav-item.is-on { color: var(--c); }
+.nav-item.is-on svg { background: color-mix(in srgb, var(--c) 16%, transparent); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 60%, transparent)); }
+.shell .screen { padding-bottom: calc(env(safe-area-inset-bottom) + 100px); }
+.shell .thumb-zone { bottom: calc(env(safe-area-inset-bottom) + 88px); }
+.me-btn { background: none; border: 0; padding: 0; display: flex; align-items: center; gap: 10px; color: var(--text); text-align: left; }
+.me-btn .avatar { width: 42px; height: 42px; font-size: 18px; font-family: var(--display); }
+.me-btn.is-on .avatar { outline: 2px solid var(--text); outline-offset: 2px; }
+.me-text { display: none; }
+.me-side { display: none; }
+.me-top { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top) + 18px); right: var(--gutter); }
+.shell { position: relative; }
+.shell .page-head, .shell .today .topbar { padding-right: 56px; }
+@media (min-width: 900px) {
+  .nav { left: 0; right: auto; top: 0; bottom: 0; border-radius: 0; border: 0; border-right: 1px solid var(--line); background: #0e1219; padding: 28px 16px; display: flex; flex-direction: column; }
+  .nav ul { grid-template-columns: 1fr; }
+  .nav-item.is-on { background: color-mix(in srgb, var(--c) 13%, transparent); }
+  .nav-item.is-on svg { background: none; filter: none; }
+  .me-top { display: none; }
+  .me-side { display: flex; margin-top: auto; padding: 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); width: 100%; min-height: 60px; }
+  .me-side:hover { border-color: var(--muted); }
+  .me-text { display: flex; flex-direction: column; font-size: 14px; line-height: 1.25; min-width: 0; }
+  .me-text span { color: var(--muted); font-size: 12.5px; }
+  .shell .page-head, .shell .today .topbar { padding-right: 0; }
+  .h1 { font-size: 40px; }
+}
+
+/* Today: muscle map in the hero, drawing per exercise */
+.plan-head { display: flex; justify-content: space-between; gap: 12px; }
+.plan-head-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.plan-map { flex: none; margin-top: -6px; }
+.plan-title { font-size: 34px; }
+.mmap { display: inline-flex; gap: 3px; }
+.mmap-fig { display: block; }
+.mmap-main { filter: drop-shadow(0 0 3px currentColor); }
+.ex-cards li { grid-template-columns: 56px 1fr auto; padding: 6px 12px 6px 14px; align-items: center; }
+.ex-cards .ex-pic { grid-row: 1 / span 2; width: 56px; height: 44px; border-radius: 12px; background: var(--bg); display: grid; place-items: center; overflow: hidden; }
+.ex-cards .ex-name { grid-column: 2; }
+.ex-cards .ex-sub { grid-column: 2; }
+.ex-cards .ex-group { grid-column: 3; }
+
+/* Pictograms */
+.picto path, .picto circle { stroke-linecap: round; stroke-linejoin: round; }
+.picto-bd { fill: none; stroke: #dfe3ea; stroke-width: 8; }
+.picto-on { fill: none; stroke: var(--on); stroke-width: 9; }
+.picto-hd { fill: #dfe3ea; }
+.picto-eq { fill: none; stroke: #6b7487; stroke-width: 5; }
+.picto-pl { fill: var(--bg); stroke: #6b7487; stroke-width: 5; }
+.picto-floor { stroke: #2a3142; stroke-width: 3; }
+
+/* Library */
+.filters { display: flex; flex-direction: column; gap: 8px; }
+.lib-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lib-card { width: 100%; height: 100%; padding: 0; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+.lib-card:hover { border-color: var(--g); }
+.lib-card.is-dim { opacity: 0.6; }
+.lib-pic { position: relative; display: grid; place-items: center; height: 112px; background: linear-gradient(180deg, color-mix(in srgb, var(--g) 10%, var(--surface-2)), var(--surface)); }
+.lib-mini { position: absolute; top: 8px; right: 8px; background: rgb(11 14 20 / 0.55); border-radius: 10px; padding: 4px 6px; }
+.lib-text { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
+.lib-card .lib-name { font-size: 15px; font-weight: 650; line-height: 1.25; }
+.ex-hero { position: relative; display: grid; place-items: center; border-radius: 20px; min-height: 200px;
+  background: radial-gradient(70% 70% at 40% 45%, color-mix(in srgb, var(--g) 18%, transparent), transparent 70%), var(--bg); }
+.ex-hero-map { position: absolute; right: 10px; bottom: 10px; background: rgb(20 24 35 / 0.75); border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
+.ex-muscles { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+.ex-muscles dd { margin: 2px 0 0; font-weight: 650; }
+.steps { list-style: none; padding: 0; margin-top: 10px; display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; color: #d3d9e3; }
+.steps li::before { counter-increment: s; content: counter(s); width: 28px; height: 28px; border-radius: 9px; background: var(--surface-2); display: grid; place-items: center; font: 700 13px var(--display); color: var(--accent); }
+.alt-grid { list-style: none; padding: 0; margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.alt-card { width: 100%; height: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 6px 6px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25; }
+@media (min-width: 700px) { .lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .lib-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (forced-colors: active) {
+  .picto-on, .picto-bd { stroke: CanvasText; } .picto-hd { fill: CanvasText; }
+  .mmap-fig path { forced-color-adjust: none; }
 }

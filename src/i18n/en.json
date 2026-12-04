@@ -193,13 +193,18 @@
   },
   "library": {
     "title": "Exercises",
-    "search": "Search exercises",
+    "search": "Search exercise or muscle",
     "all": "All",
     "count_one": "{{count}} exercise",
     "count_other": "{{count}} exercises",
     "alternatives": "Alternatives",
     "notAvailable": "You don't have this equipment",
-    "empty": "No exercises match."
+    "empty": "No exercises match.",
+    "main": "Main muscle",
+    "secondary": "Also works",
+    "how": "How to do it",
+    "open": "Open {{name}}",
+    "equipmentFilter": "Equipment"
   },
   "groups": {
     "chest": "Chest",
@@ -503,7 +508,8 @@
     "progress": "Progress",
     "library": "Exercises",
     "settings": "Settings",
-    "close": "Close"
+    "close": "Close",
+    "me": "Your profile and settings"
   },
   "week": {
     "title": "Your week",

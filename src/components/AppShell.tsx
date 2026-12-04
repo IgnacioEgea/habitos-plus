@@ -2,42 +2,55 @@ import { useTranslation } from 'react-i18next'
 
 export type Tab = 'today' | 'progress' | 'library' | 'settings'
 
-const ICONS: Record<Tab, string> = {
+/** Sections in the menu. Settings lives behind the avatar instead. */
+const TABS: Exclude<Tab, 'settings'>[] = ['today', 'progress', 'library']
+
+const ICONS: Record<Exclude<Tab, 'settings'>, string> = {
   today: 'M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 8h14v10H5V10Zm2 2v3h3v-3H7Z',
   progress: 'M4 20h16v-2H4v2Zm1-4h3V9H5v7Zm5.5 0h3V4h-3v12Zm5.5 0h3v-5h-3v5Z',
   library: 'M2 10h2V7h2v10H4v-3H2v-4Zm5-4h2v12H7V6Zm3 5h4v2h-4v-2Zm5-5h2v12h-2V6Zm3 1h2v3h2v4h-2v3h-2V7Z',
-  settings: 'M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.7 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.5h4l.3-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z',
 }
 
-const LABELS: Record<Tab, string> = {
-  today: 'nav.today',
-  progress: 'nav.progress',
-  library: 'nav.library',
-  settings: 'nav.settings',
+/** Each section has its own colour so people can tell where they are without reading. */
+export const SECTION_COLOR: Record<Tab, string> = {
+  today: 'var(--c-train)', progress: 'var(--c-habits)', library: 'var(--c-train)', settings: 'var(--text)',
 }
+
+export interface Me { name: string; index: number }
 
 /**
- * The app's frame: a fixed menu (bottom bar on phones, sidebar on wide
- * screens) around the main sections. Focused flows (workout, editor) render
- * without it so nothing competes with the task.
+ * The app's frame: a floating menu at the bottom on phones and a sidebar on
+ * wide screens, plus the person's avatar, which opens profile and settings.
+ * Focused flows (workout, editor) render without it.
  */
-export function AppShell({ tab, onTab, children }: { tab: Tab; onTab: (t: Tab) => void; children: React.ReactNode }) {
+export function AppShell({ tab, onTab, me, children }: { tab: Tab; onTab: (t: Tab) => void; me?: Me; children: React.ReactNode }) {
   const { t } = useTranslation()
+  const initial = me?.name.trim().charAt(0).toUpperCase() || '?'
+  const meButton = (cls: string) => (
+    <button type="button" className={`me-btn ${cls} ${tab === 'settings' ? 'is-on' : ''}`} aria-current={tab === 'settings' ? 'page' : undefined}
+      onClick={() => onTab('settings')} aria-label={t('nav.me')}>
+      <span className={`avatar avatar-${(me?.index ?? 0) % 3} avatar-sm`} aria-hidden>{initial}</span>
+      <span className="me-text"><b>{me?.name}</b><span>{t('nav.settings')}</span></span>
+    </button>
+  )
   return (
-    <div className="shell">
+    <div className="shell" style={{ '--sec': SECTION_COLOR[tab] } as React.CSSProperties}>
       <nav className="nav" aria-label={t('nav.label')}>
         <p className="nav-brand" aria-hidden>Hábitos<span>+</span></p>
         <ul>
-          {(Object.keys(ICONS) as Tab[]).map((k) => (
+          {TABS.map((k) => (
             <li key={k}>
-              <button type="button" className={`nav-item ${tab === k ? 'is-on' : ''}`} aria-current={tab === k ? 'page' : undefined} onClick={() => onTab(k)}>
+              <button type="button" className={`nav-item ${tab === k ? 'is-on' : ''}`} style={{ '--c': SECTION_COLOR[k] } as React.CSSProperties}
+                aria-current={tab === k ? 'page' : undefined} onClick={() => onTab(k)}>
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden><path fill="currentColor" d={ICONS[k]} /></svg>
-                <span>{t(LABELS[k])}</span>
+                <span>{t(`nav.${k}`)}</span>
               </button>
             </li>
           ))}
         </ul>
+        {meButton('me-side')}
       </nav>
+      {meButton('me-top')}
       <div className="shell-main">{children}</div>
     </div>
   )
