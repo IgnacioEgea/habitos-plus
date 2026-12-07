@@ -489,5 +489,11 @@
     "slotHint": "If min and max are equal, reps are fixed. Otherwise the app adds weight once you hit the max on every set.",
     "slotSave": "Done",
     "slotRemove": "Remove from this day"
+  },
+  "usage": {
+    "title": "Anonymous usage stats",
+    "hint": "To improve the app it counts which features get used (for example “set logged”), with no cookies or identifiers. Your weights, habits, name or anything that identifies you never leave the device.",
+    "toggle": "Share anonymous stats",
+    "browserNo": "Your browser asks not to be tracked, so nothing is sent."
   }
 }

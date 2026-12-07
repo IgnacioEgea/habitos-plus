@@ -1,6 +1,6 @@
 # Hábitos + · Habits +
 
-> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes (21 días) y siempre con su intervalo de confianza del 95 %. Incluye un modo demo con 12 semanas de datos sintéticos y efectos plantados: la app detecta el efecto del sueño (plantado +5 %, detectado +2,7 %, IC 1,3–4,1 %) y no se inventa efectos donde no los hay. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
+> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes (21 días) y siempre con su intervalo de confianza del 95 %. Incluye un modo demo con 12 semanas de datos sintéticos y efectos plantados: la app detecta el efecto del sueño (plantado +5 %, detectado +2,7 %, IC 1,3–4,1 %) y no se inventa efectos donde no los hay. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Para medir el uso solo cuenta funciones de forma anónima (sin cookies ni identificadores) y tiene un panel privado de KPIs en `/#kpis`. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
 
 A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whether your habits actually move your training.
 
@@ -13,7 +13,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 - **10-second habit check-in** – sleep, caffeine, steps, mood and energy (1–5).
 - **Honest statistics** – habit ↔ performance relationships only appear after 21 check-in days and 12 matching workouts, always with a 95% confidence interval.
 - **Demo mode** – one tap loads 12 weeks of synthetic data with known, planted effects, so you can see the full app and check that the statistics find what was planted.
-- **Local-first** – everything lives in IndexedDB on the device. Export/import a JSON backup at any time. No accounts, no tracking.
+- **Local-first** – everything lives in IndexedDB on the device. Export/import a JSON backup at any time. No accounts, no cookies; only anonymous feature counters ([details](#anonymous-usage-stats)).
 - **Installable & offline** – a PWA with a service worker; works in the gym basement.
 - **Bilingual** – Spanish and English, following the phone's language by default.
 
@@ -94,6 +94,22 @@ A PR is an estimated 1RM (Epley) above every earlier session for that exercise. 
 ### Data model
 IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date). Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
 
+## Anonymous usage stats
+
+To learn which features people actually use, the app counts events. It is designed so the numbers can never point back to a person:
+
+- **What is sent:** event names from a fixed list (`set_logged`, `checkin`, `view:dashboard`…), the app language, the local hour, and two yes/no flags computed on the device: *first visit ever* and *first visit today*. Never weights, habits, names, ids or free text. The server drops anything not on the list.
+- **What is stored:** only daily counters (`2026-12-07 → set_logged: 412`) in Upstash Redis, kept 400 days. No cookies, no IP addresses, no user-agent strings. Device type and country are read from the request and stored as a counter, once per browser per day.
+- **Who is counted:** nobody whose browser sends *Do Not Track* or *Global Privacy Control*, nobody who turns it off in **Settings → Anonymous usage stats**, and not the owner's own devices.
+
+**Owner panel:** `/#kpis` (not linked anywhere) asks for a key and reads `/api/stats`, which checks it against the `STATS_KEY` environment variable. It shows daily visits, new vs returning browsers, an activation funnel (open → profile → first finished workout) with 95% Wilson intervals, workout completion, most-used features, device / language / country and time of day. "See it with sample data" shows the design with clearly labelled made-up numbers.
+
+![Usage panel with sample data](docs/img/usage-panel.png)
+
+Setup (once): in Vercel → Storage, add **Upstash for Redis** (free plan) to the project, add a `STATS_KEY` environment variable, and redeploy. Code: `api/_usage.ts` (validation and counters), `api/e.ts` (collect), `api/stats.ts` (read), `src/lib/usage.ts` (client), `src/stats/` (panel).
+
+> **En español:** la app cuenta qué funciones se usan con contadores diarios anónimos, sin cookies ni identificadores; se puede desactivar en Ajustes y respeta «No rastrear». El panel privado está en `/#kpis` y pide una clave.
+
 ## Accessibility
 
 Audited with axe-core (WCAG 2.2 AA + best practices) on every screen in an emulated iPhone, plus manual keyboard and screen-reader checks. Zero violations remain.
@@ -118,7 +134,9 @@ npm run build    # type-check + production build (with service worker)
 ## Project structure
 
 ```
+api/          Vercel functions: anonymous usage counters (e.ts) and the owner's stats (stats.ts)
 src/
+  stats/      private usage panel at /#kpis
   data/       exercises.json (catalog with linked alternatives), muscle groups
   db/         IndexedDB layer, export/import
   i18n/       es.json, en.json
