@@ -8,6 +8,7 @@ import { bestLifts, dayStreak, e1rmSeries, trackedExercises, weekStreak, weeklyV
 import type { HabitDay, Profile, Session, SetEntry } from '../types'
 import { ColumnChart, LineChart } from '../components/charts'
 import { ConsistencyGrid, HabitSparks, MuscleBars } from '../components/progressCharts'
+import { Goals } from '../components/Goals'
 import { HelpTip, type Term } from '../components/HelpTip'
 
 const shortDate = (iso: string) => {
@@ -16,7 +17,7 @@ const shortDate = (iso: string) => {
 }
 const r1 = (n: number) => fmt(Math.round(n * 10) / 10)
 
-export function Dashboard({ profile, onInsights }: { profile: Profile; onInsights: () => void }) {
+export function Dashboard({ profile, onChange, onInsights }: { profile: Profile; onChange: (values: Partial<Profile>) => Promise<void>; onInsights: () => void }) {
   const { t } = useTranslation()
   const [data, setData] = useState<{ sessions: Session[]; sets: SetEntry[]; habits: HabitDay[] } | null>(null)
 
@@ -37,6 +38,7 @@ export function Dashboard({ profile, onInsights }: { profile: Profile; onInsight
       <header className="page-head">
         <h1 className="h1">{t('dashboard.title')}</h1>
       </header>
+      <Goals profile={profile} sessions={data.sessions} sets={data.sets} onChange={onChange} />
       {data.sessions.length === 0 ? (
         <section className="card"><p className="muted">{t('dashboard.empty')}</p></section>
       ) : (

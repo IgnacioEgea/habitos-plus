@@ -87,10 +87,23 @@ export interface Profile extends BaseRecord, PersonalInfo {
   /** Food diary without calories, grams or targets. */
   hideFoodNumbers?: boolean
   favoriteFoods?: string[]
+  goals?: GoalItem[]
   goal: Goal
   daysPerWeek: number
   equipment: Equipment[]
   level: Level
+}
+
+/** Something to reach: a body weight, or an estimated 1RM on one exercise. */
+export interface GoalItem {
+  id: Id
+  kind: 'weight' | 'lift'
+  exerciseId?: string
+  target: number
+  /** Where it stood when the goal was set. */
+  start: number
+  startDate: string
+  deadline?: string
 }
 
 export interface Session extends BaseRecord {
@@ -149,9 +162,10 @@ export interface OwnFood extends BaseRecord {
   kind: 'food' | 'dish'
 }
 
-/** Water and supplements, one record per local date. */
+/** Water, supplements and body weight, one record per local date. */
 export interface IntakeDay extends BaseRecord {
   date: string
   waterMl: number
   creatine?: boolean
+  weightKg?: number
 }
