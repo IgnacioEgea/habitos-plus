@@ -153,7 +153,7 @@
       },
       "fatLoss": {
         "label": "Perder grasa",
-        "hint": "Conservar músculo con sesiones densas y descansos cortos. La dieta queda fuera de la app."
+        "hint": "Conservar músculo con sesiones densas y descansos cortos. En Comida tienes un rango de calorías orientativo."
       },
       "endurance": {
         "label": "Resistencia",
@@ -524,7 +524,8 @@
     "settings": "Ajustes",
     "close": "Cerrar",
     "me": "Tu perfil y ajustes",
-    "plan": "Plan"
+    "plan": "Plan",
+    "food": "Comida"
   },
   "week": {
     "title": "Tu semana",
@@ -625,5 +626,112 @@
         "body": "A partir de 21 días ves qué hábitos van de la mano de tus mejores entrenos. Si no está claro, te lo dice."
       }
     }
+  },
+  "food": {
+    "title": "Comida",
+    "day": "Día",
+    "prevDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "yesterday": "ayer",
+    "summary": "Resumen del día",
+    "mealsTitle": "Comidas del día",
+    "meals": {
+      "breakfast": "Desayuno",
+      "lunch": "Comida",
+      "snack": "Merienda",
+      "dinner": "Cena"
+    },
+    "addTitle": {
+      "breakfast": "Añadir al desayuno",
+      "lunch": "Añadir a la comida",
+      "snack": "Añadir a la merienda",
+      "dinner": "Añadir a la cena"
+    },
+    "same": {
+      "breakfast": "Mismo desayuno que el día anterior",
+      "lunch": "Misma comida que el día anterior",
+      "snack": "Misma merienda que el día anterior",
+      "dinner": "Misma cena que el día anterior"
+    },
+    "energy": "Energía",
+    "protein": "Proteína",
+    "carbs": "Hidratos",
+    "fat": "Grasas",
+    "ofRange": "de {{lo}}–{{hi}} kcal",
+    "ringAria": "{{kcal}} kilocalorías de un rango de {{lo}} a {{hi}}",
+    "ringAriaPlain": "{{kcal}} kilocalorías",
+    "minor": "Hasta los 18 años las necesidades cambian mucho de una persona a otra, así que aquí no te ponemos objetivos. Si tienes dudas, habla con tu médico o con un nutricionista.",
+    "missing": "Con tu edad, altura y peso puedo calcular un rango de calorías y proteína para ti.",
+    "complete": "Completar mis datos",
+    "search": "Buscar alimento o plato",
+    "show": "Mostrar",
+    "tabs": {
+      "recent": "Recientes",
+      "favorites": "Favoritos",
+      "mine": "Mis platos",
+      "all": "Todos"
+    },
+    "empty": {
+      "recent": "Aquí verás lo último que hayas apuntado.",
+      "favorites": "Abre un alimento y marca la estrella para tenerlo aquí.",
+      "mine": "Guarda una comida como plato o crea un alimento y aparecerá aquí.",
+      "all": ""
+    },
+    "none": "No encuentro «{{q}}». Puedes crearlo con los datos de la etiqueta.",
+    "added": "{{name}}, añadido",
+    "addOne": "Añadir {{name}}, {{serving}}",
+    "finish_one": "Listo, {{count}} añadido",
+    "finish_other": "Listo, {{count}} añadidos",
+    "create": "Crear un alimento",
+    "newTitle": "Nuevo alimento",
+    "newHint": "Copia los datos de la etiqueta. Si vienen por 100 g, deja 100 en la ración.",
+    "servingSize": "Ración",
+    "saveAndAdd": "Guardar y añadir",
+    "impossible": "Revisa los números: no pueden sumar más que el peso de la ración.",
+    "source": "Valores aproximados por ración, de la base de datos del USDA (SR28). Los platos se calculan sumando sus ingredientes.",
+    "servings": "Ración: {{serving}}",
+    "grams": "O escribe los gramos",
+    "favorite": "Favorito",
+    "deleteOwn": "Borrar de mis platos",
+    "remove": "Quitar",
+    "editItem": "Cambiar {{name}}",
+    "saveDish": "Guardar como plato",
+    "dishHint": "Guarda junto lo que has apuntado ({{items}}) para añadirlo otro día de una vez.",
+    "dishName": "Nombre del plato",
+    "saveDishYes": "Guardar plato",
+    "dishSaved": "{{name}} está en Mis platos",
+    "water": "Agua",
+    "waterOf": "de {{goal}} L",
+    "lessWater": "Quitar un vaso de 250 ml",
+    "moreWater": "Añadir un vaso de 250 ml",
+    "supplements": "Suplementos",
+    "creatine": "Creatina",
+    "creatineDays_one": "{{count}} de los últimos 28 días",
+    "creatineDays_other": "{{count}} de los últimos 28 días",
+    "shake": "Batido",
+    "shakeHint": "Suma 30 g de proteína en polvo a la merienda",
+    "weekTitle": "Últimos 7 días",
+    "weekAvg_one": "Media de {{count}} día: {{kcal}} kcal y {{protein}} g de proteína.",
+    "weekAvg_other": "Media de {{count}} días completos: {{kcal}} kcal y {{protein}} g de proteína.",
+    "weekFew": "Con tres días completos verás aquí tu media.",
+    "weekKey": "La franja es tu rango. Las barras rayadas son días a medias y no cuentan en la media.",
+    "guideTitle": "Cómo se calcula tu rango",
+    "activityHint": "Aparte de entrenar, ¿cómo es tu día?",
+    "activity": {
+      "low": "Casi siempre sentado",
+      "medium": "De pie o andando a ratos",
+      "high": "Trabajo físico"
+    },
+    "guideBody": "Sale de tu edad, altura, peso, actividad y objetivo. Es una orientación: si en 2 o 3 semanas tu peso no va hacia donde quieres, ajústalo.",
+    "cautious": "Tu peso está por debajo de lo recomendado para tu altura, así que no te proponemos comer menos. Coméntalo con un médico o un nutricionista.",
+    "showNumbers": "Mostrar calorías y gramos",
+    "showNumbersHint": "Apágalo si prefieres apuntar solo lo que comes.",
+    "disclaimer": "Son estimaciones y no sustituyen a un médico ni a un dietista-nutricionista. Si contar calorías te genera malestar, apaga los números y busca apoyo profesional.",
+    "todayEmpty": "Apunta lo que comes hoy",
+    "todayOf": "{{kcal}} de {{lo}}–{{hi}} kcal · {{protein}} g de proteína",
+    "todayPlain": "{{kcal}} kcal · {{protein}} g de proteína",
+    "itemsLogged_one": "{{count}} alimento apuntado",
+    "itemsLogged_other": "{{count}} alimentos apuntados",
+    "optionsTitle": "Opciones"
   }
 }

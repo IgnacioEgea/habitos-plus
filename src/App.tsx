@@ -9,6 +9,7 @@ import { clearStartNow, exitDemo, shouldStartNow } from './lib/demoMode'
 import { nowIso } from './lib/dates'
 import { Welcome } from './screens/Welcome'
 import { Plan } from './screens/Plan'
+import { FoodDiary } from './screens/FoodDiary'
 import { useTranslation } from 'react-i18next'
 import { useFocusHeading } from './lib/useFocusHeading'
 import { copyRoutine, isCustom, routineFor } from './lib/routineMode'
@@ -29,6 +30,7 @@ import { AppShell, type Tab } from './components/AppShell'
 type Screen =
   | { name: 'today' }
   | { name: 'plan' }
+  | { name: 'food' }
   | { name: 'workout'; session: Session; day: RoutineDay; logged?: SetEntry[] }
   | { name: 'summary'; sessionId: string }
   | { name: 'settings' }
@@ -173,7 +175,7 @@ function Screens({ people }: { people?: PeopleApi }) {
   if (!profile.name) return <Onboarding initial={profile} onDone={saved} />
   const multi = people && people.entries.length > 1 ? people : undefined
 
-  const tabOf: Partial<Record<Screen['name'], Tab>> = { today: 'today', plan: 'plan', dashboard: 'progress', insights: 'progress', library: 'library', settings: 'settings' }
+  const tabOf: Partial<Record<Screen['name'], Tab>> = { today: 'today', plan: 'plan', food: 'food', dashboard: 'progress', insights: 'progress', library: 'library', settings: 'settings' }
   const tab = tabOf[screen.name]
   const page = pageFor()
   if (!tab) return page
@@ -185,6 +187,14 @@ function Screens({ people }: { people?: PeopleApi }) {
     track('workout_start')
     await closeOpenSessions()
     go({ name: 'workout', session: await startSession(day.id), day })
+  }
+
+  /** Save a few profile fields without leaving the screen. */
+  async function change(values: Partial<Profile>) {
+    if (!profile) return
+    const { id: _id, createdAt: _c, updatedAt: _u, ...rest } = profile
+    void _id; void _c; void _u
+    setProfile(await saveProfile({ ...rest, ...values }))
   }
 
   function pageFor() {
@@ -201,6 +211,7 @@ function Screens({ people }: { people?: PeopleApi }) {
           onSwitchPerson={multi?.onSwitch}
           profile={profile}
           onStart={start}
+          onFood={() => go({ name: 'food' })}
           onResume={(session, day, logged) => { track('workout_resume'); go({ name: 'workout', session, day, logged }) }}
         />
       )
@@ -208,12 +219,10 @@ function Screens({ people }: { people?: PeopleApi }) {
       return (
         <Plan profile={profile} routine={routine} onStart={start}
           onEditRoutine={() => go({ name: 'editRoutine', from: 'plan' })}
-          onChange={async (values) => {
-            const { id: _id, createdAt: _c, updatedAt: _u, ...rest } = profile
-            void _id; void _c; void _u
-            setProfile(await saveProfile({ ...rest, ...values }))
-          }} />
+          onChange={change} />
       )
+    case 'food':
+      return <FoodDiary profile={profile} onChange={change} onProfile={() => go({ name: 'profile' })} />
     case 'workout':
       return (
         <Workout

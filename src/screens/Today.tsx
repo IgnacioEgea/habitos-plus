@@ -9,6 +9,7 @@ import { plannedSets, positionFrom } from '../lib/resume'
 import { loc } from '../i18n'
 import type { Profile, RoutineDay, RoutineMode, Session, SetEntry } from '../types'
 import { HabitCheckin } from '../components/HabitCheckin'
+import { FoodToday } from '../components/FoodToday'
 import { HelpTip } from '../components/HelpTip'
 import { WeekCard } from '../components/WeekCard'
 import { GROUP_COLOR, dayGroups, groupOf } from '../data/groupStyle'
@@ -23,6 +24,7 @@ interface Props {
   mode: RoutineMode
   daysPerWeek: number
   onEditRoutine: () => void
+  onFood: () => void
   /** Present only when the device has more than one person. */
   onSwitchPerson?: () => void
 }
@@ -33,7 +35,7 @@ function greetingKey(h = new Date().getHours()) {
   return 'today.greeting_evening'
 }
 
-export function Today({ routine, profile, onStart, onResume, name, daysPerWeek, onSwitchPerson, mode, onEditRoutine }: Props) {
+export function Today({ routine, profile, onStart, onResume, name, daysPerWeek, onSwitchPerson, mode, onEditRoutine, onFood }: Props) {
   const { t, i18n } = useTranslation()
   const [day, setDay] = useState<RoutineDay | null>(null)
   const [open, setOpen] = useState<OpenWorkout | null>(null)
@@ -192,6 +194,7 @@ export function Today({ routine, profile, onStart, onResume, name, daysPerWeek, 
       <div className="today-col">
         <div className="today-week"><WeekCard daysPerWeek={daysPerWeek} /></div>
         <div className="today-habits"><HabitCheckin /></div>
+        <div className="today-food"><FoodToday profile={profile} onOpen={onFood} /></div>
       </div>
       </div>
     </main>

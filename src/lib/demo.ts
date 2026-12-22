@@ -3,7 +3,9 @@ import { SCHEMA_VERSION, type ExportFile } from '../db/db'
 import { localDate } from './dates'
 import { nextTarget, startWeight } from './progression'
 import { generateRoutine } from './routine'
-import type { HabitDay, Profile, Session, SetEntry } from '../types'
+import { findFood } from '../data/foods'
+import { nutrientsFor } from './nutrition'
+import type { FoodEntry, HabitDay, IntakeDay, Meal, Profile, Session, SetEntry } from '../types'
 
 /**
  * Effects baked into the synthetic data, as a fraction of performance.
@@ -54,7 +56,7 @@ export function generateDemo(today = new Date(), seed = DEMO_SEED): ExportFile {
   const stamp = (d: Date) => d.toISOString()
   const rec = (d: Date) => ({ id: r.uuid(), createdAt: stamp(d), updatedAt: stamp(d) })
 
-  const profile: Profile = { ...rec(start), name: 'Alex', birthYear: today.getFullYear() - 29, heightCm: 178, weightKg: 78, sex: 'male', goal: 'hypertrophy', daysPerWeek: 4, level: 'intermediate', equipment: ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'] }
+  const profile: Profile = { ...rec(start), name: 'Alex', birthYear: today.getFullYear() - 29, heightCm: 178, weightKg: 78, sex: 'male', activity: 'low', goal: 'hypertrophy', daysPerWeek: 4, level: 'intermediate', equipment: ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'] }
   const routine = generateRoutine(profile)
   const sessions: Session[] = [], sets: SetEntry[] = [], habits: HabitDay[] = []
   const lastSets = new Map<string, SetEntry[]>()
@@ -110,5 +112,62 @@ export function generateDemo(today = new Date(), seed = DEMO_SEED): ExportFile {
       lastSets.set(ex.id, done)
     }
   }
-  return { app: 'habitos-plus', schemaVersion: SCHEMA_VERSION, exportedAt: stamp(today), profile: [profile], sessions, sets, habits }
+  const { food, intake } = demoFood(today, seed)
+  return { app: 'habitos-plus', schemaVersion: SCHEMA_VERSION, exportedAt: stamp(today), profile: [profile], sessions, sets, habits, food, ownFoods: [], intake }
+}
+
+const MENUS: Record<Meal, [string, number][][]> = {
+  breakfast: [
+    [['oats', 60], ['milk-semi', 250], ['banana', 120], ['blueberries', 80]],
+    [['tomato-toast', 220], ['milk-coffee', 180], ['orange', 150]],
+    [['yogurt-greek', 250], ['granola', 60], ['strawberries', 150]],
+  ],
+  lunch: [
+    [['chicken-rice', 420], ['mixed-salad', 225], ['apple', 180]],
+    [['lentil-stew', 400], ['bread', 60], ['orange', 150]],
+    [['pasta-bolognese', 440], ['mixed-salad', 225], ['yogurt', 125]],
+    [['salmon', 170], ['potato', 280], ['broccoli', 200], ['olive-oil', 10]],
+  ],
+  snack: [
+    [['whey', 30], ['banana', 120], ['almonds', 30]],
+    [['ham-cheese-roll', 155]],
+    [['yogurt-greek', 125], ['walnuts', 30], ['apple', 180]],
+  ],
+  dinner: [
+    [['spanish-omelette', 230], ['mixed-salad', 225], ['bread', 60]],
+    [['cod', 180], ['sweet-potato', 250], ['green-beans', 200], ['olive-oil', 10]],
+    [['tuna-salad', 280], ['bread', 90], ['yogurt', 125]],
+    [['turkey-breast', 170], ['couscous', 230], ['courgette', 200], ['olive-oil', 10]],
+  ],
+}
+
+/**
+ * Three weeks of meals, plus today's breakfast. Uses its own random stream so the
+ * training data, and the numbers quoted in the README, stay exactly the same.
+ */
+function demoFood(today: Date, seed: number): { food: FoodEntry[]; intake: IntakeDay[] } {
+  const r = prng(seed + 1)
+  const food: FoodEntry[] = [], intake: IntakeDay[] = []
+  const hours: Record<Meal, number> = { breakfast: 8, lunch: 14, snack: 18, dinner: 21 }
+  for (let back = 21; back >= 0; back--) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - back)
+    const date = localDate(d)
+    for (const meal of Object.keys(MENUS) as Meal[]) {
+      const menu = MENUS[meal][Math.floor(r.next() * MENUS[meal].length)]
+      const skip = r.next() < 0.08
+      if (back === 0 ? meal !== 'breakfast' : skip) continue
+      menu.forEach(([id, base], i) => {
+        // Menus are written for a smaller appetite than the demo person's.
+        const grams = id === 'whey' ? base : Math.round((base * 1.22) / 5) * 5
+        const f = findFood(id)!
+        const at = new Date(d); at.setHours(hours[meal], 10 + i)
+        const iso = at.toISOString()
+        food.push({ id: r.uuid(), createdAt: iso, updatedAt: iso, date, meal, foodId: id, name: f.name, grams, servingG: f.serving.g, ...nutrientsFor(f, grams) })
+      })
+    }
+    const night = new Date(d); night.setHours(back === 0 ? 9 : 22, 0)
+    const iso = night.toISOString()
+    intake.push({ id: r.uuid(), createdAt: iso, updatedAt: iso, date, waterMl: back === 0 ? 500 : 250 * Math.round(clamp(r.normal(7, 1.4), 3, 11)), creatine: back === 0 ? false : r.next() < 0.85 })
+  }
+  return { food, intake }
 }

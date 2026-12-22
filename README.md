@@ -1,6 +1,6 @@
 # Hábitos + · Habits +
 
-> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes (21 días) y siempre con su intervalo de confianza del 95 %. Incluye un modo demo con 12 semanas de datos sintéticos y efectos plantados: la app detecta el efecto del sueño (plantado +5 %, detectado +2,7 %, IC 1,3–4,1 %) y no se inventa efectos donde no los hay. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Para medir el uso solo cuenta funciones de forma anónima (sin cookies ni identificadores) y tiene un panel privado de KPIs en `/#kpis`. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
+> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes (21 días) y siempre con su intervalo de confianza del 95 %. Incluye un modo demo con 12 semanas de datos sintéticos y efectos plantados: la app detecta el efecto del sueño (plantado +5 %, detectado +2,7 %, IC 1,3–4,1 %) y no se inventa efectos donde no los hay. También tiene un diario de comida, con calorías y macros en rangos, agua y suplementos. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Para medir el uso solo cuenta funciones de forma anónima (sin cookies ni identificadores) y tiene un panel privado de KPIs en `/#kpis`. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
 
 A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whether your habits actually move your training.
 
@@ -12,6 +12,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 - **One-handed workout flow** – one exercise per screen, the next set pre-filled by a progression rule, one tap to log it, automatic rest timer, and a "machine busy" button that swaps to a linked alternative.
 - **Nothing gets lost mid-workout** – close the app and Today offers to pick up at the same set; undo a set logged by mistake; the screen stays on and a beep marks the end of each rest.
 - **Plan** – a month calendar with what you did and what comes next. Pick your weekdays or rest a single date, and the rotation moves along instead of dropping a session. Tap a past day to see every set.
+- **Food diary** – log meals from 112 foods and dishes, save your own, copy yesterday's meal in one tap, and track water, creatine and protein shakes. Calories and macros are compared with a *range*, and the numbers can be switched off.
 - **10-second habit check-in** – sleep, caffeine, steps, mood and energy (1–5).
 - **Honest statistics** – habit ↔ performance relationships only appear after 21 check-in days and 12 matching workouts, always with a 95% confidence interval.
 - **Demo mode** – one tap loads 12 weeks of synthetic data with known, planted effects, so you can see the full app and check that the statistics find what was planted.
@@ -19,7 +20,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 - **Installable & offline** – a PWA with a service worker; works in the gym basement.
 - **Bilingual** – Spanish and English, following the phone's language by default.
 
-> ⚠️ Habits + is a tracking tool. It doesn't replace advice from a doctor, physiotherapist or qualified coach.
+> ⚠️ Habits + is a tracking tool. It doesn't replace advice from a doctor, physiotherapist dietitian or qualified coach.
 
 ## Status
 
@@ -77,6 +78,14 @@ A PR is an estimated 1RM (Epley) above every earlier session for that exercise. 
 - If the interval crosses 0 the app says "no clear difference". It never says "no effect".
 - The screen spells out that this is correlation, not causation, and that comparing 5 habits means one may show up by chance.
 
+### Food diary: ranges, not a magic number
+
+- **Foods.** [`src/data/foods.json`](src/data/foods.json) has 102 foods from the USDA National Nutrient Database (SR28, public domain) and 10 dishes added up from their ingredients. [`scripts/build_foods.py`](scripts/build_foods.py) rebuilds it. Fibre is taken out of carbohydrate, as on European labels. An entry stores its own nutrients, so later changes to the list never rewrite history.
+- **Energy.** Resting energy (Mifflin-St Jeor) × activity level (1.4–1.6 sitting, 1.6–1.8 on your feet, 1.8–2.0 physical job), then ×0.8–0.9 for fat loss or ×1.05–1.10 for muscle. The nudges are rules of thumb. If sex or activity is missing, the range gets wider instead of guessing.
+- **Protein.** 1.6–2.2 g/kg for strength, muscle and fat loss, in line with [Morton et al. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/) (1.62 g/kg, 95% CI 1.03–2.20); 1.2–1.6 g/kg otherwise. Weight counts up to a BMI of 30.
+- **Carbs, fat and water.** EFSA reference intakes: 45–60% and 20–35% of energy; 2.0 L (men) and 1.6 L (women) from drinks.
+- **Guardrails.** No targets under 18. No deficit when underweight, and never below resting energy. Weekly averages leave out days with fewer than two meals. The code is in [`src/lib/nutrition.ts`](src/lib/nutrition.ts).
+
 ### Demo mode: planted vs detected
 
 `generateDemo()` ([`src/lib/demo.ts`](src/lib/demo.ts)) builds 12 weeks of a 4-day Upper/Lower routine with a fixed seed (42), using the app's own routine generator and progression rule. Reps come from a hidden "true strength" that grows ~0.5%/week, multiplied by that day's form:
@@ -94,7 +103,7 @@ A PR is an estimated 1RM (Epley) above every earlier session for that exercise. 
 **Why is the sleep effect underestimated?** The app can only see strength through whole reps at the prescribed weight, and the simulated lifter (like real ones) stops at most two reps past the target. On a great day part of the extra capacity stays in the tank and is never logged. Debugging the generator showed the session score captures about 70% of the true day-to-day form. The direction and significance are recovered and the size is conservative, which is the right way round for a tool that gives advice. A future "reps in reserve" input would close most of that gap.
 
 ### Data model
-IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date). Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
+IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date), and since version 2 `food`, `ownFoods` and `intake` (water and creatine, one per local date). Version 1 databases upgrade in place and version 1 backups still import. Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
 
 ## Anonymous usage stats
 
@@ -142,10 +151,10 @@ npm run build    # type-check + production build (with service worker)
 api/          Vercel functions: anonymous usage counters (e.ts) and the owner's stats (stats.ts)
 src/
   stats/      private usage panel at /#kpis
-  data/       exercises.json (catalog with linked alternatives), muscle groups
+  data/       exercises.json (catalog with linked alternatives), foods.json, muscle groups
   db/         IndexedDB layer, export/import
   i18n/       es.json, en.json
   lib/        routine generator, progression, stats & insights, t distribution, demo data
   components/ stepper, 1–5 scale, habit check-in
-  screens/    Welcome, Onboarding, Today, Plan, Workout, Rest, Summary, Dashboard, Insights, Library, Settings
+  screens/    Welcome, Onboarding, Today, Plan, FoodDiary, Workout, Rest, Summary, Dashboard, Insights, Library, Settings
 ```

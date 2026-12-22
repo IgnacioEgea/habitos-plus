@@ -153,7 +153,7 @@
       },
       "fatLoss": {
         "label": "Lose fat",
-        "hint": "Keep your muscle with dense sessions and short rests. Diet is outside this app."
+        "hint": "Keep muscle with dense sessions and short rests. Food gives you a rough calorie range."
       },
       "endurance": {
         "label": "Endurance",
@@ -524,7 +524,8 @@
     "settings": "Settings",
     "close": "Close",
     "me": "Your profile and settings",
-    "plan": "Plan"
+    "plan": "Plan",
+    "food": "Food"
   },
   "week": {
     "title": "Your week",
@@ -625,5 +626,112 @@
         "body": "From day 21 you see which habits go with your best workouts. If it isn't clear, the app says so."
       }
     }
+  },
+  "food": {
+    "title": "Food",
+    "day": "Day",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "yesterday": "yesterday",
+    "summary": "Day summary",
+    "mealsTitle": "Meals of the day",
+    "meals": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "snack": "Snack",
+      "dinner": "Dinner"
+    },
+    "addTitle": {
+      "breakfast": "Add to breakfast",
+      "lunch": "Add to lunch",
+      "snack": "Add to snack",
+      "dinner": "Add to dinner"
+    },
+    "same": {
+      "breakfast": "Same breakfast as the day before",
+      "lunch": "Same lunch as the day before",
+      "snack": "Same snack as the day before",
+      "dinner": "Same dinner as the day before"
+    },
+    "energy": "Energy",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "ofRange": "of {{lo}}–{{hi}} kcal",
+    "ringAria": "{{kcal}} kilocalories out of a range of {{lo}} to {{hi}}",
+    "ringAriaPlain": "{{kcal}} kilocalories",
+    "minor": "Until you turn 18, needs vary a lot from person to person, so we don't set targets here. If you have questions, talk to your doctor or a dietitian.",
+    "missing": "With your age, height and weight I can work out a calorie and protein range for you.",
+    "complete": "Complete my details",
+    "search": "Search a food or dish",
+    "show": "Show",
+    "tabs": {
+      "recent": "Recent",
+      "favorites": "Favourites",
+      "mine": "My dishes",
+      "all": "All"
+    },
+    "empty": {
+      "recent": "The last things you logged will show up here.",
+      "favorites": "Open a food and tap the star to keep it here.",
+      "mine": "Save a meal as a dish or create a food and it will show up here.",
+      "all": ""
+    },
+    "none": "Can't find “{{q}}”. You can create it from its label.",
+    "added": "{{name}} added",
+    "addOne": "Add {{name}}, {{serving}}",
+    "finish_one": "Done, {{count}} added",
+    "finish_other": "Done, {{count}} added",
+    "create": "Create a food",
+    "newTitle": "New food",
+    "newHint": "Copy the numbers from the label. If they are per 100 g, leave the serving at 100.",
+    "servingSize": "Serving",
+    "saveAndAdd": "Save and add",
+    "impossible": "Check the numbers: they can't add up to more than the serving's weight.",
+    "source": "Approximate values per serving, from the USDA database (SR28). Dishes are added up from their ingredients.",
+    "servings": "Serving: {{serving}}",
+    "grams": "Or type the grams",
+    "favorite": "Favourite",
+    "deleteOwn": "Delete from my dishes",
+    "remove": "Remove",
+    "editItem": "Change {{name}}",
+    "saveDish": "Save as a dish",
+    "dishHint": "Keep what you logged together ({{items}}) to add it in one go another day.",
+    "dishName": "Dish name",
+    "saveDishYes": "Save dish",
+    "dishSaved": "{{name}} is in My dishes",
+    "water": "Water",
+    "waterOf": "of {{goal}} L",
+    "lessWater": "Remove a 250 ml glass",
+    "moreWater": "Add a 250 ml glass",
+    "supplements": "Supplements",
+    "creatine": "Creatine",
+    "creatineDays_one": "{{count}} of the last 28 days",
+    "creatineDays_other": "{{count}} of the last 28 days",
+    "shake": "Protein shake",
+    "shakeHint": "Adds 30 g of protein powder to your snack",
+    "weekTitle": "Last 7 days",
+    "weekAvg_one": "Average of {{count}} day: {{kcal}} kcal and {{protein}} g of protein.",
+    "weekAvg_other": "Average of {{count}} complete days: {{kcal}} kcal and {{protein}} g of protein.",
+    "weekFew": "After three complete days you'll see your average here.",
+    "weekKey": "The band is your range. Striped bars are half-logged days and don't count in the average.",
+    "guideTitle": "How your range is worked out",
+    "activityHint": "Apart from training, what is your day like?",
+    "activity": {
+      "low": "Mostly sitting",
+      "medium": "On my feet some of the time",
+      "high": "Physical job"
+    },
+    "guideBody": "It comes from your age, height, weight, activity and goal. It's a guide: if your weight isn't heading where you want in 2 or 3 weeks, adjust it.",
+    "cautious": "Your weight is below what's recommended for your height, so we don't suggest eating less. Talk to a doctor or a dietitian.",
+    "showNumbers": "Show calories and grams",
+    "showNumbersHint": "Turn it off if you'd rather just note what you eat.",
+    "disclaimer": "These are estimates and don't replace a doctor or a registered dietitian. If counting calories causes you distress, turn the numbers off and look for professional support.",
+    "todayEmpty": "Log what you eat today",
+    "todayOf": "{{kcal}} of {{lo}}–{{hi}} kcal · {{protein}} g protein",
+    "todayPlain": "{{kcal}} kcal · {{protein}} g protein",
+    "itemsLogged_one": "{{count}} food logged",
+    "itemsLogged_other": "{{count}} foods logged",
+    "optionsTitle": "Options"
   }
 }
