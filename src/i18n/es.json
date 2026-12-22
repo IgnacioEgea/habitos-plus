@@ -18,9 +18,13 @@
     "noRoutine": "Aún no has escrito tu rutina",
     "noRoutineHint": "Añade tus días y ejercicios y empieza a registrar.",
     "writeRoutine": "Escribir mi rutina",
-    "otherDay": "Hacer otro día",
+    "otherDay": "¿Otro día? Elige cuál",
     "editRoutine": "Editar mi rutina",
-    "ownRoutine": "¿Ya tienes tu rutina? Escríbela tú"
+    "ownRoutine": "¿Ya tienes tu rutina? Escríbela tú",
+    "muscles": "Músculos",
+    "statExercises": "ejercicios",
+    "statSets": "series",
+    "statMinutes": "minutos"
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -73,7 +77,8 @@
     "thisSet": "Esta serie",
     "planFixed": "{{sets}} series de {{reps}} repeticiones",
     "setSaved": "Serie {{n}} guardada",
-    "startRest": "Descansar {{time}}"
+    "startRest": "Descansar {{time}}",
+    "upNext": "Después:"
   },
   "rest": {
     "title": "Descanso",
@@ -97,7 +102,9 @@
     "needMoreData_one": "Falta {{count}} día de check-in para ver relaciones fiables.",
     "needMoreData_other": "Faltan {{count}} días de check-in para ver relaciones fiables.",
     "insightsSoon": "Ya hay datos suficientes. El análisis llega en el siguiente paso.",
-    "home": "Volver a Hoy"
+    "home": "Volver a Hoy",
+    "byExercise": "Volumen por ejercicio",
+    "delta": "{{value}} % de volumen frente a la última vez que hiciste este día"
   },
   "settings": {
     "title": "Ajustes",
@@ -186,13 +193,18 @@
   },
   "library": {
     "title": "Ejercicios",
-    "search": "Buscar ejercicio",
+    "search": "Buscar ejercicio o músculo",
     "all": "Todos",
     "count_one": "{{count}} ejercicio",
     "count_other": "{{count}} ejercicios",
     "alternatives": "Alternativas",
     "notAvailable": "No tienes este material",
-    "empty": "Ningún ejercicio coincide."
+    "empty": "Ningún ejercicio coincide.",
+    "main": "Músculo principal",
+    "secondary": "También trabaja",
+    "how": "Cómo se hace",
+    "open": "Ver ficha de {{name}}",
+    "equipmentFilter": "Material"
   },
   "groups": {
     "chest": "Pecho",
@@ -495,5 +507,48 @@
     "hint": "Para mejorar la app se cuenta qué funciones se usan (por ejemplo «serie registrada»), sin cookies ni identificadores. Nunca salen tus pesos, hábitos, nombre ni nada que te identifique.",
     "toggle": "Compartir estadísticas anónimas",
     "browserNo": "Tu navegador pide no ser rastreado, así que no se envía nada."
+  },
+  "nav": {
+    "label": "Menú principal",
+    "today": "Hoy",
+    "progress": "Progreso",
+    "library": "Ejercicios",
+    "settings": "Ajustes",
+    "close": "Cerrar",
+    "me": "Tu perfil y ajustes"
+  },
+  "week": {
+    "title": "Tu semana",
+    "goalAria": "{{done}} de {{goal}} entrenos esta semana",
+    "goalMet": "Objetivo de la semana cumplido. ¡Bien!",
+    "left_one": "Te queda {{count}} entreno para tu objetivo",
+    "left_other": "Te quedan {{count}} entrenos para tu objetivo",
+    "daysAria": "Días de esta semana",
+    "trained": "entrenado",
+    "rest": "sin entreno",
+    "checkin": "check-in",
+    "legendTrain": "entreno (altura = volumen)",
+    "streak_one": "semana seguida cumpliendo",
+    "streak_other": "semanas seguidas cumpliendo",
+    "last": "último entreno",
+    "todayShort": "hoy",
+    "daysAgo_one": "hace {{count}} día",
+    "daysAgo_other": "hace {{count}} días"
+  },
+  "progress": {
+    "setsPerWeek": "{{value}} series/sem",
+    "heatAria": "Entrenaste {{count}} días en las últimas {{weeks}} semanas",
+    "less": "Menos",
+    "more": "Más",
+    "cupsDay": "{{value}} /día",
+    "steps": "Pasos",
+    "habitsEmpty": "Haz unos cuantos check-ins y aquí verás cómo van tus hábitos.",
+    "musclesTitle": "Músculos trabajados",
+    "musclesSub": "Series por semana de cada grupo, media de las últimas 4 semanas.",
+    "heatTitle": "Constancia",
+    "heatSub": "Cada cuadro es un día de las últimas 12 semanas; cuanto más intenso, más volumen.",
+    "habitsTitle": "Tus hábitos, últimos 30 días",
+    "habitsSub": "Media de cada hábito y cómo ha ido día a día.",
+    "insightsTeaser": "Descubre si dormir más, la cafeína o los pasos cambian tu rendimiento, con su margen de error."
   }
 }

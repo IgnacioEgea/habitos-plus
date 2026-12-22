@@ -18,9 +18,13 @@
     "noRoutine": "You haven’t written your routine yet",
     "noRoutineHint": "Add your days and exercises and start logging.",
     "writeRoutine": "Write my routine",
-    "otherDay": "Do a different day",
+    "otherDay": "Another day? Pick one",
     "editRoutine": "Edit my routine",
-    "ownRoutine": "Have your own routine? Write it yourself"
+    "ownRoutine": "Have your own routine? Write it yourself",
+    "muscles": "Muscles",
+    "statExercises": "exercises",
+    "statSets": "sets",
+    "statMinutes": "minutes"
   },
   "habits": {
     "title": "Today's check-in",
@@ -73,7 +77,8 @@
     "thisSet": "This set",
     "planFixed": "{{sets}} sets of {{reps}} reps",
     "setSaved": "Set {{n}} saved",
-    "startRest": "Rest {{time}}"
+    "startRest": "Rest {{time}}",
+    "upNext": "Up next:"
   },
   "rest": {
     "title": "Rest",
@@ -97,7 +102,9 @@
     "needMoreData_one": "{{count}} more day of check-ins needed for reliable insights.",
     "needMoreData_other": "{{count}} more days of check-ins needed for reliable insights.",
     "insightsSoon": "You have enough data. The analysis arrives in the next step.",
-    "home": "Back to Today"
+    "home": "Back to Today",
+    "byExercise": "Volume by exercise",
+    "delta": "{{value}}% volume vs the last time you did this day"
   },
   "settings": {
     "title": "Settings",
@@ -186,13 +193,18 @@
   },
   "library": {
     "title": "Exercises",
-    "search": "Search exercises",
+    "search": "Search exercise or muscle",
     "all": "All",
     "count_one": "{{count}} exercise",
     "count_other": "{{count}} exercises",
     "alternatives": "Alternatives",
     "notAvailable": "You don't have this equipment",
-    "empty": "No exercises match."
+    "empty": "No exercises match.",
+    "main": "Main muscle",
+    "secondary": "Also works",
+    "how": "How to do it",
+    "open": "Open {{name}}",
+    "equipmentFilter": "Equipment"
   },
   "groups": {
     "chest": "Chest",
@@ -495,5 +507,48 @@
     "hint": "To improve the app it counts which features get used (for example “set logged”), with no cookies or identifiers. Your weights, habits, name or anything that identifies you never leave the device.",
     "toggle": "Share anonymous stats",
     "browserNo": "Your browser asks not to be tracked, so nothing is sent."
+  },
+  "nav": {
+    "label": "Main menu",
+    "today": "Today",
+    "progress": "Progress",
+    "library": "Exercises",
+    "settings": "Settings",
+    "close": "Close",
+    "me": "Your profile and settings"
+  },
+  "week": {
+    "title": "Your week",
+    "goalAria": "{{done}} of {{goal}} workouts this week",
+    "goalMet": "Weekly goal met. Nice!",
+    "left_one": "{{count}} workout left to hit your goal",
+    "left_other": "{{count}} workouts left to hit your goal",
+    "daysAria": "Days this week",
+    "trained": "trained",
+    "rest": "no workout",
+    "checkin": "check-in",
+    "legendTrain": "workout (height = volume)",
+    "streak_one": "week in a row on target",
+    "streak_other": "weeks in a row on target",
+    "last": "last workout",
+    "todayShort": "today",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
+  },
+  "progress": {
+    "setsPerWeek": "{{value}} sets/wk",
+    "heatAria": "You trained {{count}} days in the last {{weeks}} weeks",
+    "less": "Less",
+    "more": "More",
+    "cupsDay": "{{value}} /day",
+    "steps": "Steps",
+    "habitsEmpty": "Do a few check-ins and you'll see your habits here.",
+    "musclesTitle": "Muscles worked",
+    "musclesSub": "Sets per week for each group, averaged over the last 4 weeks.",
+    "heatTitle": "Consistency",
+    "heatSub": "Each square is a day in the last 12 weeks; brighter means more volume.",
+    "habitsTitle": "Your habits, last 30 days",
+    "habitsSub": "Each habit's average and how it went day by day.",
+    "insightsTeaser": "Find out whether more sleep, caffeine or steps change your performance, with a margin of error."
   }
 }

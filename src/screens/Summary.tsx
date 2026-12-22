@@ -8,6 +8,7 @@ import type { RoutineDay, Session, SetEntry } from '../types'
 import { fmt } from '../lib/format'
 import { HelpTip } from '../components/HelpTip'
 import { MIN_HABIT_DAYS } from '../lib/insights'
+import { GROUP_COLOR, dayGroups, groupOf } from '../data/groupStyle'
 
 
 interface Props {
@@ -28,6 +29,7 @@ export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
   const [sets, setSets] = useState<SetEntry[]>([])
   const [prs, setPrs] = useState<Pr[]>([])
   const [habitDays, setHabitDays] = useState(0)
+  const [prevVolume, setPrevVolume] = useState<number | null>(null)
 
   useEffect(() => {
     ;(async () => {
@@ -36,6 +38,9 @@ export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
       setSession(s)
       setSets(mine)
       setHabitDays(await habitDayCount())
+      // Same routine day, last time: lets the summary say how this one compares.
+      const prev = (await finishedSessions()).filter((x) => x.id !== sessionId && x.routineDayId === s?.routineDayId && x.startedAt < (s?.startedAt ?? '')).at(-1)
+      setPrevVolume(prev ? volume(await setsForSession(prev.id)) : null)
 
       // A PR only counts against earlier history: a first-ever lift isn't a "record".
       const earlier = new Set((await finishedSessions()).filter((x) => x.id !== sessionId).map((x) => x.id))
@@ -58,15 +63,45 @@ export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
     : 0
   const next = nextRoutineDay(routine, session.routineDayId)
   const missing = Math.max(0, MIN_HABIT_DAYS - habitDays)
+  const total = volume(sets)
+  const delta = prevVolume ? ((total - prevVolume) / prevVolume) * 100 : null
+  const byEx = [...new Set(sets.map((x) => x.exerciseId))].map((id) => ({ id, v: volume(sets.filter((x) => x.exerciseId === id)) }))
+  const maxEx = Math.max(1, ...byEx.map((x) => x.v))
 
   return (
-    <main className="screen">
-      <header className="topbar"><h1 className="h1">{t('summary.title')}</h1></header>
+    <main className="screen screen-wide summary">
+      <header className="summary-hero">
+        <span className="summary-check" aria-hidden>✓</span>
+        <div>
+          <h1 className="h1">{t('summary.title')}</h1>
+          {routine.find((d) => d.id === session.routineDayId) && <p className="muted">{loc(routine.find((d) => d.id === session.routineDayId)!.name)}</p>}
+        </div>
+      </header>
 
       <section className="stats">
         <div className="stat"><span className="stat-value tabular">{fmt(Math.round(volume(sets)))} kg</span><span className="muted small with-help">{t('summary.volume')}<HelpTip term="volume" /></span></div>
         <div className="stat"><span className="stat-value tabular">{sets.length}</span><span className="muted small">{t('summary.sets')}</span></div>
         <div className="stat"><span className="stat-value tabular">{t('summary.minutes', { count: minutes })}</span><span className="muted small">{t('summary.duration')}</span></div>
+      </section>
+
+      {delta !== null && (
+        <p className={`delta ${delta >= 0 ? 'is-up' : 'is-down'}`}>
+          {delta >= 0 ? '▲' : '▼'} {t('summary.delta', { value: `${delta >= 0 ? '+' : ''}${fmt(Math.round(delta))}` })}
+        </p>
+      )}
+
+      <div className="summary-grid">
+      <section className="card">
+        <h2 className="card-title">{t('summary.byExercise')}</h2>
+        <ul className="hbars">
+          {byEx.map(({ id, v }) => (
+            <li key={id}>
+              <span className="hbar-label hbar-label-wide">{loc(getExercise(id).name)}</span>
+              <span className="hbar-track" aria-hidden><span style={{ width: `${(v / maxEx) * 100}%`, background: GROUP_COLOR[groupOf(id)] }} /></span>
+              <span className="hbar-value tabular">{fmt(Math.round(v))} kg</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="card">
@@ -87,7 +122,11 @@ export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
 
       <section className="card">
         <h2 className="card-title">{t('summary.next')}</h2>
-        <p>{loc(next.name)} · <span className="muted">{next.slots.map((s) => loc(getExercise(s.exerciseId).name)).join(', ')}</span></p>
+        <p className="plan-title">{loc(next.name)}</p>
+        <ul className="group-tags">
+          {dayGroups(next.slots.map((x) => x.exerciseId)).map((g) => <li key={g}><i style={{ background: GROUP_COLOR[g] }} aria-hidden />{t(`groups.${g}`)}</li>)}
+        </ul>
+        <p className="muted small">{next.slots.map((x) => loc(getExercise(x.exerciseId).name)).join(' · ')}</p>
       </section>
 
       <section className="card">
@@ -103,6 +142,7 @@ export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
           <button type="button" className="btn btn-secondary" onClick={onInsights}>{t('insights.open')} →</button>
         )}
       </section>
+      </div>
 
       <div className="thumb-zone">
         <button type="button" className="btn btn-primary btn-xl" onClick={onHome}>{t('summary.home')}</button>

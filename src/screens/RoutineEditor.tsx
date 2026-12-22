@@ -10,6 +10,7 @@ import type { Equipment, Exercise, RoutineDay, RoutineSlot } from '../types'
 import { Sheet } from '../components/Sheet'
 import { Stepper } from '../components/Stepper'
 import { HelpTip } from '../components/HelpTip'
+import { GROUP_COLOR, dayGroups, groupOf } from '../data/groupStyle'
 
 const EQUIPMENT: Equipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight']
 const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
@@ -62,7 +63,7 @@ export function RoutineEditor({ title, subtitle, initial, initialCustom, saveLab
   const valid = routineValid(days)
 
   return (
-    <main className="screen">
+    <main className="screen screen-wide editor">
       <header className="topbar">
         <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>← {backLabel}</button>
         <span />
@@ -72,10 +73,11 @@ export function RoutineEditor({ title, subtitle, initial, initialCustom, saveLab
         <p className="muted small">{subtitle}</p>
       </div>
 
+      <div className="editor-days">
       {days.map((day, di) => (
-        <section key={day.id} className="card" aria-labelledby={`${day.id}-label`}>
+        <section key={day.id} className="card editor-day" aria-labelledby={`${day.id}-label`}>
           <div className="day-head">
-            <label className="eyebrow" id={`${day.id}-label`} htmlFor={`${day.id}-name`}>{t('editor.dayN', { n: di + 1 })}</label>
+            <label className="day-num" id={`${day.id}-label`} htmlFor={`${day.id}-name`}><span aria-hidden>{di + 1}</span>{t('editor.dayN', { n: di + 1 })}</label>
             {days.length > 1 && (
               <button type="button" className="link-btn link-danger" onClick={() => setDays(days.filter((_, j) => j !== di))}>
                 {t('editor.removeDay')}
@@ -88,13 +90,21 @@ export function RoutineEditor({ title, subtitle, initial, initialCustom, saveLab
               onChange={(e) => updateDay(di, (d) => ({ ...d, name: { es: e.target.value, en: e.target.value } }))} />
           </div>
 
-          {day.slots.length === 0 && <p className="muted small">{t('editor.emptyDay')}</p>}
+          {day.slots.length > 0 && (
+            <div className="day-meta">
+              <ul className="group-tags">
+                {dayGroups(day.slots.map((s) => s.exerciseId)).map((g) => <li key={g}><i style={{ background: GROUP_COLOR[g] }} aria-hidden />{t(`groups.${g}`)}</li>)}
+              </ul>
+              <span className="muted tiny">{t('today.exercises', { count: day.slots.length, sets: day.slots.reduce((n, s) => n + s.sets, 0) })}</span>
+            </div>
+          )}
+          {day.slots.length === 0 && <p className="empty-day muted small">{t('editor.emptyDay')}</p>}
           <ol className="slot-list">
             {day.slots.map((s, si) => {
               const ex = getExercise(s.exerciseId)
               const name = loc(ex.name)
               return (
-                <li key={`${s.exerciseId}-${si}`} className="slot-row">
+                <li key={`${s.exerciseId}-${si}`} className="slot-row" style={{ '--g': GROUP_COLOR[groupOf(s.exerciseId)] } as React.CSSProperties}>
                   <button type="button" className="slot-main" onClick={() => setEditing({ kind: 'slot', day: di, index: si, isNew: false })}>
                     <span className="slot-name">{name}</span>
                     <span className="ex-sub">{slotSummary(s, ex)}</span>
@@ -112,8 +122,9 @@ export function RoutineEditor({ title, subtitle, initial, initialCustom, saveLab
       ))}
 
       {days.length < MAX_DAYS && (
-        <button type="button" className="btn btn-ghost" onClick={() => setDays([...days, newDay(days.length)])}>+ {t('editor.addDay')}</button>
+        <button type="button" className="add-day" onClick={() => setDays([...days, newDay(days.length)])}><span aria-hidden>+</span>{t('editor.addDay')}</button>
       )}
+      </div>
 
       <div className="thumb-zone">
         {!valid && <p className="muted small" role="status">{t('editor.invalid')}</p>}
@@ -139,6 +150,7 @@ function ExercisePicker({ onPick, onCreate, custom, onClose }: { onPick: (id: st
   const { t } = useTranslation()
   const [q, setQ] = useState('')
   const [group, setGroup] = useState<Group | null>(null)
+  const [eq, setEq] = useState<Equipment | null>(null)
   const [creating, setCreating] = useState(false)
   const [newGroup, setNewGroup] = useState<Group>('chest')
   const [newEq, setNewEq] = useState<Equipment>('machine')
@@ -146,9 +158,9 @@ function ExercisePicker({ onPick, onCreate, custom, onClose }: { onPick: (id: st
   const list = useMemo(() => {
     const nq = norm(q.trim())
     return [...custom, ...EXERCISES].filter((e) =>
-      (!group || PATTERN_GROUP[e.pattern] === group) && nq.split(/\s+/).every((w) => norm(`${e.name.es} ${e.name.en}`).includes(w)),
-    ).slice(0, 40)
-  }, [q, group, custom])
+      (!group || PATTERN_GROUP[e.pattern] === group) && (!eq || e.equipment === eq) && nq.split(/\s+/).every((w) => norm(`${e.name.es} ${e.name.en}`).includes(w)),
+    )
+  }, [q, group, eq, custom])
 
   if (creating) {
     return (
@@ -183,21 +195,33 @@ function ExercisePicker({ onPick, onCreate, custom, onClose }: { onPick: (id: st
       <div className="chips chips-scroll">
         <button type="button" aria-pressed={!group} className={`chip ${!group ? 'is-on' : ''}`} onClick={() => setGroup(null)}>{t('library.all')}</button>
         {GROUPS.map((g) => (
-          <button key={g} type="button" aria-pressed={group === g} className={`chip ${group === g ? 'is-on' : ''}`} onClick={() => setGroup(g)}>{t(`groups.${g}`)}</button>
+          <button key={g} type="button" aria-pressed={group === g} className={`chip chip-dot ${group === g ? 'is-on' : ''}`} onClick={() => setGroup(group === g ? null : g)}>
+            <i style={{ background: GROUP_COLOR[g] }} aria-hidden />{t(`groups.${g}`)}
+          </button>
         ))}
       </div>
-      <button type="button" className="btn btn-ghost" onClick={() => setCreating(true)}>
+      <div className="chips chips-scroll chips-sm" role="group" aria-label={t('editor.createEquipment')}>
+        {EQUIPMENT.map((x) => (
+          <button key={x} type="button" aria-pressed={eq === x} className={`chip chip-sm ${eq === x ? 'is-on' : ''}`} onClick={() => setEq(eq === x ? null : x)}>{t(`equipment.${x}`)}</button>
+        ))}
+      </div>
+      <button type="button" className="btn btn-ghost btn-dashed" onClick={() => setCreating(true)}>
         + {q.trim() ? t('editor.createNamed', { name: q.trim() }) : t('editor.create')}
       </button>
-      <ul className="alt-list pick-list">
-        {list.map((e) => (
-          <li key={e.id}>
-            <button type="button" className="alt-btn" onClick={() => onPick(e.id)}>
-              <span>{loc(e.name)}</span>
-              <span className="muted small">{t(`equipment.${e.equipment}`)}</span>
-            </button>
-          </li>
-        ))}
+      <p className="muted tiny" role="status">{t('library.count', { count: list.length })}</p>
+      <ul className="pick-list">
+        {list.map((e) => {
+          const g = PATTERN_GROUP[e.pattern]
+          return (
+            <li key={e.id}>
+              <button type="button" className="pick-item" style={{ '--g': GROUP_COLOR[g] } as React.CSSProperties} onClick={() => onPick(e.id)}>
+                <span className="pick-name">{loc(e.name)}</span>
+                <span className="pick-meta">{t(`groups.${g}`)} · {t(`equipment.${e.equipment}`)}</span>
+                <span className="pick-add" aria-hidden>+</span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
       {list.length === 0 && <p className="muted">{t('library.empty')}</p>}
     </Sheet>
