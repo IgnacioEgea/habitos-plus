@@ -46,7 +46,8 @@
     "saved": "Check-in saved",
     "edit": "Edit",
     "scaleLow": "Low",
-    "scaleHigh": "High"
+    "scaleHigh": "High",
+    "supplements": "Today's supplements"
   },
   "workout": {
     "exerciseOf": "Exercise {{current}} of {{total}}",
@@ -813,5 +814,25 @@
     "weightSaved": "Weight logged",
     "weighIns": "See my weigh-ins",
     "deleteWeight": "Delete the weight from {{date}}"
+  },
+  "periods": {
+    "title": "Supplements over time",
+    "intro": "Creatine and protein work over weeks, not in a day. Here we compare workouts after 4 weeks of steady use with workouts after 4 weeks without.",
+    "creatine": "Creatine",
+    "shake": "Protein shake",
+    "tooFew": "Can't compare yet",
+    "positive": "You perform {{diff}}% better with it",
+    "negative": "You perform {{diff}}% worse with it",
+    "with": "taking it",
+    "without": "not taking it",
+    "between": "in between or no data",
+    "stripAria": "Of the last {{total}} weeks, {{with}} taking it and {{without}} not taking it.",
+    "power": "With this data, only a difference of more than about {{value}}% would show. Not seeing one doesn't mean there is no effect.",
+    "need": "It takes at least {{sessions}} workouts in {{weeks}} different weeks on each side. You have {{with}} taking it and {{without}} not taking it. Mark it every day in the check-in, also when you don't take it.",
+    "howTitle": "How it's compared",
+    "how1": "A creatine period means taking it on at least 70% of the previous 4 weeks; without it, 15% at most. For the shake 40% is enough, about 3 days a week.",
+    "how2": "Your normal progress on each exercise is taken out, because you get better over time anyway.",
+    "how3": "If you've only switched once, the margin is very wide: it's hard to tell the supplement from anything else that changed back then.",
+    "how4": "This isn't advice to take supplements or to stop. If you have a health condition, ask your doctor first."
   }
 }

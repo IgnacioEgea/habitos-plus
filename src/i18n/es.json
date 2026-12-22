@@ -46,7 +46,8 @@
     "saved": "Check-in guardado",
     "edit": "Editar",
     "scaleLow": "Bajo",
-    "scaleHigh": "Alto"
+    "scaleHigh": "Alto",
+    "supplements": "Suplementos de hoy"
   },
   "workout": {
     "exerciseOf": "Ejercicio {{current}} de {{total}}",
@@ -813,5 +814,25 @@
     "weightSaved": "Peso apuntado",
     "weighIns": "Ver mis pesos",
     "deleteWeight": "Borrar el peso del {{date}}"
+  },
+  "periods": {
+    "title": "Suplementos por épocas",
+    "intro": "La creatina y la proteína hacen efecto con las semanas, no en un día. Aquí comparamos los entrenos tras 4 semanas tomándolas de forma constante con los entrenos tras 4 semanas sin ellas.",
+    "creatine": "Creatina",
+    "shake": "Batido de proteína",
+    "tooFew": "Aún no se puede comparar",
+    "positive": "Rindes un {{diff}} % más en esas épocas",
+    "negative": "Rindes un {{diff}} % menos en esas épocas",
+    "with": "con uso constante",
+    "without": "sin usarlo",
+    "between": "entre medias o sin datos",
+    "stripAria": "De las últimas {{total}} semanas, {{with}} tomándolo y {{without}} sin tomarlo.",
+    "power": "Con estos datos solo se notaría una diferencia de más de un {{value}} % aproximadamente. Que no se vea no quiere decir que no haya efecto.",
+    "need": "Hacen falta al menos {{sessions}} entrenos en {{weeks}} semanas distintas de cada época. Llevas {{with}} tomándolo y {{without}} sin tomarlo. Márcalo cada día en el check-in, también cuando no lo tomes.",
+    "howTitle": "Cómo se compara",
+    "how1": "Una época con creatina es haberla tomado al menos el 70 % de las 4 semanas anteriores; sin ella, como mucho el 15 %. Para el batido basta el 40 %, unos 3 días por semana.",
+    "how2": "Se descuenta tu progreso normal en cada ejercicio, porque con el tiempo mejoras de todas formas.",
+    "how3": "Si solo has cambiado una vez, el margen es muy amplio: es difícil separar el suplemento de cualquier otra cosa que cambiara entonces.",
+    "how4": "No es un consejo para tomar suplementos ni para dejarlos. Si tienes algún problema de salud, pregunta antes a tu médico."
   }
 }

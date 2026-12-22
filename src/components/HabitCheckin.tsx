@@ -1,25 +1,38 @@
 import { useEffect, useState } from 'react'
 import { track } from '../lib/usage'
 import { useTranslation } from 'react-i18next'
-import { getDb, getHabitDay, saveHabitDay } from '../db/db'
+import { allIntake, changeIntake, foodForDate, getDb, getHabitDay, saveHabitDay } from '../db/db'
 import type { HabitDay } from '../types'
 import { fmt } from '../lib/format'
 import { Stepper } from './Stepper'
+import { localDate } from '../lib/dates'
+import { SHAKE_ID } from '../lib/periods'
+import { setShake } from '../lib/supplements'
+import { Check } from './Check'
 import { Scale } from './Scale'
 import { HelpTip } from './HelpTip'
 
 type Values = Pick<HabitDay, 'sleepHours' | 'caffeineCups' | 'steps' | 'mood' | 'energy'>
 
-export function HabitCheckin() {
+export function HabitCheckin({ onSaved }: { onSaved?: () => void }) {
   const { t } = useTranslation()
   const [today, setToday] = useState<HabitDay | undefined>()
   const [editing, setEditing] = useState(false)
   const [v, setV] = useState<Values>({ sleepHours: 7, caffeineCups: 1, steps: 6000 })
+  const [sup, setSup] = useState({ creatine: false, shake: false })
   const [loaded, setLoaded] = useState(false)
+
+  // They can also be ticked in Food, so read them again before editing.
+  const readSupplements = async () => {
+    const date = localDate()
+    const [intake, food] = await Promise.all([allIntake(), foodForDate(date)])
+    setSup({ creatine: !!intake.find((d) => d.date === date)?.creatine, shake: food.some((e) => e.foodId === SHAKE_ID) })
+  }
 
   useEffect(() => {
     ;(async () => {
       const day = await getHabitDay()
+      await readSupplements()
       if (day) {
         setToday(day)
         setV(day)
@@ -47,7 +60,7 @@ export function HabitCheckin() {
             {t('habits.mood')} {today.mood}/5 · {t('habits.energy')} {today.energy}/5
           </p>
         </div>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditing(true)}>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={async () => { await readSupplements(); setEditing(true) }}>
           {t('habits.edit')}
         </button>
       </section>
@@ -56,10 +69,14 @@ export function HabitCheckin() {
 
   const canSave = v.mood !== undefined && v.energy !== undefined
   const save = async () => {
+    const date = localDate()
     const saved = await saveHabitDay(v)
+    await changeIntake(date, () => ({ creatine: sup.creatine, asked: true }))
+    await setShake(date, sup.shake)
     track('checkin')
     setToday(saved)
     setEditing(false)
+    onSaved?.()
   }
 
   return (
@@ -74,6 +91,11 @@ export function HabitCheckin() {
         display={t('habits.stepsUnit', { value: (v.steps ?? 0) / 1000 })} onChange={(x) => setV({ ...v, steps: x })} />
       <Scale label={t('habits.mood')} value={v.mood} onChange={(x) => setV({ ...v, mood: x })} />
       <Scale label={t('habits.energy')} value={v.energy} onChange={(x) => setV({ ...v, energy: x })} />
+      <div className="sup-row" role="group" aria-label={t('habits.supplements')}>
+        <span className="stepper-label">{t('habits.supplements')}</span>
+        <Check on={sup.creatine} label={t('food.creatine')} onClick={() => setSup({ ...sup, creatine: !sup.creatine })} />
+        <Check on={sup.shake} label={t('food.shake')} onClick={() => setSup({ ...sup, shake: !sup.shake })} />
+      </div>
       <button type="button" className="btn btn-secondary" disabled={!canSave} onClick={save}>
         {t('habits.save')}
       </button>

@@ -166,6 +166,9 @@ export interface OwnFood extends BaseRecord {
 export interface IntakeDay extends BaseRecord {
   date: string
   waterMl: number
+  /** Missing means nobody said, which is not the same as "no". */
   creatine?: boolean
+  /** The check-in asked about supplements that day, so no shake in the diary means no shake. */
+  asked?: boolean
   weightKg?: number
 }

@@ -16,6 +16,7 @@ export const PLANTED = {
   caffeine: 0.015, // 2+ coffees → slight boost
   steps: 0, // no effect at all
   mood: 0, // no direct effect
+  creatine: 0, // taken in the second half only; it doesn't do anything here
   energy: 0, // no direct effect, but energy follows sleep, so expect a spurious-looking link
 } as const
 
@@ -113,12 +114,25 @@ export function generateDemo(today = new Date(), seed = DEMO_SEED): ExportFile {
     }
   }
   const { food, intake } = demoFood(today, seed)
+  addDemoCreatine(intake, today, seed)
   addDemoWeights(intake, today, seed)
   profile.goals = [
     { id: 'demo-goal-weight', kind: 'weight', target: 80, start: 75.6, startDate: localDate(start), deadline: localDate(new Date(end.getFullYear(), end.getMonth(), end.getDate() + 84)) },
     { id: 'demo-goal-lift', kind: 'lift', exerciseId: 'incline-bench-press', target: 70, start: 58.5, startDate: localDate(start) },
   ]
   return { app: 'habitos-plus', schemaVersion: SCHEMA_VERSION, exportedAt: stamp(today), profile: [profile], sessions, sets, habits, food, ownFoods: [], intake }
+}
+
+/** Six weeks without creatine, then six with it, forgetting a day now and then. */
+function addDemoCreatine(intake: IntakeDay[], today: Date, seed: number): void {
+  const r = prng(seed + 3)
+  for (let back = DEMO_WEEKS * 7; back >= 1; back--) {
+    const creatine = back <= 42 && r.next() < 0.92
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - back, 22, 0)
+    const day = intake.find((x) => x.date === localDate(d))
+    if (day) day.creatine = creatine
+    else intake.push({ id: r.uuid(), createdAt: d.toISOString(), updatedAt: d.toISOString(), date: localDate(d), waterMl: 0, creatine })
+  }
 }
 
 /**
