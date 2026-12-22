@@ -29,7 +29,7 @@ export function Insights({ onBack }: { onBack: () => void }) {
   ]
 
   return (
-    <main className="screen">
+    <main className="screen screen-wide">
       <header className="topbar">
         <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>← {t('settings.back')}</button>
         <span />

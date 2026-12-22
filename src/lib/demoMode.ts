@@ -12,7 +12,18 @@ export async function enterDemo(): Promise<void> {
   location.reload()
 }
 
-export function exitDemo(): void {
+const START = 'habitos-start-now'
+
+/** Leave the demo. `create` goes straight to the first question instead of the welcome screen. */
+export function exitDemo(create = false): void {
+  try { if (create) sessionStorage.setItem(START, '1') } catch { /* private mode */ }
   setDemoMode(false)
   location.reload()
+}
+
+export function shouldStartNow(): boolean {
+  try { return sessionStorage.getItem(START) === '1' } catch { return false }
+}
+export function clearStartNow(): void {
+  try { sessionStorage.removeItem(START) } catch { /* private mode */ }
 }

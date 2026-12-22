@@ -9,11 +9,13 @@
 /** Every event the app may send, with the values it may carry ('' = none). */
 export const EVENTS = {
   open: [''],
-  view: ['today', 'workout', 'summary', 'settings', 'profile', 'library', 'editRoutine', 'dashboard', 'insights'],
+  view: ['today', 'plan', 'workout', 'summary', 'settings', 'profile', 'library', 'editRoutine', 'dashboard', 'insights'],
+  welcome_start: [''],
   onboarding_done: [''],
   mode: ['guided', 'custom'],
   routine_saved: [''],
   workout_start: [''],
+  workout_resume: [''],
   set_logged: [''],
   machine_busy: [''],
   workout_finish: ['', 'first'],

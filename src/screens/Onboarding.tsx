@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getExercise } from '../data/catalog'
 import { saveProfile } from '../db/db'
-import { enterDemo } from '../lib/demoMode'
 import { loc } from '../i18n'
 import { generateRoutine } from '../lib/routine'
 import type { Equipment, Goal, Level, Profile } from '../types'
@@ -25,13 +24,11 @@ interface Props {
   onCancel?: () => void
   /** Defaults to saving into the active database; a new person passes their own. */
   save?: (answers: Answers) => Promise<Profile>
-  /** Hide the demo link (e.g. when adding a second person). */
-  hideDemo?: boolean
 }
 
 type Step = 'about' | 'mode' | 'questions' | 'preview' | 'editor'
 
-export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hideDemo }: Props) {
+export function Onboarding({ initial, onDone, onCancel, save = saveProfile }: Props) {
   const { t } = useTranslation()
   const [a, setA] = useState<Partial<Answers>>(
     initial ?? { equipment: [...EQUIPMENT] },
@@ -57,6 +54,7 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
       <main className="screen">
         <header className="topbar">
           <div>
+            {!initial && <Steps now={4} />}
             <h1 className="h1" tabIndex={-1}>{t('onboarding.previewTitle')}</h1>
             <p className="muted small">{t('onboarding.previewSubtitle', { count: routine.length })}</p>
           </div>
@@ -92,12 +90,12 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
       <main className="screen">
         <header className="topbar">
           <div>
+            {!initial && <Steps now={1} />}
             <h1 className="h1" tabIndex={-1}>{initial?.name ? t('onboarding.aboutEditTitle') : t('onboarding.aboutTitle')}</h1>
             <p className="muted small">{t('onboarding.aboutSubtitle')}</p>
           </div>
           {cancel}
         </header>
-        {!initial && !hideDemo && <button type="button" className="link-btn" onClick={enterDemo}>{t('demo.onboarding')} →</button>}
         <AboutYou value={a} onChange={(v) => setA({ ...a, ...v })} />
         <div className="thumb-zone">
           <button type="button" className="btn btn-primary btn-xl" disabled={!aboutComplete(a)} onClick={() => setStep('mode')}>
@@ -113,6 +111,7 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
       <main className="screen">
         <header className="topbar">
           <div>
+            {!initial && <Steps now={2} />}
             <h1 className="h1" tabIndex={-1}>{t('mode.question')}</h1>
             <p className="muted small">{t('mode.subtitle')}</p>
           </div>
@@ -159,6 +158,7 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
     <main className="screen">
       <header className="topbar">
         <div>
+          {!initial && <Steps now={3} />}
           <h1 className="h1" tabIndex={-1}>{custom ? t('onboarding.titleCustom') : t('onboarding.title')}</h1>
           <p className="muted small">{custom ? t('onboarding.subtitleCustom') : t('onboarding.subtitle')}</p>
         </div>
@@ -214,6 +214,17 @@ export function Onboarding({ initial, onDone, onCancel, save = saveProfile, hide
         </button>
       </div>
     </main>
+  )
+}
+
+/** Where you are in the four short steps of the setup. */
+function Steps({ now }: { now: number }) {
+  const { t } = useTranslation()
+  return (
+    <div className="steps-now">
+      <span className="muted small">{t('onboarding.stepOf', { now, total: 4 })}</span>
+      <span className="steps-bar" aria-hidden>{[1, 2, 3, 4].map((n) => <i key={n} className={n <= now ? 'is-on' : ''} />)}</span>
+    </div>
   )
 }
 

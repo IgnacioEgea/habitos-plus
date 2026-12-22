@@ -16,11 +16,14 @@ export function parseNum(raw: string): number | undefined {
 
 const inRange = (n: number | undefined, [lo, hi]: readonly [number, number]) => n !== undefined && n >= lo && n <= hi
 
+const okOrEmpty = (n: number | undefined, range: readonly [number, number]) => n === undefined || inRange(n, range)
+
+/** Only the name is required; the rest can wait, but what is filled in has to make sense. */
 export function aboutComplete(p: PersonalInfo): boolean {
   return !!p.name?.trim()
-    && inRange(ageFrom(p.birthYear), LIMITS.age)
-    && inRange(p.heightCm, LIMITS.height)
-    && inRange(p.weightKg, LIMITS.weight)
+    && okOrEmpty(ageFrom(p.birthYear), LIMITS.age)
+    && okOrEmpty(p.heightCm, LIMITS.height)
+    && okOrEmpty(p.weightKg, LIMITS.weight)
 }
 
 export function invalid(raw: string, range: readonly [number, number]): boolean {

@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
-import { finishSession, finishedSessions, getProfile, isDemoMode, resetDbConnection, saveProfile, startSession } from './db/db'
+import { closeOpenSessions, closeSession, finishedSessions, getProfile, isDemoMode, resetDbConnection, saveProfile, startSession } from './db/db'
 import {
   activeProfile, addProfileEntry, bootstrapProfiles, listProfiles, pickedThisSession,
   removeProfileEntry, renameProfileEntry, setActiveProfile, type ProfileEntry,
 } from './db/profiles'
 import { WhoTrains } from './screens/WhoTrains'
-import { exitDemo } from './lib/demoMode'
+import { clearStartNow, exitDemo, shouldStartNow } from './lib/demoMode'
+import { nowIso } from './lib/dates'
+import { Welcome } from './screens/Welcome'
+import { Plan } from './screens/Plan'
 import { useTranslation } from 'react-i18next'
 import { useFocusHeading } from './lib/useFocusHeading'
 import { copyRoutine, isCustom, routineFor } from './lib/routineMode'
 import { generateRoutine } from './lib/routine'
 import { RoutineEditor } from './screens/RoutineEditor'
-import type { Profile, RoutineDay, Session } from './types'
+import type { Profile, RoutineDay, Session, SetEntry } from './types'
 import { Today } from './screens/Today'
 import { Workout } from './screens/Workout'
 import { Summary } from './screens/Summary'
@@ -21,28 +24,31 @@ import { Library } from './screens/Library'
 import { Dashboard } from './screens/Dashboard'
 import { Insights } from './screens/Insights'
 import { track } from './lib/usage'
+import { AppShell, type Tab } from './components/AppShell'
 
 type Screen =
   | { name: 'today' }
-  | { name: 'workout'; session: Session; day: RoutineDay }
+  | { name: 'plan' }
+  | { name: 'workout'; session: Session; day: RoutineDay; logged?: SetEntry[] }
   | { name: 'summary'; sessionId: string }
   | { name: 'settings' }
   | { name: 'profile' }
   | { name: 'library' }
-  | { name: 'editRoutine'; from: 'today' | 'settings' }
+  | { name: 'editRoutine'; from: 'today' | 'settings' | 'plan' }
   | { name: 'dashboard' }
   | { name: 'insights'; from: 'dashboard' | 'summary' | 'today' }
 
 export default function App() {
   const { t } = useTranslation()
   const demo = isDemoMode()
+  const isNew = demo && listProfiles().length === 0
   const view = demo ? <Screens key="demo" /> : <People />
   return (
     <>
       {demo && (
         <div className="demo-banner" role="status">
           {t('demo.banner')}
-          <button type="button" onClick={exitDemo}>{t('demo.exit')}</button>
+          <button type="button" onClick={() => exitDemo(isNew)}>{isNew ? t('demo.create') : t('demo.exit')}</button>
         </div>
       )}
       {view}
@@ -64,6 +70,7 @@ type PeopleMode = { name: 'app' } | { name: 'pick'; canGoBack: boolean } | { nam
 function People() {
   const [entries, setEntries] = useState<ProfileEntry[] | null>(null)
   const [activeId, setActiveId] = useState<string | undefined>()
+  const [started, setStarted] = useState(shouldStartNow)
   const [mode, setModeRaw] = useState<PeopleMode>({ name: 'app' })
   const setMode = (m: PeopleMode) => { setModeRaw(m); window.scrollTo(0, 0) }
   useFocusHeading([mode.name])
@@ -91,16 +98,21 @@ function People() {
 
   if (entries === null) return <main className="screen" aria-busy />
 
+  if (entries.length === 0 && !started) return <Welcome onStart={() => { setStarted(true); window.scrollTo(0, 0) }} />
+
   if (entries.length === 0 || mode.name === 'add') {
-    const cancel = mode.name === 'add' ? () => setMode(mode.from === 'pick' ? { name: 'pick', canGoBack: false } : { name: 'app' }) : undefined
+    const cancel = mode.name === 'add' ? () => setMode(mode.from === 'pick' ? { name: 'pick', canGoBack: false } : { name: 'app' })
+      : () => { clearStartNow(); setStarted(false); window.scrollTo(0, 0) }
     return (
       <Onboarding
         key={`new-${entries.length}`}
-        hideDemo={entries.length > 0}
         onCancel={cancel}
         save={async (answers) => {
           track(entries.length ? 'profile_added' : 'onboarding_done')
           track('mode', answers.mode ?? 'guided')
+          clearStartNow()
+          // Ask the browser not to clear the data when space runs low.
+          void navigator.storage?.persist?.().catch(() => false)
           const entry = addProfileEntry(answers.name?.trim() ?? '')
           setActiveProfile(entry.id)
           await resetDbConnection()
@@ -161,6 +173,22 @@ function Screens({ people }: { people?: PeopleApi }) {
   if (!profile.name) return <Onboarding initial={profile} onDone={saved} />
   const multi = people && people.entries.length > 1 ? people : undefined
 
+  const tabOf: Partial<Record<Screen['name'], Tab>> = { today: 'today', plan: 'plan', dashboard: 'progress', insights: 'progress', library: 'library', settings: 'settings' }
+  const tab = tabOf[screen.name]
+  const page = pageFor()
+  if (!tab) return page
+  const toTab = (k: Tab) => go({ name: k === 'progress' ? 'dashboard' : k })
+  const me = { name: profile.name, index: Math.max(0, people?.entries.findIndex((e) => e.id === people.activeId) ?? 0) }
+  return <AppShell tab={tab} onTab={toTab} me={me}>{page}</AppShell>
+
+  async function start(day: RoutineDay) {
+    track('workout_start')
+    await closeOpenSessions()
+    go({ name: 'workout', session: await startSession(day.id), day })
+  }
+
+  function pageFor() {
+  if (!profile) return null
   switch (screen.name) {
     case 'today':
       return (
@@ -168,13 +196,23 @@ function Screens({ people }: { people?: PeopleApi }) {
           routine={routine}
           name={profile.name}
           mode={profile.mode ?? 'guided'}
+          daysPerWeek={profile.daysPerWeek}
           onEditRoutine={() => go({ name: 'editRoutine', from: 'today' })}
           onSwitchPerson={multi?.onSwitch}
-          onSettings={() => go({ name: 'settings' })}
-          onLibrary={() => go({ name: 'library' })}
-          onProgress={() => go({ name: 'dashboard' })}
-          onStart={async (day) => { track('workout_start'); go({ name: 'workout', session: await startSession(day.id), day }) }}
+          profile={profile}
+          onStart={start}
+          onResume={(session, day, logged) => { track('workout_resume'); go({ name: 'workout', session, day, logged }) }}
         />
+      )
+    case 'plan':
+      return (
+        <Plan profile={profile} routine={routine} onStart={start}
+          onEditRoutine={() => go({ name: 'editRoutine', from: 'plan' })}
+          onChange={async (values) => {
+            const { id: _id, createdAt: _c, updatedAt: _u, ...rest } = profile
+            void _id; void _c; void _u
+            setProfile(await saveProfile({ ...rest, ...values }))
+          }} />
       )
     case 'workout':
       return (
@@ -183,8 +221,11 @@ function Screens({ people }: { people?: PeopleApi }) {
           session={screen.session}
           day={screen.day}
           profile={profile}
+          logged={screen.logged}
+          onPause={() => go({ name: 'today' })}
           onFinish={async () => {
-            await finishSession(screen.session.id)
+            // Nothing logged: there is no workout to keep.
+            if (!(await closeSession(screen.session.id, nowIso()))) return go({ name: 'today' })
             track('workout_finish', (await finishedSessions()).length === 1 ? 'first' : undefined)
             go({ name: 'summary', sessionId: screen.session.id })
           }}
@@ -194,7 +235,7 @@ function Screens({ people }: { people?: PeopleApi }) {
       return <Summary sessionId={screen.sessionId} routine={routine} onHome={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'today' })} />
     case 'settings':
       return (
-        <Settings people={people} profile={profile} onBack={() => go({ name: 'today' })} onProfile={() => go({ name: 'profile' })}
+        <Settings people={people} profile={profile} onProfile={() => go({ name: 'profile' })}
           onEditRoutine={() => go({ name: 'editRoutine', from: 'settings' })}
           onProfileChange={setProfile} />
       )
@@ -230,10 +271,11 @@ function Screens({ people }: { people?: PeopleApi }) {
         />
       )
     case 'dashboard':
-      return <Dashboard profile={profile} onBack={() => go({ name: 'today' })} onInsights={() => go({ name: 'insights', from: 'dashboard' })} />
+      return <Dashboard profile={profile} onInsights={() => go({ name: 'insights', from: 'dashboard' })} />
     case 'insights':
       return <Insights onBack={() => go({ name: screen.from === 'dashboard' ? 'dashboard' : 'today' })} />
     case 'library':
-      return <Library profile={profile} onBack={() => go({ name: 'today' })} />
+      return <Library profile={profile} />
+  }
   }
 }

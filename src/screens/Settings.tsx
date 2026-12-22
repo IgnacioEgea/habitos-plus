@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 import { browserSaysNo, setUsageEnabled, track, usageEnabled } from '../lib/usage'
 import { useTranslation } from 'react-i18next'
-import { exportAll, importAll, isDemoMode, saveProfile } from '../db/db'
+import { importAll, isDemoMode, saveProfile } from '../db/db'
 import { ModeChoice } from '../components/ModeChoice'
 import { isCustom, usesRestTimer } from '../lib/routineMode'
 import type { RoutineMode } from '../types'
 import { enterDemo, exitDemo } from '../lib/demoMode'
 import { LOCALES, currentLocale } from '../i18n'
-import { localDate } from '../lib/dates'
+import { downloadBackup } from '../lib/backup'
 import { fmt } from '../lib/format'
 import { ageFrom, MAX_PROFILES } from '../db/profiles'
 import { Avatar } from '../components/Avatar'
@@ -17,13 +17,12 @@ import type { Profile } from '../types'
 interface Props {
   profile: Profile
   people?: PeopleApi
-  onBack: () => void
   onProfile: () => void
   onEditRoutine: () => void
   onProfileChange: (p: Profile) => void
 }
 
-export function Settings({ profile, people, onBack, onProfile, onEditRoutine, onProfileChange }: Props) {
+export function Settings({ profile, people, onProfile, onEditRoutine, onProfileChange }: Props) {
   const { t, i18n } = useTranslation()
   const [confirmDelete, setConfirmDelete] = useState(false)
   const age = ageFrom(profile.birthYear)
@@ -49,17 +48,6 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
   const [msg, setMsg] = useState<string | null>(null)
   const [usageOn, setUsageOn] = useState(usageEnabled)
 
-  const doExport = async () => {
-    track('export')
-    const data = await exportAll()
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `habitos-plus-${localDate()}.json`
-    a.click()
-    URL.revokeObjectURL(a.href)
-  }
-
   const doImport = async (file: File) => {
     try {
       const r = await importAll(JSON.parse(await file.text()))
@@ -71,11 +59,9 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
   }
 
   return (
-    <main className="screen">
-      <header className="topbar">
-        <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>← {t('settings.back')}</button>
-        <h1 className="h2">{t('settings.title')}</h1>
-        <span />
+    <main className="screen screen-wide cols">
+      <header className="page-head">
+        <h1 className="h1">{t('settings.title')}</h1>
       </header>
 
       <section className="card">
@@ -140,7 +126,7 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
       <section className="card">
         <h2 className="card-title">{t('settings.data')}</h2>
         <p className="muted small">{t('settings.dataHint')}</p>
-        <button type="button" className="btn btn-secondary" onClick={doExport}>{t('settings.export')}</button>
+        <button type="button" className="btn btn-secondary" onClick={downloadBackup}>{t('settings.export')}</button>
         <button type="button" className="btn btn-ghost" onClick={() => fileRef.current?.click()}>{t('settings.import')}</button>
         <input ref={fileRef} type="file" accept="application/json,.json" hidden
           onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = '' }} />
@@ -165,7 +151,7 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
         <h2 className="card-title">{t('demo.settingsTitle')}</h2>
         <p className="muted small">{t('demo.settingsHint')}</p>
         <button type="button" className="btn btn-ghost" onClick={enterDemo}>{isDemoMode() ? t('demo.reload') : t('demo.enter')}</button>
-        {isDemoMode() && <button type="button" className="btn btn-ghost" onClick={exitDemo}>{t('demo.exit')}</button>}
+        {isDemoMode() && <button type="button" className="btn btn-ghost" onClick={() => exitDemo()}>{t('demo.exit')}</button>}
       </section>
 
       <p className="disclaimer">{t('settings.disclaimer')}</p>

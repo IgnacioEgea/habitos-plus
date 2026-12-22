@@ -3,6 +3,7 @@ import { track } from '../lib/usage'
 import { useTranslation } from 'react-i18next'
 import { getDb, getHabitDay, saveHabitDay } from '../db/db'
 import type { HabitDay } from '../types'
+import { fmt } from '../lib/format'
 import { Stepper } from './Stepper'
 import { Scale } from './Scale'
 import { HelpTip } from './HelpTip'
@@ -42,7 +43,7 @@ export function HabitCheckin() {
         <div>
           <h2 className="card-title">✓ {t('habits.saved')}</h2>
           <p className="muted">
-            {t('habits.sleepUnit', { value: today.sleepHours })} · {t('habits.caffeineUnit', { count: today.caffeineCups })} ·{' '}
+            {t('habits.sleepUnit', { value: fmt(today.sleepHours ?? 0) })} · {t('habits.caffeineUnit', { count: today.caffeineCups })} ·{' '}
             {t('habits.mood')} {today.mood}/5 · {t('habits.energy')} {today.energy}/5
           </p>
         </div>
@@ -66,7 +67,7 @@ export function HabitCheckin() {
       <h2 className="card-title with-help">{t('habits.title')}<HelpTip term="checkin" /></h2>
       <p className="muted small">{t('habits.subtitle')}</p>
               <Stepper label={t('habits.sleep')} value={v.sleepHours ?? 7} step={0.5} max={14}
-          display={t('habits.sleepUnit', { value: v.sleepHours ?? 7 })} onChange={(x) => setV({ ...v, sleepHours: x })} />
+          display={t('habits.sleepUnit', { value: fmt(v.sleepHours ?? 7) })} onChange={(x) => setV({ ...v, sleepHours: x })} />
         <Stepper label={t('habits.caffeine')} value={v.caffeineCups ?? 0} step={1} max={10}
           display={t('habits.caffeineUnit', { count: v.caffeineCups ?? 0 })} onChange={(x) => setV({ ...v, caffeineCups: x })} />
       <Stepper label={t('habits.steps')} value={v.steps ?? 0} step={1000} max={40000}

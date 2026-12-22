@@ -18,9 +18,17 @@
     "noRoutine": "You haven’t written your routine yet",
     "noRoutineHint": "Add your days and exercises and start logging.",
     "writeRoutine": "Write my routine",
-    "otherDay": "Do a different day",
+    "otherDay": "Another day? Pick one",
     "editRoutine": "Edit my routine",
-    "ownRoutine": "Have your own routine? Write it yourself"
+    "ownRoutine": "Have your own routine? Write it yourself",
+    "muscles": "Muscles",
+    "statExercises": "exercises",
+    "statSets": "sets",
+    "statMinutes": "minutes",
+    "nextWorkout": "Next workout",
+    "trainedToday": "You've already trained today. This one is next.",
+    "restDay": "Today is a rest day. Next up on {{date}}, but you can do it now.",
+    "restDayOnly": "Today is a rest day, but you can train if you like."
   },
   "habits": {
     "title": "Today's check-in",
@@ -73,7 +81,10 @@
     "thisSet": "This set",
     "planFixed": "{{sets}} sets of {{reps}} reps",
     "setSaved": "Set {{n}} saved",
-    "startRest": "Rest {{time}}"
+    "startRest": "Rest {{time}}",
+    "upNext": "Up next:",
+    "undo": "Undo last set",
+    "pause": "Leave and carry on later"
   },
   "rest": {
     "title": "Rest",
@@ -81,7 +92,8 @@
     "nextSet": "Next: set {{n}}",
     "skip": "Skip",
     "add15": "+15 s",
-    "remaining": "{{mm}} min {{ss}} s left"
+    "remaining": "{{mm}} min {{ss}} s left",
+    "sound": "Sound when done"
   },
   "summary": {
     "title": "Workout complete",
@@ -97,7 +109,9 @@
     "needMoreData_one": "{{count}} more day of check-ins needed for reliable insights.",
     "needMoreData_other": "{{count}} more days of check-ins needed for reliable insights.",
     "insightsSoon": "You have enough data. The analysis arrives in the next step.",
-    "home": "Back to Today"
+    "home": "Back to Today",
+    "byExercise": "Volume by exercise",
+    "delta": "{{value}}% volume vs the last time you did this day"
   },
   "settings": {
     "title": "Settings",
@@ -177,22 +191,28 @@
     "save": "Save changes",
     "aboutTitle": "First, about you",
     "aboutEditTitle": "Your details",
-    "aboutSubtitle": "Used to estimate calories and check whether you will reach your goals. Then four questions about your training.",
+    "aboutSubtitle": "Only your name is needed. You can add the rest any time in Settings.",
     "cancel": "Cancel",
     "continue": "Continue",
     "prev": "Back",
     "titleCustom": "What are you after?",
-    "subtitleCustom": "One question, then you write your routine."
+    "subtitleCustom": "One question, then you write your routine.",
+    "stepOf": "Step {{now}} of {{total}}"
   },
   "library": {
     "title": "Exercises",
-    "search": "Search exercises",
+    "search": "Search exercise or muscle",
     "all": "All",
     "count_one": "{{count}} exercise",
     "count_other": "{{count}} exercises",
     "alternatives": "Alternatives",
     "notAvailable": "You don't have this equipment",
-    "empty": "No exercises match."
+    "empty": "No exercises match.",
+    "main": "Main muscle",
+    "secondary": "Also works",
+    "how": "How to do it",
+    "open": "Open {{name}}",
+    "equipmentFilter": "Equipment"
   },
   "groups": {
     "chest": "Chest",
@@ -316,7 +336,7 @@
     "settingsHint": "12 weeks of synthetic data with known effects (sleeping over 7 h ≈ +5%, slight caffeine, steps none) to see the full app. Stored separately: your data isn't touched.",
     "enter": "Open the demo",
     "reload": "Regenerate the demo",
-    "onboarding": "Just looking around? Open the demo with 12 weeks of data"
+    "create": "Create my routine"
   },
   "a11y": {
     "decrease": "Decrease {{label}}",
@@ -400,7 +420,7 @@
     "weight": "Weight",
     "range": "Between {{min}} and {{max}}",
     "sex": "Sex (optional)",
-    "sexHint": "It only changes the calorie formula. If you prefer not to say, we use an average.",
+    "sexHint": "If you'd rather not say, that's fine.",
     "sexes": {
       "female": "Female",
       "male": "Male",
@@ -495,5 +515,115 @@
     "hint": "To improve the app it counts which features get used (for example “set logged”), with no cookies or identifiers. Your weights, habits, name or anything that identifies you never leave the device.",
     "toggle": "Share anonymous stats",
     "browserNo": "Your browser asks not to be tracked, so nothing is sent."
+  },
+  "nav": {
+    "label": "Main menu",
+    "today": "Today",
+    "progress": "Progress",
+    "library": "Exercises",
+    "settings": "Settings",
+    "close": "Close",
+    "me": "Your profile and settings",
+    "plan": "Plan"
+  },
+  "week": {
+    "title": "Your week",
+    "goalAria": "{{done}} of {{goal}} workouts this week",
+    "goalMet": "Weekly goal met. Nice!",
+    "left_one": "{{count}} workout left to hit your goal",
+    "left_other": "{{count}} workouts left to hit your goal",
+    "daysAria": "Days this week",
+    "trained": "trained",
+    "rest": "no workout",
+    "checkin": "check-in",
+    "legendTrain": "workout (height = volume)",
+    "streak_one": "week in a row on target",
+    "streak_other": "weeks in a row on target",
+    "last": "last workout",
+    "todayShort": "today",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
+  },
+  "progress": {
+    "setsPerWeek": "{{value}} sets/wk",
+    "heatAria": "You trained {{count}} days in the last {{weeks}} weeks",
+    "less": "Less",
+    "more": "More",
+    "cupsDay": "{{value}} /day",
+    "steps": "Steps",
+    "habitsEmpty": "Do a few check-ins and you'll see your habits here.",
+    "musclesTitle": "Muscles worked",
+    "musclesSub": "Sets per week for each group, averaged over the last 4 weeks.",
+    "heatTitle": "Consistency",
+    "heatSub": "Each square is a day in the last 12 weeks; brighter means more volume.",
+    "habitsTitle": "Your habits, last 30 days",
+    "habitsSub": "Each habit's average and how it went day by day.",
+    "insightsTeaser": "Find out whether more sleep, caffeine or steps change your performance, with a margin of error."
+  },
+  "plan": {
+    "title": "Plan",
+    "today": "Today",
+    "done": "Done",
+    "planned": "Planned",
+    "rest": "Rest",
+    "oldDay": "Workout from another routine",
+    "monthDone_one": "{{count}} day trained this month",
+    "monthDone_other": "{{count}} days trained this month",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "nothing": "You didn't log a workout this day.",
+    "restHint": "Day off. Rest is part of the plan too.",
+    "makeRest": "Rest this day",
+    "makeTraining": "Train this day",
+    "shiftHint": "If you rest, this workout moves to your next day. You don't lose any.",
+    "weekdays": "Your training days",
+    "weekdaysHint": "Tap the days you usually go. The calendar spreads your routine across them.",
+    "weekdaysMismatch": "You picked {{picked}} and your weekly goal is {{goal}}. You can leave it or adjust it.",
+    "routine": "Your routine",
+    "exercises_one": "{{count}} exercise",
+    "exercises_other": "{{count}} exercises",
+    "sets_one": "{{count}} set",
+    "sets_other": "{{count}} sets",
+    "delete": "Delete this workout",
+    "deleteTitle": "Delete this workout?",
+    "deleteBody": "Its sets are removed from your history, progress and records. This can't be undone.",
+    "removedExercise": "Removed exercise"
+  },
+  "resume": {
+    "eyebrow": "Unfinished workout",
+    "progress": "{{done}} of {{total}} sets",
+    "go": "Pick up where I left off",
+    "finish": "Save as it is",
+    "discard": "Discard",
+    "discardSure": "Yes, delete it"
+  },
+  "backup": {
+    "title": "Save a copy of your data",
+    "body": "Your workouts only live on this device. If you clear the browser or change phones, they're gone.",
+    "later": "Later",
+    "save": "Save a copy"
+  },
+  "welcome": {
+    "title": "Find out which habits make you stronger",
+    "subtitle": "Log your workouts in one tap and your habits in ten seconds. Habits + compares them and tells you what works, with its margin of error.",
+    "start": "Create my routine",
+    "demo": "See the demo",
+    "trust": "Free, no account. Works offline and your data stays on your device.",
+    "example": "Example from the demo, with made-up data. The line is the 95% confidence interval.",
+    "artAria": "Example with the demo data: with more than 7 hours of sleep you perform {{diff}}% better, with a 95% confidence interval of {{low}} to {{high}}%.",
+    "steps": {
+      "train": {
+        "title": "Train without thinking",
+        "body": "A routine made for you, or your own. The weight and reps of every set are already filled in."
+      },
+      "habits": {
+        "title": "Log how you arrive",
+        "body": "Sleep, caffeine, steps, mood and energy. Once a day."
+      },
+      "insight": {
+        "title": "See what changes",
+        "body": "From day 21 you see which habits go with your best workouts. If it isn't clear, the app says so."
+      }
+    }
   }
 }

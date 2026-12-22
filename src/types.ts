@@ -78,6 +78,10 @@ export interface Profile extends BaseRecord, PersonalInfo {
   customExercises?: Exercise[]
   /** Auto-start the rest timer after each set. Defaults to on when guided, off for an own routine. */
   restTimer?: boolean
+  /** ISO weekdays (1 = Monday) the person plans to train on. Missing = the app's default spread. */
+  trainingDays?: number[]
+  /** One-off changes to the calendar: date → train (true) or rest (false). */
+  planOverrides?: Record<string, boolean>
   goal: Goal
   daysPerWeek: number
   equipment: Equipment[]
