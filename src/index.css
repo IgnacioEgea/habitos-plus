@@ -952,3 +952,24 @@ button.ring-tile:hover { border-color: var(--muted); }
 @media (min-width: 1200px) {
   .today-header-row { display: flex; }
 }
+
+/* ================= Progress in four views ================= */
+.seg-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; position: sticky; top: 8px; z-index: 3; backdrop-filter: blur(12px); }
+.seg-tab { min-height: 44px; border: 0; border-radius: 14px; background: none; color: var(--muted); font-weight: 650; font-size: 14px; padding: 0 4px; }
+.seg-tab:hover { color: var(--text); }
+.seg-tab.is-on { background: color-mix(in srgb, var(--c) 16%, var(--surface-2)); color: var(--c); }
+.progress-panel { display: flex; flex-direction: column; gap: 14px; }
+.panel-lede { margin-top: -4px; }
+.progress-screen .tiles .stat { border-radius: 20px; }
+.progress-screen .tiles .stat:nth-child(1) .stat-value { color: var(--c-train); }
+.progress-screen .tiles .stat:nth-child(2) .stat-value { color: var(--c-habits); }
+.progress-screen .tiles .stat:nth-child(3) .stat-value { color: var(--c-plan); }
+.progress-screen .tiles .stat:nth-child(4) .stat-value { color: #ffd166; }
+.progress-screen .tiles .stat-value { font-size: 26px; }
+.insights-teaser { background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--c-habits) 22%, transparent), transparent 60%), var(--surface); border-color: color-mix(in srgb, var(--c-habits) 35%, var(--line)); }
+.insights-teaser .btn-primary { background: var(--c-habits); }
+@media (min-width: 900px) {
+  .seg-tabs { max-width: 560px; top: 16px; }
+  .progress-panel { display: grid; }
+  .progress-panel > .panel-lede { grid-column: 1 / -1; }
+}

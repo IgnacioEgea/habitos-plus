@@ -575,7 +575,19 @@
     "heatSub": "Each square is a day in the last 12 weeks; brighter means more volume.",
     "habitsTitle": "Your habits, last 30 days",
     "habitsSub": "Each habit's average and how it went day by day.",
-    "insightsTeaser": "Find out whether more sleep, caffeine or steps change your performance, with a margin of error."
+    "insightsTeaser": "Find out whether more sleep, caffeine or steps change your performance, with a margin of error.",
+    "views": {
+      "overview": "Overview",
+      "strength": "Strength",
+      "body": "Goals",
+      "habits": "Habits"
+    },
+    "viewsHint": {
+      "overview": "How much and how steadily you train.",
+      "strength": "How your strength rises on each exercise, and your best lifts.",
+      "body": "Your weight and strength goals, with when you would reach them.",
+      "habits": "Sleep, caffeine, steps, mood and energy, and whether they change your performance."
+    }
   },
   "plan": {
     "title": "Plan",

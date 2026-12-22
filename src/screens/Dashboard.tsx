@@ -17,9 +17,15 @@ const shortDate = (iso: string) => {
 }
 const r1 = (n: number) => fmt(Math.round(n * 10) / 10)
 
+/** Progress is split in four short views instead of one long page. */
+type View = 'overview' | 'strength' | 'body' | 'habits'
+const VIEWS: View[] = ['overview', 'strength', 'body', 'habits']
+const VIEW_COLOR: Record<View, string> = { overview: 'var(--c-train)', strength: 'var(--c-plan)', body: 'var(--c-food)', habits: 'var(--c-habits)' }
+
 export function Dashboard({ profile, onChange, onInsights }: { profile: Profile; onChange: (values: Partial<Profile>) => Promise<void>; onInsights: () => void }) {
   const { t } = useTranslation()
   const [data, setData] = useState<{ sessions: Session[]; sets: SetEntry[]; habits: HabitDay[] } | null>(null)
+  const [view, setView] = useState<View>('overview')
 
   useEffect(() => {
     ;(async () => {
@@ -34,22 +40,35 @@ export function Dashboard({ profile, onChange, onInsights }: { profile: Profile;
   if (!data) return <main className="screen" aria-busy />
 
   return (
-    <main className="screen screen-wide cols">
+    <main className="screen screen-wide progress-screen">
       <header className="page-head">
         <h1 className="h1">{t('dashboard.title')}</h1>
       </header>
-      <Goals profile={profile} sessions={data.sessions} sets={data.sets} onChange={onChange} />
-      {data.sessions.length === 0 ? (
-        <section className="card"><p className="muted">{t('dashboard.empty')}</p></section>
-      ) : (
-        <Content {...data} profile={profile} onInsights={onInsights} />
-      )}
+      <div className="seg-tabs" role="tablist" aria-label={t('dashboard.title')}>
+        {VIEWS.map((v) => (
+          <button key={v} type="button" role="tab" id={`pt-${v}`} aria-selected={view === v} aria-controls="progress-panel"
+            className={`seg-tab ${view === v ? 'is-on' : ''}`} style={{ '--c': VIEW_COLOR[v] } as React.CSSProperties}
+            onClick={() => setView(v)}>
+            {t(`progress.views.${v}`)}
+          </button>
+        ))}
+      </div>
+      <div id="progress-panel" role="tabpanel" aria-labelledby={`pt-${view}`} className="cols progress-panel">
+        <p className="muted small panel-lede">{t(`progress.viewsHint.${view}`)}</p>
+        {view === 'body' ? (
+          <Goals profile={profile} sessions={data.sessions} sets={data.sets} onChange={onChange} />
+        ) : data.sessions.length === 0 && view !== 'habits' ? (
+          <section className="card"><p className="muted">{t('dashboard.empty')}</p></section>
+        ) : (
+          <Content {...data} view={view} profile={profile} onInsights={onInsights} />
+        )}
+      </div>
       <div style={{ height: 24 }} />
     </main>
   )
 }
 
-function Content({ sessions, sets, habits, profile, onInsights }: { sessions: Session[]; sets: SetEntry[]; habits: HabitDay[]; profile: Profile; onInsights: () => void }) {
+function Content({ sessions, sets, habits, profile, onInsights, view }: { sessions: Session[]; sets: SetEntry[]; habits: HabitDay[]; profile: Profile; onInsights: () => void; view: View }) {
   const { t } = useTranslation()
   const weeks = useMemo(() => weeklyVolume(sessions, sets), [sessions, sets])
   const tracked = useMemo(() => trackedExercises(sets), [sets])
@@ -69,40 +88,31 @@ function Content({ sessions, sets, habits, profile, onInsights }: { sessions: Se
   const w = weeks[weekSel]
   const p = series[sel]
 
-  return (
-    <>
-      <section className="tiles">
-        <Tile help="streak" label={t('dashboard.weekStreak')} value={t('dashboard.weekStreakUnit', { count: weekStreak(sessions, profile.daysPerWeek) })} hint={t('dashboard.weekStreakHint', { days: profile.daysPerWeek })} />
-        <Tile help="checkin" label={t('dashboard.dayStreak')} value={t('dashboard.dayStreakUnit', { count: dayStreak(habits.map((h) => h.date)) })} hint={t('dashboard.dayStreakHint')} />
-        <Tile label={t('dashboard.sessions')} value={String(sessions.length)} hint={t('dashboard.sessionsHint')} />
-        <Tile help="record" label={t('dashboard.prs')} value={String(recentPrs)} hint={t('dashboard.prsHint')} />
-      </section>
+  if (view === 'habits') {
+    return (
+      <>
+        <section className="card card-hero insights-teaser card-span">
+          <div>
+            <h2 className="card-title">{t('insights.title')}</h2>
+            <p className="muted small">{t('progress.insightsTeaser')}</p>
+          </div>
+          <button type="button" className="btn btn-primary" onClick={onInsights}>{t('insights.open')} →</button>
+        </section>
+        <section className="card card-span">
+          <div>
+            <h2 className="card-title">{t('progress.habitsTitle')}</h2>
+            <p className="muted small">{t('progress.habitsSub')}</p>
+          </div>
+          <HabitSparks habits={habits} />
+        </section>
+      </>
+    )
+  }
 
-      <section className="card">
-        <div>
-          <h2 className="card-title with-help">{t('dashboard.volume')}<HelpTip term="volume" /></h2>
-          <p className="muted small">{t('dashboard.volumeSub')}</p>
-        </div>
-        <p className="readout tabular" aria-live="polite">
-          {t('dashboard.volumeReadout', { date: shortDate(w.weekStart), value: fmt(Math.round(w.volume)), count: w.sessions })}
-          {w.partial && <span className="muted"> · {t('dashboard.inProgress')}</span>}
-        </p>
-        <ColumnChart
-          ariaLabel={`${t('dashboard.volume')}. ${t('a11y.chartKeys')}`}
-          data={weeks.map((x) => ({ label: shortDate(x.weekStart).split(' ')[0], value: x.volume, muted: x.partial }))}
-          selected={weekSel}
-          onSelect={setWeekSel}
-        />
-        <TableToggle open={tables.volume} onToggle={() => setTables({ ...tables, volume: !tables.volume })} />
-        {tables.volume && (
-          <table className="data-table">
-            <thead><tr><th>{t('dashboard.colWeek')}</th><th>{t('dashboard.colVolume')}</th><th>{t('dashboard.colSessions')}</th></tr></thead>
-            <tbody>{weeks.map((x) => <tr key={x.weekStart}><td>{shortDate(x.weekStart)}</td><td>{fmt(Math.round(x.volume))}</td><td>{x.sessions}</td></tr>)}</tbody>
-          </table>
-        )}
-      </section>
-
-      <section className="card">
+  if (view === 'strength') {
+    return (
+      <>
+      <section className="card card-span">
         <div>
           <h2 className="card-title with-help">{t('dashboard.strength')}<HelpTip term="oneRm" /></h2>
           <p className="muted small">{t('dashboard.strengthSub')}</p>
@@ -142,6 +152,55 @@ function Content({ sessions, sets, habits, profile, onInsights }: { sessions: Se
           </>
         )}
       </section>
+      {best.length > 0 && (
+        <section className="card">
+          <h2 className="card-title">{t('dashboard.best')}</h2>
+          <ul className="plain-list">
+            {best.slice(0, 8).map((b) => (
+              <li key={b.exerciseId} className="best-row">
+                <span>{loc(getExercise(b.exerciseId).name)}</span>
+                <span className="muted small tabular">{t('dashboard.bestLine', { weight: fmt(b.weightKg), reps: b.reps, e1rm: r1(b.e1rm) })} · {shortDate(b.date)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      </>
+    )
+  }
+
+  return (
+    <>
+      <section className="tiles">
+        <Tile help="streak" label={t('dashboard.weekStreak')} value={t('dashboard.weekStreakUnit', { count: weekStreak(sessions, profile.daysPerWeek) })} hint={t('dashboard.weekStreakHint', { days: profile.daysPerWeek })} />
+        <Tile help="checkin" label={t('dashboard.dayStreak')} value={t('dashboard.dayStreakUnit', { count: dayStreak(habits.map((h) => h.date)) })} hint={t('dashboard.dayStreakHint')} />
+        <Tile label={t('dashboard.sessions')} value={String(sessions.length)} hint={t('dashboard.sessionsHint')} />
+        <Tile help="record" label={t('dashboard.prs')} value={String(recentPrs)} hint={t('dashboard.prsHint')} />
+      </section>
+
+      <section className="card">
+        <div>
+          <h2 className="card-title with-help">{t('dashboard.volume')}<HelpTip term="volume" /></h2>
+          <p className="muted small">{t('dashboard.volumeSub')}</p>
+        </div>
+        <p className="readout tabular" aria-live="polite">
+          {t('dashboard.volumeReadout', { date: shortDate(w.weekStart), value: fmt(Math.round(w.volume)), count: w.sessions })}
+          {w.partial && <span className="muted"> · {t('dashboard.inProgress')}</span>}
+        </p>
+        <ColumnChart
+          ariaLabel={`${t('dashboard.volume')}. ${t('a11y.chartKeys')}`}
+          data={weeks.map((x) => ({ label: shortDate(x.weekStart).split(' ')[0], value: x.volume, muted: x.partial }))}
+          selected={weekSel}
+          onSelect={setWeekSel}
+        />
+        <TableToggle open={tables.volume} onToggle={() => setTables({ ...tables, volume: !tables.volume })} />
+        {tables.volume && (
+          <table className="data-table">
+            <thead><tr><th>{t('dashboard.colWeek')}</th><th>{t('dashboard.colVolume')}</th><th>{t('dashboard.colSessions')}</th></tr></thead>
+            <tbody>{weeks.map((x) => <tr key={x.weekStart}><td>{shortDate(x.weekStart)}</td><td>{fmt(Math.round(x.volume))}</td><td>{x.sessions}</td></tr>)}</tbody>
+          </table>
+        )}
+      </section>
 
       <section className="card">
         <div>
@@ -159,35 +218,6 @@ function Content({ sessions, sets, habits, profile, onInsights }: { sessions: Se
         <ConsistencyGrid sessions={sessions} sets={sets} habits={habits} />
       </section>
 
-      <section className="card card-span">
-        <div>
-          <h2 className="card-title">{t('progress.habitsTitle')}</h2>
-          <p className="muted small">{t('progress.habitsSub')}</p>
-        </div>
-        <HabitSparks habits={habits} />
-      </section>
-
-      <section className="card card-hero insights-teaser">
-        <div>
-          <h2 className="card-title">{t('insights.title')}</h2>
-          <p className="muted small">{t('progress.insightsTeaser')}</p>
-        </div>
-        <button type="button" className="btn btn-primary" onClick={onInsights}>{t('insights.open')} →</button>
-      </section>
-
-      {best.length > 0 && (
-        <section className="card">
-          <h2 className="card-title">{t('dashboard.best')}</h2>
-          <ul className="plain-list">
-            {best.slice(0, 8).map((b) => (
-              <li key={b.exerciseId} className="best-row">
-                <span>{loc(getExercise(b.exerciseId).name)}</span>
-                <span className="muted small tabular">{t('dashboard.bestLine', { weight: fmt(b.weightKg), reps: b.reps, e1rm: r1(b.e1rm) })} · {shortDate(b.date)}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </>
   )
 }
