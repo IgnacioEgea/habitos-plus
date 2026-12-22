@@ -1,6 +1,6 @@
 # Hábitos + · Habits +
 
-> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes (21 días) y siempre con su intervalo de confianza del 95 %. Incluye un modo demo con 12 semanas de datos sintéticos y efectos plantados: la app detecta el efecto del sueño (plantado +5 %, detectado +2,7 %, IC 1,3–4,1 %) y no se inventa efectos donde no los hay. También tiene un diario de comida, con calorías y macros en rangos, agua y suplementos. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Para medir el uso solo cuenta funciones de forma anónima (sin cookies ni identificadores) y tiene un panel privado de KPIs en `/#kpis`. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
+> **Resumen en español:** Hábitos + es una PWA que une un entrenador de gimnasio con un diario de hábitos (sueño, cafeína, pasos, ánimo y energía) y los cruza con estadística honesta: solo muestra relaciones cuando hay datos suficientes (21 días) y siempre con su intervalo de confianza del 95 %. Incluye un modo demo con 12 semanas de datos sintéticos y efectos plantados: la app detecta el efecto del sueño (plantado +5 %, detectado +2,7 %, IC 1,3–4,1 %) y no se inventa efectos donde no los hay. También tiene un diario de comida, con calorías y macros en rangos, agua y suplementos, y objetivos de peso o fuerza con una proyección en rango de fechas. Funciona sin conexión, guarda todo en el móvil y está en español e inglés. Para medir el uso solo cuenta funciones de forma anónima (sin cookies ni identificadores) y tiene un panel privado de KPIs en `/#kpis`. Es el proyecto 5 de 7 de mi portfolio de diseño de producto y ciencia de datos.
 
 A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whether your habits actually move your training.
 
@@ -13,6 +13,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 - **Nothing gets lost mid-workout** – close the app and Today offers to pick up at the same set; undo a set logged by mistake; the screen stays on and a beep marks the end of each rest.
 - **Plan** – a month calendar with what you did and what comes next. Pick your weekdays or rest a single date, and the rotation moves along instead of dropping a session. Tap a past day to see every set.
 - **Food diary** – log meals from 112 foods and dishes, save your own, copy yesterday's meal in one tap, and track water, creatine and protein shakes. Calories and macros are compared with a *range*, and the numbers can be switched off.
+- **Goals with an honest forecast** – pick a body weight or a lift and see *when* you could get there as a range of dates, whether that beats your deadline, and what pace it takes.
 - **10-second habit check-in** – sleep, caffeine, steps, mood and energy (1–5).
 - **Honest statistics** – habit ↔ performance relationships only appear after 21 check-in days and 12 matching workouts, always with a 95% confidence interval.
 - **Demo mode** – one tap loads 12 weeks of synthetic data with known, planted effects, so you can see the full app and check that the statistics find what was planted.
@@ -78,6 +79,16 @@ A PR is an estimated 1RM (Epley) above every earlier session for that exercise. 
 - If the interval crosses 0 the app says "no clear difference". It never says "no effect".
 - The screen spells out that this is correlation, not causation, and that comparing 5 habits means one may show up by chance.
 
+### Goals: a range of dates, not a promise
+
+- **Trend.** A straight line through the last 6 weeks of weigh-ins, or the last 12 weeks of best estimated 1RMs per session. It needs at least 8 weigh-ins over 14 days, or 5 sessions over 21 days; before that the card says exactly what's missing.
+- **Range.** The earliest and latest dates are where the edges of the trend's 80% band cross the target. Weigh-ins on neighbouring days miss in the same direction, which makes a plain fit overconfident, so the error is widened with the lag-1 correlation of the residuals. A simulation in [`src/lib/goals.test.ts`](src/lib/goals.test.ts) checks that the range holds the true slope about 8 times in 10.
+- **When it won't give a date.** If only one edge arrives within 6 months, it gives the earliest date and says the rest isn't clear yet. If the trend moves away, it says so. The app also states that trends usually slow down, which a straight line doesn't know.
+- **Reached.** One lift is enough. One light morning isn't: weight goals go by the trend.
+- **Guardrails.** No weight goals under 18 or below a BMI of 18.5, and a warning above 1% of body weight a week when losing ([Helms et al. 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/)) or 0.5% when gaining ([Iraki et al. 2019](https://pubmed.ncbi.nlm.nih.gov/31247944/)).
+
+The code is in [`src/lib/goals.ts`](src/lib/goals.ts).
+
 ### Food diary: ranges, not a magic number
 
 - **Foods.** [`src/data/foods.json`](src/data/foods.json) has 102 foods from the USDA National Nutrient Database (SR28, public domain) and 10 dishes added up from their ingredients. [`scripts/build_foods.py`](scripts/build_foods.py) rebuilds it. Fibre is taken out of carbohydrate, as on European labels. An entry stores its own nutrients, so later changes to the list never rewrite history.
@@ -103,7 +114,7 @@ A PR is an estimated 1RM (Epley) above every earlier session for that exercise. 
 **Why is the sleep effect underestimated?** The app can only see strength through whole reps at the prescribed weight, and the simulated lifter (like real ones) stops at most two reps past the target. On a great day part of the extra capacity stays in the tank and is never logged. Debugging the generator showed the session score captures about 70% of the true day-to-day form. The direction and significance are recovered and the size is conservative, which is the right way round for a tool that gives advice. A future "reps in reserve" input would close most of that gap.
 
 ### Data model
-IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date), and since version 2 `food`, `ownFoods` and `intake` (water and creatine, one per local date). Version 1 databases upgrade in place and version 1 backups still import. Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
+IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date), and since version 2 `food`, `ownFoods` and `intake` (water, creatine and body weight, one per local date). Version 1 databases upgrade in place and version 1 backups still import. Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
 
 ## Anonymous usage stats
 

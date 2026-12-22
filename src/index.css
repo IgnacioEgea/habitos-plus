@@ -828,3 +828,31 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .food-ring circle, .macro-bar i, .fw i, .fw-band, .glasses i { forced-color-adjust: none; }
   .check-box { border-color: ButtonText; }
 }
+
+/* ---------- Goals and body weight ---------- */
+.goals-head, .goal-head, .goal-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.goal-head { align-items: flex-start; }
+.goal { display: flex; flex-direction: column; gap: 10px; }
+.goal + .goal { border-top: 1px solid var(--line); padding-top: 16px; }
+.goal h3 { margin: 0; font-size: 17px; }
+.goal b { color: var(--text); }
+.goal .link-btn { align-self: flex-start; }
+.goal .macro-bar { margin: 0; }
+.goal-badge { flex: none; max-width: 46%; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 11px; background: var(--surface-2); text-align: center; }
+.goal-badge.is-good { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--accent); }
+.goal-badge.is-warn { background: color-mix(in srgb, var(--c-food) 18%, var(--surface)); color: var(--c-food); }
+.goals-today { width: 100%; text-align: left; }
+.goals-today:hover { border-color: var(--accent); }
+.goal-line > span:first-child { display: flex; flex-direction: column; min-width: 0; }
+.chart .pj-band { fill: var(--accent); opacity: 0.16; }
+.chart .pj-trend { stroke: var(--accent); stroke-width: 2.5; }
+.chart .pj-trend.is-ahead { stroke-dasharray: 5 5; }
+.chart .pj-point { fill: var(--text); opacity: 0.6; }
+.chart .pj-target { stroke: var(--text); stroke-width: 1.5; }
+.chart .pj-deadline { stroke: var(--c-food); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.bw-form { display: grid; grid-template-columns: 4fr 5fr; gap: 10px; }
+.bw-form .btn { grid-column: 1 / -1; }
+.field-box :is(select, input[type='date']) { color-scheme: dark; flex: 1; min-width: 0; width: 100%; font-size: 15px; }
+.field-box select { background: var(--surface); border: 0; color: var(--text); font: inherit; font-weight: 600; min-height: 48px; outline: none; }
+.bw-list li { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 12px; }
+@media (forced-colors: active) { .chart .pj-band { fill: Highlight; } .chart :is(.pj-trend, .pj-target, .pj-deadline) { stroke: CanvasText; } }

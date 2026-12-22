@@ -22,6 +22,8 @@ export const EVENTS = {
   checkin: [''],
   food_logged: [''],
   dish_saved: [''],
+  weight_logged: [''],
+  goal_set: [''],
   profile_added: [''],
   lang: ['es', 'en'],
   demo: [''],

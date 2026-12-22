@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { compact, niceTicks } from '../lib/scale'
 
 /** Track an element's width so SVG text renders at 1:1 instead of being scaled. */
-function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
+export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
   const ref = useRef<T>(null)
   const [w, setW] = useState(320)
   useLayoutEffect(() => {

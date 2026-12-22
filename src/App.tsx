@@ -212,6 +212,7 @@ function Screens({ people }: { people?: PeopleApi }) {
           profile={profile}
           onStart={start}
           onFood={() => go({ name: 'food' })}
+          onGoals={() => go({ name: 'dashboard' })}
           onResume={(session, day, logged) => { track('workout_resume'); go({ name: 'workout', session, day, logged }) }}
         />
       )
@@ -280,7 +281,7 @@ function Screens({ people }: { people?: PeopleApi }) {
         />
       )
     case 'dashboard':
-      return <Dashboard profile={profile} onInsights={() => go({ name: 'insights', from: 'dashboard' })} />
+      return <Dashboard profile={profile} onChange={change} onInsights={() => go({ name: 'insights', from: 'dashboard' })} />
     case 'insights':
       return <Insights onBack={() => go({ name: screen.from === 'dashboard' ? 'dashboard' : 'today' })} />
     case 'library':

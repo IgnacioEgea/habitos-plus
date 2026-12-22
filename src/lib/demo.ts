@@ -113,7 +113,31 @@ export function generateDemo(today = new Date(), seed = DEMO_SEED): ExportFile {
     }
   }
   const { food, intake } = demoFood(today, seed)
+  addDemoWeights(intake, today, seed)
+  profile.goals = [
+    { id: 'demo-goal-weight', kind: 'weight', target: 80, start: 75.6, startDate: localDate(start), deadline: localDate(new Date(end.getFullYear(), end.getMonth(), end.getDate() + 84)) },
+    { id: 'demo-goal-lift', kind: 'lift', exerciseId: 'incline-bench-press', target: 70, start: 58.5, startDate: localDate(start) },
+  ]
   return { app: 'habitos-plus', schemaVersion: SCHEMA_VERSION, exportedAt: stamp(today), profile: [profile], sessions, sets, habits, food, ownFoods: [], intake }
+}
+
+/**
+ * Weigh-ins on about 4 days out of 5, gaining 0.2 kg a week with day-to-day
+ * water swings that carry over. Own random stream, like the meals.
+ */
+function addDemoWeights(intake: IntakeDay[], today: Date, seed: number): void {
+  const r = prng(seed + 2)
+  const total = DEMO_WEEKS * 7
+  let swing = 0
+  for (let back = total; back >= 1; back--) {
+    swing = 0.5 * swing + r.normal(0, 0.35)
+    if (r.next() > 0.8) continue
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - back, 7, 45)
+    const weightKg = Math.round((78 - (0.2 * back) / 7 + swing) * 10) / 10
+    const day = intake.find((x) => x.date === localDate(d))
+    if (day) day.weightKg = weightKg
+    else intake.push({ id: r.uuid(), createdAt: d.toISOString(), updatedAt: d.toISOString(), date: localDate(d), waterMl: 0, weightKg })
+  }
 }
 
 const MENUS: Record<Meal, [string, number][][]> = {
