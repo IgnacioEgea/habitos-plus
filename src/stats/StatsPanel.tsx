@@ -20,7 +20,7 @@ type State =
 
 const FEATURE_LABEL: Record<string, string> = {
   set_logged: 'Series registradas', checkin: 'Check-ins de hábitos', workout_start: 'Entrenos empezados',
-  workout_finish: 'Entrenos terminados', 'view:plan': 'Vio Plan', workout_resume: 'Retomó un entreno', 'view:dashboard': 'Vio Progreso', 'view:insights': 'Vio Hábitos y rendimiento',
+  workout_finish: 'Entrenos terminados', 'view:plan': 'Vio Plan', 'view:food': 'Vio Comida', food_logged: 'Alimentos apuntados', workout_resume: 'Retomó un entreno', 'view:dashboard': 'Vio Progreso', 'view:insights': 'Vio Hábitos y rendimiento',
   'view:library': 'Vio Ejercicios', 'view:settings': 'Abrió Ajustes', machine_busy: '«Máquina ocupada»',
   routine_saved: 'Guardó su propia rutina', export: 'Exportó copia', import: 'Importó copia', demo: 'Probó el modo demo',
   profile_added: 'Añadió otra persona', install: 'Instaló la app',

@@ -1,8 +1,8 @@
 import { openDB, type IDBPDatabase } from 'idb'
-import type { BaseRecord, HabitDay, Profile, Session, SetEntry } from '../types'
+import type { BaseRecord, FoodEntry, HabitDay, IntakeDay, OwnFood, Profile, Session, SetEntry } from '../types'
 import { localDate, nowIso } from '../lib/dates'
 import { activeProfile } from './profiles'
-import { SCHEMA_VERSION, STORES, upgradeSchema, type HabitosDB } from './schema'
+import { ADDED_IN_2, SCHEMA_VERSION, STORES, upgradeSchema, type HabitosDB } from './schema'
 
 export { SCHEMA_VERSION } from './schema'
 
@@ -189,6 +189,59 @@ export async function habitDayCount(): Promise<number> {
   return (await getDb()).count('habits')
 }
 
+// ---------- food, water & supplements ----------
+
+export async function allFood(): Promise<FoodEntry[]> {
+  return (await getDb()).getAllFromIndex('food', 'byDate')
+}
+
+export async function foodForDate(date = localDate()): Promise<FoodEntry[]> {
+  const list = await (await getDb()).getAllFromIndex('food', 'byDate', date)
+  return list.sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+}
+
+export async function addFood(values: Omit<FoodEntry, keyof BaseRecord>): Promise<FoodEntry> {
+  const e: FoodEntry = { ...newRecord(), ...values }
+  await (await getDb()).put('food', e)
+  return e
+}
+
+export async function updateFood(entry: FoodEntry): Promise<void> {
+  await (await getDb()).put('food', touch(entry))
+}
+
+export async function deleteFood(id: string): Promise<void> {
+  await (await getDb()).delete('food', id)
+}
+
+export async function ownFoods(): Promise<OwnFood[]> {
+  return (await (await getDb()).getAll('ownFoods')).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+export async function addOwnFood(values: Omit<OwnFood, keyof BaseRecord>): Promise<OwnFood> {
+  const f: OwnFood = { ...newRecord(), ...values }
+  await (await getDb()).put('ownFoods', f)
+  return f
+}
+
+export async function deleteOwnFood(id: string): Promise<void> {
+  await (await getDb()).delete('ownFoods', id)
+}
+
+export async function allIntake(): Promise<IntakeDay[]> {
+  return (await getDb()).getAllFromIndex('intake', 'byDate')
+}
+
+/** Read and write in one transaction, so quick taps on "+ glass" all count. */
+export async function changeIntake(date: string, change: (day: IntakeDay) => Partial<IntakeDay>): Promise<IntakeDay> {
+  const tx = (await getDb()).transaction('intake', 'readwrite')
+  const cur = (await tx.store.index('byDate').get(date)) ?? { ...newRecord(), date, waterMl: 0 }
+  const next = touch({ ...cur, ...change(cur) })
+  await tx.store.put(next)
+  await tx.done
+  return next
+}
+
 // ---------- export / import ----------
 
 export interface ExportFile {
@@ -199,17 +252,23 @@ export interface ExportFile {
   sessions: Session[]
   sets: SetEntry[]
   habits: HabitDay[]
+  food: FoodEntry[]
+  ownFoods: OwnFood[]
+  intake: IntakeDay[]
 }
 
 export async function exportAll(): Promise<ExportFile> {
   const db = await getDb()
-  const [profile, sessions, sets, habits] = await Promise.all([
+  const [profile, sessions, sets, habits, food, ownFoods, intake] = await Promise.all([
     db.getAll('profile'),
     db.getAll('sessions'),
     db.getAll('sets'),
     db.getAll('habits'),
+    db.getAll('food'),
+    db.getAll('ownFoods'),
+    db.getAll('intake'),
   ])
-  return { app: 'habitos-plus', schemaVersion: SCHEMA_VERSION, exportedAt: nowIso(), profile, sessions, sets, habits }
+  return { app: 'habitos-plus', schemaVersion: SCHEMA_VERSION, exportedAt: nowIso(), profile, sessions, sets, habits, food, ownFoods, intake }
 }
 
 export interface ImportResult {
@@ -233,13 +292,14 @@ export async function importAll(data: unknown): Promise<ImportResult> {
     for (const incoming of file[name] as BaseRecord[]) {
       const current = (await store.get(incoming.id)) as BaseRecord | undefined
       if (!current) {
-        if (name === 'habits') {
+        if (name === 'habits' || name === 'intake') {
           // Same date under a different id: keep whichever was edited last.
-          const h = incoming as HabitDay
-          const clash = await tx.objectStore('habits').index('byDate').get(h.date)
+          const h = incoming as HabitDay | IntakeDay
+          const byDay = tx.objectStore(name)
+          const clash = await byDay.index('byDate').get(h.date)
           if (clash) {
             if (clash.updatedAt >= h.updatedAt) { result.skipped++; continue }
-            await tx.objectStore('habits').delete(clash.id)
+            await byDay.delete(clash.id)
           }
         }
         await store.put(incoming as never)
@@ -262,6 +322,8 @@ function validateExport(data: unknown): ExportFile {
   if (d.app !== 'habitos-plus') throw new Error('invalid-file')
   if (typeof d.schemaVersion !== 'number' || d.schemaVersion > SCHEMA_VERSION) throw new Error('newer-version')
   for (const name of STORES) {
+    // Backups made before the food diary simply have none.
+    if (d.schemaVersion < 2 && ADDED_IN_2.includes(name)) (d as Record<string, unknown>)[name] ??= []
     const list = d[name]
     if (!Array.isArray(list)) throw new Error('invalid-file')
     for (const r of list as Partial<BaseRecord>[]) {

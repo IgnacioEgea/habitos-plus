@@ -82,6 +82,11 @@ export interface Profile extends BaseRecord, PersonalInfo {
   trainingDays?: number[]
   /** One-off changes to the calendar: date → train (true) or rest (false). */
   planOverrides?: Record<string, boolean>
+  /** How much the person moves outside training. Narrows the calorie range. */
+  activity?: 'low' | 'medium' | 'high'
+  /** Food diary without calories, grams or targets. */
+  hideFoodNumbers?: boolean
+  favoriteFoods?: string[]
   goal: Goal
   daysPerWeek: number
   equipment: Equipment[]
@@ -113,4 +118,40 @@ export interface HabitDay extends BaseRecord {
   steps?: number
   mood?: number
   energy?: number
+}
+
+export type Meal = 'breakfast' | 'lunch' | 'snack' | 'dinner'
+
+export interface Nutrients {
+  kcal: number
+  protein: number
+  carbs: number
+  fat: number
+}
+
+/** One thing eaten. Name and nutrients are copied in, so the diary survives edits to the food. */
+export interface FoodEntry extends BaseRecord, Nutrients {
+  date: string
+  meal: Meal
+  foodId: string
+  name: Localized
+  grams: number
+  /** Grams of one serving when it was logged. */
+  servingG: number
+}
+
+/** A food or dish the person added. */
+export interface OwnFood extends BaseRecord {
+  name: string
+  servingG: number
+  /** Nutrients of one serving. */
+  serving: Nutrients
+  kind: 'food' | 'dish'
+}
+
+/** Water and supplements, one record per local date. */
+export interface IntakeDay extends BaseRecord {
+  date: string
+  waterMl: number
+  creatine?: boolean
 }

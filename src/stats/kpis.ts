@@ -26,7 +26,7 @@ export function breakdown(totals: Record<string, number>, prefix: string): { key
 }
 
 export const FEATURES = [
-  'set_logged', 'checkin', 'workout_start', 'workout_finish', 'view:plan', 'view:dashboard', 'view:insights', 'view:library',
+  'set_logged', 'checkin', 'workout_start', 'workout_finish', 'view:plan', 'view:food', 'food_logged', 'view:dashboard', 'view:insights', 'view:library',
   'view:settings', 'machine_busy', 'workout_resume', 'routine_saved', 'export', 'import', 'demo', 'profile_added', 'install',
 ] as const
 

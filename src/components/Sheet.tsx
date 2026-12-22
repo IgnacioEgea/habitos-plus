@@ -14,7 +14,10 @@ export function Sheet({ title, children, onClose }: { title: React.ReactNode; ch
     const opener = document.activeElement as HTMLElement | null
     const focusables = () => [...(ref.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, [tabindex]:not([tabindex="-1"])') ?? [])]
     // Focus the first control after the close button, so typing can start at once.
-    const els = focusables(); (els[1] ?? els[0])?.focus()
+    // On touch, a text box would pop the keyboard over the content, so stay on close.
+    const els = focusables()
+    const typing = els[1] instanceof HTMLInputElement && matchMedia('(pointer: coarse)').matches
+    ;(typing ? els[0] : els[1] ?? els[0])?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); onClose() }
       if (e.key === 'Tab') {
