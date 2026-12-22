@@ -28,7 +28,22 @@
     "nextWorkout": "Próximo entreno",
     "trainedToday": "Ya has entrenado hoy. Este es el siguiente.",
     "restDay": "Hoy descansas. Te toca el {{date}}, pero puedes adelantarlo.",
-    "restDayOnly": "Hoy descansas, pero puedes entrenar si quieres."
+    "restDayOnly": "Hoy descansas, pero puedes entrenar si quieres.",
+    "startShort": "Empezar entreno",
+    "showExercises": "Ver los {{count}} ejercicios",
+    "hideExercises": "Ocultar ejercicios",
+    "weekRing": "Semana",
+    "weekRingSub": "entrenos",
+    "foodNone": "sin registrar",
+    "foodOf": "de ~{{hi}}",
+    "checkinShort": "check-in",
+    "checkinPending": "check-in pendiente",
+    "checkinHint": "10 segundos: sueño, cafeína, ánimo y energía. Sirve para ver qué te ayuda a rendir.",
+    "checkinCta": "Hacer el check-in",
+    "mealsTitle": "Comidas de hoy",
+    "mealsOpen": "Abrir",
+    "mealsEmpty": "Añadir alimento",
+    "planned": "Toca"
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -560,7 +575,19 @@
     "heatSub": "Cada cuadro es un día de las últimas 12 semanas; cuanto más intenso, más volumen.",
     "habitsTitle": "Tus hábitos, últimos 30 días",
     "habitsSub": "Media de cada hábito y cómo ha ido día a día.",
-    "insightsTeaser": "Descubre si dormir más, la cafeína o los pasos cambian tu rendimiento, con su margen de error."
+    "insightsTeaser": "Descubre si dormir más, la cafeína o los pasos cambian tu rendimiento, con su margen de error.",
+    "views": {
+      "overview": "Resumen",
+      "strength": "Fuerza",
+      "body": "Objetivos",
+      "habits": "Hábitos"
+    },
+    "viewsHint": {
+      "overview": "Cuánto y con qué constancia entrenas.",
+      "strength": "Cómo sube tu fuerza en cada ejercicio y tus mejores marcas.",
+      "body": "Tus metas de peso y de fuerza, con la fecha en que llegarías.",
+      "habits": "Sueño, cafeína, pasos, ánimo y energía, y si cambian tu rendimiento."
+    }
   },
   "plan": {
     "title": "Plan",
