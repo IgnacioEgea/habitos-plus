@@ -26,8 +26,8 @@ export function breakdown(totals: Record<string, number>, prefix: string): { key
 }
 
 export const FEATURES = [
-  'set_logged', 'checkin', 'workout_start', 'workout_finish', 'view:dashboard', 'view:insights', 'view:library',
-  'view:settings', 'machine_busy', 'routine_saved', 'export', 'import', 'demo', 'profile_added', 'install',
+  'set_logged', 'checkin', 'workout_start', 'workout_finish', 'view:plan', 'view:dashboard', 'view:insights', 'view:library',
+  'view:settings', 'machine_busy', 'workout_resume', 'routine_saved', 'export', 'import', 'demo', 'profile_added', 'install',
 ] as const
 
 export interface Kpis {
@@ -99,7 +99,7 @@ export function sampleDays(n: number, end = new Date()): DayCounts[] {
       dev_day: devices, dev_new: fresh, open: Math.round(devices * 1.6), onboarding_done: onb,
       workout_start: starts, workout_finish: done - firstDone, 'workout_finish:first': firstDone,
       set_logged: Math.round(done * (14 + rnd() * 6)), checkin: Math.round(devices * 0.5),
-      'view:dashboard': Math.round(devices * 0.6), 'view:insights': Math.round(devices * 0.2),
+      'view:plan': Math.round(devices * 0.4), 'view:dashboard': Math.round(devices * 0.6), 'view:insights': Math.round(devices * 0.2),
       'view:library': Math.round(devices * 0.3), 'view:settings': Math.round(devices * 0.25),
       machine_busy: Math.round(done * 0.4), routine_saved: Math.round(fresh * 0.15), demo: Math.round(fresh * 0.3),
       'mode:guided': Math.round(onb * 0.7), 'mode:custom': Math.round(onb * 0.3),

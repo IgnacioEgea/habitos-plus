@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { getExercise, nextRoutineDay } from '../data/catalog'
-import { lastFinishedSession } from '../db/db'
+import { findRoutineDay, getExercise, nextRoutineDay } from '../data/catalog'
+import { closeSession, discardSession, finishedSessions, isDemoMode, openWorkout, type OpenWorkout } from '../db/db'
+import { downloadBackup, needsBackup, snoozeBackup } from '../lib/backup'
+import { localDate } from '../lib/dates'
+import { isPlanned, projectPlan, addDays } from '../lib/plan'
+import { plannedSets, positionFrom } from '../lib/resume'
 import { loc } from '../i18n'
-import type { RoutineDay, RoutineMode } from '../types'
+import type { Profile, RoutineDay, RoutineMode, Session, SetEntry } from '../types'
 import { HabitCheckin } from '../components/HabitCheckin'
 import { HelpTip } from '../components/HelpTip'
 import { WeekCard } from '../components/WeekCard'
@@ -12,7 +16,9 @@ import { MuscleMap, Pictogram } from '../components/illustrations'
 
 interface Props {
   routine: RoutineDay[]
+  profile: Profile
   onStart: (day: RoutineDay) => void
+  onResume: (session: Session, day: RoutineDay, logged: SetEntry[]) => void
   name?: string
   mode: RoutineMode
   daysPerWeek: number
@@ -27,14 +33,26 @@ function greetingKey(h = new Date().getHours()) {
   return 'today.greeting_evening'
 }
 
-export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mode, onEditRoutine }: Props) {
-  const { t } = useTranslation()
+export function Today({ routine, profile, onStart, onResume, name, daysPerWeek, onSwitchPerson, mode, onEditRoutine }: Props) {
+  const { t, i18n } = useTranslation()
   const [day, setDay] = useState<RoutineDay | null>(null)
+  const [open, setOpen] = useState<OpenWorkout | null>(null)
+  const [trainedToday, setTrainedToday] = useState(false)
+  const [confirmDiscard, setConfirmDiscard] = useState(false)
+  const [backup, setBackup] = useState(false)
+  /** Bumped after closing or discarding a workout, to reload what depends on it. */
+  const [version, setVersion] = useState(0)
 
   useEffect(() => {
     if (routine.length === 0) { setDay(null); return }
-    lastFinishedSession().then((s) => setDay(nextRoutineDay(routine, s?.routineDayId)))
-  }, [routine])
+    finishedSessions().then((all) => {
+      const last = all.at(-1)
+      setDay(nextRoutineDay(routine, last?.routineDayId))
+      setTrainedToday(!!last && localDate(new Date(last.startedAt)) === localDate())
+      setBackup(!isDemoMode() && needsBackup(all.length))
+    })
+  }, [routine, version])
+  useEffect(() => { openWorkout().then((o) => setOpen(o ?? null)) }, [version])
 
   const totalSets = day?.slots.reduce((n, s) => n + s.sets, 0) ?? 0
   // Rough length: ~40 s per set plus the planned rest after it.
@@ -44,6 +62,14 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
   const mains = day ? [...new Set(day.slots.map((s) => getExercise(s.exerciseId).muscles[0]))] : []
   const extras = day ? [...new Set(day.slots.flatMap((s) => getExercise(s.exerciseId).muscles.slice(1)))].filter((m) => !mains.includes(m)) : []
   const dateLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })
+
+  // Only speak of rest days once the person has chosen when they train.
+  const today = localDate()
+  const hasPlan = !!profile.trainingDays?.length || profile.planOverrides?.[today] !== undefined
+  const restDay = !trainedToday && hasPlan && !isPlanned(profile, today)
+  const nextDate = restDay ? [...projectPlan(profile, routine, undefined, addDays(today, 1), addDays(today, 14)).keys()][0] : undefined
+  const openDay = open ? findRoutineDay(routine, open.session.routineDayId) : undefined
+  const canResume = !!open && !!openDay && !positionFrom(openDay, open.sets).complete
 
   return (
     <main className="screen screen-wide today">
@@ -60,6 +86,39 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
         </button>
       )}
 
+      {open && (
+        <section className="card resume" aria-labelledby="resume-title">
+          <div>
+            <p className="eyebrow">{t('resume.eyebrow')}</p>
+            <h2 id="resume-title" className="h2">{openDay ? loc(openDay.name) : t('plan.oldDay')}</h2>
+            <p className="muted small">
+              {openDay ? t('resume.progress', { done: open.sets.length, total: plannedSets(openDay) }) : t('plan.sets', { count: open.sets.length })}
+              {' · '}{new Date(open.session.startedAt).toLocaleString(i18n.language, { weekday: 'long', hour: '2-digit', minute: '2-digit' })}
+            </p>
+          </div>
+          {canResume && <button type="button" className="btn btn-primary btn-xl" onClick={() => onResume(open.session, openDay, open.sets)}>{t('resume.go')}</button>}
+          <div className="row-2">
+            <button type="button" className="btn btn-ghost" onClick={async () => { await closeSession(open.session.id); setVersion((v) => v + 1) }}>{t('resume.finish')}</button>
+            {confirmDiscard
+              ? <button type="button" className="btn btn-danger" onClick={async () => { await discardSession(open.session.id); setConfirmDiscard(false); setVersion((v) => v + 1) }}>{t('resume.discardSure')}</button>
+              : <button type="button" className="btn btn-ghost" onClick={() => setConfirmDiscard(true)}>{t('resume.discard')}</button>}
+          </div>
+        </section>
+      )}
+
+      {backup && !open && (
+        <section className="card backup" aria-labelledby="backup-title">
+          <div>
+            <h2 id="backup-title" className="card-title">{t('backup.title')}</h2>
+            <p className="muted small">{t('backup.body')}</p>
+          </div>
+          <div className="row-2">
+            <button type="button" className="btn btn-ghost" onClick={() => { snoozeBackup(); setBackup(false) }}>{t('backup.later')}</button>
+            <button type="button" className="btn btn-secondary" onClick={async () => { await downloadBackup(); setBackup(false) }}>{t('backup.save')}</button>
+          </div>
+        </section>
+      )}
+
       <div className="today-grid">
       <div className="today-col">
       {routine.length === 0 && (
@@ -74,9 +133,11 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
       {day && (
         <section className="card card-hero today-plan" aria-labelledby="plan-title">
           <div className="day-head">
-            <p className="eyebrow">{t('today.workoutTitle')}</p>
+            <p className="eyebrow">{trainedToday || restDay ? t('today.nextWorkout') : t('today.workoutTitle')}</p>
             <span className="mode-badge">{mode === 'custom' ? `✍️ ${t('mode.custom.badge')}` : `🧭 ${t('mode.guided.badge')}`}</span>
           </div>
+          {trainedToday && <p className="notice">✓ {t('today.trainedToday')}</p>}
+          {restDay && <p className="notice">{nextDate ? t('today.restDay', { date: new Date(`${nextDate}T12:00`).toLocaleDateString(i18n.language, { weekday: 'long' }) }) : t('today.restDayOnly')}</p>}
           <div className="plan-head">
             <div className="plan-head-text">
               <h2 id="plan-title" className="plan-title">{loc(day.name)}</h2>
@@ -121,11 +182,11 @@ export function Today({ routine, onStart, name, daysPerWeek, onSwitchPerson, mod
         </section>
       )}
 
-      <div className="thumb-zone today-start">
-        <button type="button" className="btn btn-primary btn-xl" disabled={!day} onClick={() => day && onStart(day)}>
+      {!open && <div className="thumb-zone today-start">
+        <button type="button" className={`btn btn-xl ${trainedToday ? 'btn-ghost' : 'btn-primary'}`} disabled={!day} onClick={() => day && onStart(day)}>
           {t('today.start')}{day ? ` · ${loc(day.name)}` : ''}
         </button>
-      </div>
+      </div>}
       </div>
 
       <div className="today-col">

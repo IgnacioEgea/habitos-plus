@@ -10,6 +10,8 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 ![Habits +](docs/img/hero-en.png)
 
 - **One-handed workout flow** – one exercise per screen, the next set pre-filled by a progression rule, one tap to log it, automatic rest timer, and a "machine busy" button that swaps to a linked alternative.
+- **Nothing gets lost mid-workout** – close the app and Today offers to pick up at the same set; undo a set logged by mistake; the screen stays on and a beep marks the end of each rest.
+- **Plan** – a month calendar with what you did and what comes next. Pick your weekdays or rest a single date, and the rotation moves along instead of dropping a session. Tap a past day to see every set.
 - **10-second habit check-in** – sleep, caffeine, steps, mood and energy (1–5).
 - **Honest statistics** – habit ↔ performance relationships only appear after 21 check-in days and 12 matching workouts, always with a 95% confidence interval.
 - **Demo mode** – one tap loads 12 weeks of synthetic data with known, planted effects, so you can see the full app and check that the statistics find what was planted.
@@ -110,6 +112,9 @@ Setup (once): in Vercel → Storage, add **Upstash for Redis** (free plan) to th
 
 > **En español:** la app cuenta qué funciones se usan con contadores diarios anónimos, sin cookies ni identificadores; se puede desactivar en Ajustes y respeta «No rastrear». El panel privado está en `/#kpis` y pide una clave.
 
+### Unfinished workouts and the calendar
+A workout's position is never stored: [`src/lib/resume.ts`](src/lib/resume.ts) works it out from the sets logged so far (including "machine busy" swaps), so resuming and undoing share one rule. Starting a new workout closes any open one at its last set, and one with no sets is dropped. The calendar ([`src/lib/plan.ts`](src/lib/plan.ts)) is a projection too: weekly pattern + one-off changes + rotation from the last finished day.
+
 ## Accessibility
 
 Audited with axe-core (WCAG 2.2 AA + best practices) on every screen in an emulated iPhone, plus manual keyboard and screen-reader checks. Zero violations remain.
@@ -142,5 +147,5 @@ src/
   i18n/       es.json, en.json
   lib/        routine generator, progression, stats & insights, t distribution, demo data
   components/ stepper, 1–5 scale, habit check-in
-  screens/    Onboarding, Today, Workout, Rest, Summary, Dashboard, Insights, Library, Settings
+  screens/    Welcome, Onboarding, Today, Plan, Workout, Rest, Summary, Dashboard, Insights, Library, Settings
 ```

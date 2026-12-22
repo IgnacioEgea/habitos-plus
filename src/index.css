@@ -623,3 +623,110 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .picto-on, .picto-bd { stroke: CanvasText; } .picto-hd { fill: CanvasText; }
   .mmap-fig path { forced-color-adjust: none; }
 }
+
+/* ---------- Welcome ---------- */
+.welcome { max-width: 1120px; margin: 0 auto; min-height: 100dvh; padding: calc(env(safe-area-inset-top) + 18px) var(--gutter) 0; display: flex; flex-direction: column; gap: 28px; }
+.welcome-top { display: flex; align-items: center; justify-content: space-between; }
+.welcome-brand { display: block; padding: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+.welcome-brand span { color: var(--accent); }
+.lang-switch { display: flex; gap: 4px; }
+.lang-switch button { min-width: 44px; min-height: 44px; border-radius: 12px; background: none; border: 0; color: var(--muted); font-weight: 700; font-size: 14px; }
+.lang-switch [aria-pressed='true'] { color: var(--text); background: var(--surface-2); }
+.welcome-hero { display: flex; flex-direction: column; gap: 28px; }
+.welcome-copy { display: flex; flex-direction: column; gap: 16px; }
+.welcome-title { font-family: var(--display); font-size: clamp(38px, 10.5vw, 68px); line-height: 1.02; font-weight: 780; letter-spacing: -0.04em; text-wrap: balance; margin: 0; }
+.welcome-title:focus { outline: none; }
+.welcome-sub { font-size: 18px; color: #c3cad6; max-width: 34em; }
+.welcome-cta { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.welcome-art { display: grid; grid-template-columns: 1fr; }
+.w-card { border-radius: 24px; border: 1px solid var(--line); background: var(--surface); }
+.w-train { display: flex; align-items: flex-end; justify-content: space-evenly; padding: 20px 16px 52px; background: radial-gradient(90% 90% at 30% 20%, rgb(200 245 96 / 0.16), transparent 70%), var(--surface); }
+.w-insight { margin: -32px 14px 0; padding: 16px 18px; background: var(--surface-2); box-shadow: 0 18px 40px rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 4px; position: relative; }
+.w-big { font-family: var(--display); font-size: 25px; font-weight: 750; letter-spacing: -0.02em; }
+.w-ci { position: relative; height: 26px; margin-top: 4px; }
+.w-ci i { position: absolute; }
+.w-zero { top: 0; bottom: 0; width: 1px; background: var(--muted); }
+.w-line { top: 12px; height: 3px; border-radius: 3px; background: var(--c-habits); }
+.w-dot { top: 6px; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: var(--c-habits); border: 2px solid var(--surface-2); }
+.w-axis { position: relative; height: 20px; }
+.w-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.welcome-steps { list-style: none; padding: 0; display: grid; gap: 20px; border-top: 1px solid var(--line); padding-top: 24px; }
+.welcome-steps li { display: flex; flex-direction: column; gap: 4px; }
+@media (min-width: 900px) {
+  .welcome { padding: 28px 48px 0; gap: 48px; }
+  .welcome-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .welcome-cta { flex-direction: row; align-items: stretch; }
+  .welcome-cta .btn { min-height: 64px; font-size: 18px; width: auto; padding: 0 26px; }
+  .welcome-steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+}
+
+/* Setup progress */
+.steps-now { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.steps-bar { display: flex; gap: 4px; }
+.steps-bar i { width: 22px; height: 4px; border-radius: 4px; background: var(--line); }
+.steps-bar .is-on { background: var(--accent); }
+
+/* ---------- Today: unfinished workout, backup ---------- */
+.resume { border-color: #4a5a26; }
+.resume .btn-xl { min-height: 64px; font-size: 19px; }
+@media (min-width: 900px) {
+  .resume, .backup { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 20px; }
+  .resume .btn, .backup .btn { width: auto; min-height: 56px; }
+}
+
+/* ---------- Workout: drawing and controls always in reach ---------- */
+.ex-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ex-title-text { min-width: 0; }
+.ex-title-pic { flex: none; background: var(--surface); border-radius: 18px; padding: 6px; display: grid; }
+.rest-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+@media (max-width: 899px) {
+  .workout-side { position: sticky; bottom: 0; background: linear-gradient(to top, var(--bg) 92%, transparent); padding-top: 14px; gap: 4px; }
+  .workout-side .thumb-zone { position: static; margin-top: 0; }
+}
+
+/* ---------- Plan ---------- */
+.nav ul { grid-template-columns: repeat(4, 1fr); }
+.plan-grid, .plan-side { display: flex; flex-direction: column; gap: 16px; }
+.cal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cal-nav { display: flex; gap: 6px; }
+.cal-nav .icon-btn { font-size: 24px; line-height: 1; color: var(--text); width: 44px; height: 44px; }
+.cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cal-week { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.cal-days { list-style: none; padding: 0; margin: 0; }
+.cal-day { width: 100%; min-height: 50px; padding: 6px 5px; border-radius: 12px; background: var(--surface-2); border: 2px solid transparent; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: left; font-size: 14px; font-weight: 650; }
+.cal-day > span:first-child { padding-left: 3px; }
+.cal-day.is-out { background: none; color: var(--muted); }
+.cal-day.is-today { color: var(--c-plan); }
+.cal-day.is-today > span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.cal-day.is-sel { border-color: var(--text); }
+.cal-marks { display: flex; gap: 3px; min-height: 8px; }
+.cal-marks i, .cal-legend i { height: 8px; border-radius: 4px; border: 1.5px solid var(--d); }
+.cal-marks i { flex: 1; }
+.cal-marks .is-done, .cal-legend .is-done { background: var(--d); }
+.cal-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.cal-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legend i { width: 16px; }
+.plan .eyebrow { color: var(--c-plan); }
+.sel-name { font-family: var(--display); font-size: 24px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; }
+.mini-ex, .rt-list, .done-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.mini-ex li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+.mini-pic { width: 44px; height: 34px; border-radius: 10px; background: var(--bg); display: grid; place-items: center; flex: none; }
+.done-session { display: flex; flex-direction: column; gap: 6px; }
+.done-list { margin-top: 6px; }
+.done-list li { display: flex; flex-direction: column; font-weight: 600; font-size: 15px; }
+.wd-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.wd { min-height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-weight: 750; text-transform: uppercase; }
+.wd.is-on { background: var(--c-plan); color: #071521; border-color: var(--c-plan); }
+.rt-list li { display: flex; align-items: center; gap: 12px; }
+.rt-list i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.rt-list li > span { display: flex; flex-direction: column; }
+@media (min-width: 900px) {
+  .nav ul { grid-template-columns: 1fr; width: 100%; }
+  .plan-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .cal-day { min-height: 76px; padding: 8px; }
+}
+@media (forced-colors: active) {
+  .cal-marks i, .cal-legend i, .wd.is-on, .w-ci i { forced-color-adjust: none; }
+  .cal-day, .wd { border: 1px solid ButtonText; }
+  .cal-day.is-sel { border: 3px solid Highlight; }
+}

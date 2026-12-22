@@ -24,7 +24,11 @@
     "muscles": "Músculos",
     "statExercises": "ejercicios",
     "statSets": "series",
-    "statMinutes": "minutos"
+    "statMinutes": "minutos",
+    "nextWorkout": "Próximo entreno",
+    "trainedToday": "Ya has entrenado hoy. Este es el siguiente.",
+    "restDay": "Hoy descansas. Te toca el {{date}}, pero puedes adelantarlo.",
+    "restDayOnly": "Hoy descansas, pero puedes entrenar si quieres."
   },
   "habits": {
     "title": "Check-in de hoy",
@@ -78,7 +82,9 @@
     "planFixed": "{{sets}} series de {{reps}} repeticiones",
     "setSaved": "Serie {{n}} guardada",
     "startRest": "Descansar {{time}}",
-    "upNext": "Después:"
+    "upNext": "Después:",
+    "undo": "Deshacer la última serie",
+    "pause": "Salir y seguir luego"
   },
   "rest": {
     "title": "Descanso",
@@ -86,7 +92,8 @@
     "nextSet": "Siguiente: serie {{n}}",
     "skip": "Saltar",
     "add15": "+15 s",
-    "remaining": "Quedan {{mm}} min {{ss}} s"
+    "remaining": "Quedan {{mm}} min {{ss}} s",
+    "sound": "Sonido al acabar"
   },
   "summary": {
     "title": "Entreno completado",
@@ -184,12 +191,13 @@
     "save": "Guardar cambios",
     "aboutTitle": "Primero, sobre ti",
     "aboutEditTitle": "Tus datos",
-    "aboutSubtitle": "Sirven para estimar calorías y ver si llegas a tus objetivos. Luego, cuatro preguntas sobre tu entreno.",
+    "aboutSubtitle": "Solo hace falta tu nombre. Lo demás puedes añadirlo cuando quieras en Ajustes.",
     "cancel": "Cancelar",
     "continue": "Continuar",
     "prev": "Atrás",
     "titleCustom": "¿Qué buscas?",
-    "subtitleCustom": "Una pregunta y después escribes tu rutina."
+    "subtitleCustom": "Una pregunta y después escribes tu rutina.",
+    "stepOf": "Paso {{now}} de {{total}}"
   },
   "library": {
     "title": "Ejercicios",
@@ -328,7 +336,7 @@
     "settingsHint": "12 semanas de datos sintéticos con efectos conocidos (dormir más de 7 h ≈ +5 %, cafeína leve, pasos nada) para ver la app completa. Se guarda aparte: no toca tus datos.",
     "enter": "Ver la demo",
     "reload": "Regenerar la demo",
-    "onboarding": "¿Solo quieres echar un vistazo? Ver la demo con 12 semanas de datos"
+    "create": "Crear mi rutina"
   },
   "a11y": {
     "decrease": "Bajar {{label}}",
@@ -412,7 +420,7 @@
     "weight": "Peso",
     "range": "Entre {{min}} y {{max}}",
     "sex": "Sexo (opcional)",
-    "sexHint": "Solo cambia la fórmula de calorías. Si prefieres no decirlo, usamos un valor medio.",
+    "sexHint": "Si prefieres no decirlo, no pasa nada.",
     "sexes": {
       "female": "Mujer",
       "male": "Hombre",
@@ -515,7 +523,8 @@
     "library": "Ejercicios",
     "settings": "Ajustes",
     "close": "Cerrar",
-    "me": "Tu perfil y ajustes"
+    "me": "Tu perfil y ajustes",
+    "plan": "Plan"
   },
   "week": {
     "title": "Tu semana",
@@ -550,5 +559,71 @@
     "habitsTitle": "Tus hábitos, últimos 30 días",
     "habitsSub": "Media de cada hábito y cómo ha ido día a día.",
     "insightsTeaser": "Descubre si dormir más, la cafeína o los pasos cambian tu rendimiento, con su margen de error."
+  },
+  "plan": {
+    "title": "Plan",
+    "today": "Hoy",
+    "done": "Hecho",
+    "planned": "Previsto",
+    "rest": "Descanso",
+    "oldDay": "Entreno de otra rutina",
+    "monthDone_one": "{{count}} día entrenado este mes",
+    "monthDone_other": "{{count}} días entrenados este mes",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "nothing": "No registraste ningún entreno este día.",
+    "restHint": "Día libre. Descansar también forma parte del plan.",
+    "makeRest": "Descansar este día",
+    "makeTraining": "Entrenar este día",
+    "shiftHint": "Si descansas, este entreno pasa a tu siguiente día. No pierdes ninguno.",
+    "weekdays": "Tus días de entreno",
+    "weekdaysHint": "Toca los días que sueles ir. El calendario reparte tu rutina entre ellos.",
+    "weekdaysMismatch": "Has marcado {{picked}} y tu objetivo semanal es {{goal}}. Puedes dejarlo así o ajustarlo.",
+    "routine": "Tu rutina",
+    "exercises_one": "{{count}} ejercicio",
+    "exercises_other": "{{count}} ejercicios",
+    "sets_one": "{{count}} serie",
+    "sets_other": "{{count}} series",
+    "delete": "Borrar este entreno",
+    "deleteTitle": "¿Borrar este entreno?",
+    "deleteBody": "Se quitan sus series del historial, del progreso y de los récords. No se puede deshacer.",
+    "removedExercise": "Ejercicio eliminado"
+  },
+  "resume": {
+    "eyebrow": "Entreno a medias",
+    "progress": "{{done}} de {{total}} series",
+    "go": "Seguir donde lo dejé",
+    "finish": "Guardar así",
+    "discard": "Descartar",
+    "discardSure": "Sí, borrarlo"
+  },
+  "backup": {
+    "title": "Guarda una copia de tus datos",
+    "body": "Tus entrenos solo están en este dispositivo. Si borras el navegador o cambias de móvil, se pierden.",
+    "later": "Más tarde",
+    "save": "Guardar copia"
+  },
+  "welcome": {
+    "title": "Descubre qué hábitos te hacen más fuerte",
+    "subtitle": "Apunta tus entrenos en un toque y tus hábitos en diez segundos. Hábitos + los cruza y te dice qué funciona, con su margen de error.",
+    "start": "Crear mi rutina",
+    "demo": "Ver la demo",
+    "trust": "Gratis y sin cuenta. Funciona sin conexión y tus datos se quedan en tu dispositivo.",
+    "example": "Ejemplo de la demo, con datos inventados. La línea es el intervalo de confianza del 95 %.",
+    "artAria": "Ejemplo con los datos de la demo: con más de 7 horas de sueño rindes un {{diff}} % más, con un intervalo de confianza del 95 % de {{low}} a {{high}} %.",
+    "steps": {
+      "train": {
+        "title": "Entrena sin pensar",
+        "body": "Una rutina a tu medida o la tuya propia. El peso y las repeticiones de cada serie ya vienen puestos."
+      },
+      "habits": {
+        "title": "Apunta cómo llegas",
+        "body": "Sueño, cafeína, pasos, ánimo y energía. Una vez al día."
+      },
+      "insight": {
+        "title": "Mira qué cambia",
+        "body": "A partir de 21 días ves qué hábitos van de la mano de tus mejores entrenos. Si no está claro, te lo dice."
+      }
+    }
   }
 }

@@ -81,6 +81,7 @@ describe('profiles', () => {
   it('requires name, a plausible age, height and weight; sex is optional', () => {
     const y = new Date().getFullYear()
     expect(aboutComplete({ name: 'Nacho', birthYear: y - 28, heightCm: 178, weightKg: 75.5 })).toBe(true)
+    expect(aboutComplete({ name: 'Nacho' })).toBe(true)
     expect(aboutComplete({ name: ' ', birthYear: y - 28, heightCm: 178, weightKg: 75 })).toBe(false)
     expect(aboutComplete({ name: 'Nacho', birthYear: y - 8, heightCm: 178, weightKg: 75 })).toBe(false)
     expect(aboutComplete({ name: 'Nacho', birthYear: y - 28, heightCm: 17.8, weightKg: 75 })).toBe(false)

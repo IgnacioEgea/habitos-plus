@@ -133,7 +133,7 @@ export function Summary({ sessionId, routine, onHome, onInsights }: Props) {
         <h2 className="card-title">{t('summary.insights')}</h2>
         {missing > 0 ? (
           <>
-            <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={MIN_HABIT_DAYS} aria-valuenow={habitDays}>
+            <div className="meter" role="progressbar" aria-label={t('summary.insights')} aria-valuemin={0} aria-valuemax={MIN_HABIT_DAYS} aria-valuenow={habitDays}>
               <span style={{ width: `${(habitDays / MIN_HABIT_DAYS) * 100}%` }} />
             </div>
             <p className="muted">{t('summary.needMoreData', { count: missing })}</p>

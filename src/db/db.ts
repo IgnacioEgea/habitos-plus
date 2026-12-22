@@ -88,11 +88,11 @@ export async function startSession(routineDayId: string): Promise<Session> {
   return s
 }
 
-export async function finishSession(id: string): Promise<Session> {
+export async function finishSession(id: string, endedAt = nowIso()): Promise<Session> {
   const db = await getDb()
   const s = await db.get('sessions', id)
   if (!s) throw new Error('Session not found')
-  const done = touch({ ...s, endedAt: nowIso() })
+  const done = touch({ ...s, endedAt })
   await db.put('sessions', done)
   return done
 }
@@ -101,6 +101,45 @@ export async function addSet(entry: Omit<SetEntry, keyof BaseRecord | 'performed
   const s: SetEntry = { ...newRecord(), ...entry, performedAt: nowIso() }
   await (await getDb()).put('sets', s)
   return s
+}
+
+/** Remove a session and its sets: an empty workout, or one logged by mistake. */
+export async function discardSession(id: string): Promise<void> {
+  const db = await getDb()
+  const tx = db.transaction(['sessions', 'sets'], 'readwrite')
+  const sets = tx.objectStore('sets')
+  for (const k of await sets.index('bySession').getAllKeys(id)) await sets.delete(k)
+  await tx.objectStore('sessions').delete(id)
+  await tx.done
+}
+
+export async function deleteSet(id: string): Promise<void> {
+  await (await getDb()).delete('sets', id)
+}
+
+export interface OpenWorkout { session: Session; sets: SetEntry[] }
+
+/** The latest workout that was started, has sets and was never finished. */
+export async function openWorkout(): Promise<OpenWorkout | undefined> {
+  const all = await (await getDb()).getAllFromIndex('sessions', 'byStartedAt')
+  for (const session of all.filter((s) => !s.endedAt).reverse()) {
+    const sets = await setsForSession(session.id)
+    if (sets.length) return { session, sets }
+  }
+  return undefined
+}
+
+/** End a workout: at its last set if it was left open, or drop it if nothing was logged. */
+export async function closeSession(id: string, endedAt?: string): Promise<Session | undefined> {
+  const last = (await setsForSession(id)).at(-1)
+  if (!last) { await discardSession(id); return undefined }
+  return finishSession(id, endedAt ?? last.performedAt)
+}
+
+/** Before starting a new workout, tidy up any that were left open. No logged set is lost. */
+export async function closeOpenSessions(): Promise<void> {
+  const all = await (await getDb()).getAll('sessions')
+  for (const s of all) if (!s.endedAt) await closeSession(s.id)
 }
 
 export async function setsForSession(sessionId: string): Promise<SetEntry[]> {
