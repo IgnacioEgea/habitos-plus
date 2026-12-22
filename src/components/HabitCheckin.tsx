@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from '../lib/usage'
 import { useTranslation } from 'react-i18next'
 import { getDb, getHabitDay, saveHabitDay } from '../db/db'
 import type { HabitDay } from '../types'
@@ -55,6 +56,7 @@ export function HabitCheckin() {
   const canSave = v.mood !== undefined && v.energy !== undefined
   const save = async () => {
     const saved = await saveHabitDay(v)
+    track('checkin')
     setToday(saved)
     setEditing(false)
   }

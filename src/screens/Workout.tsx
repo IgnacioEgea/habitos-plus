@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { track } from '../lib/usage'
 import { useTranslation } from 'react-i18next'
 import { getExercise } from '../data/catalog'
 import { addSet, lastSetsForExercise } from '../db/db'
@@ -74,6 +75,7 @@ export function Workout({ session, day, profile, onFinish }: Props) {
       weightKg: isBodyweight ? 0 : weight,
       reps,
     })
+    track('set_logged')
     navigator.vibrate?.(30)
     if (isLastSet && isLastExercise) return onFinish()
     if (autoRest) return setPhase('rest')
@@ -168,7 +170,7 @@ export function Workout({ session, day, profile, onFinish }: Props) {
           <button type="button" className="link-btn" aria-expanded={showTech} onClick={() => setShowTech((s) => !s)}>
             {t('workout.technique')} {showTech ? '▴' : '▾'}
           </button>
-          <button type="button" className="link-btn" onClick={() => setPhase('swap')}>
+          <button type="button" className="link-btn" onClick={() => { track('machine_busy'); setPhase('swap') }}>
             ⇄ {t('workout.machineBusy')}
           </button>
           {!autoRest && (exIndex > 0 || setIndex > 0) && (

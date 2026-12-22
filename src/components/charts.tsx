@@ -36,7 +36,7 @@ export function ColumnChart({ data, selected, onSelect, height = 180, ariaLabel 
   const [ref, width] = useWidth<HTMLDivElement>()
   const ticks = niceTicks(0, Math.max(1, ...data.map((d) => d.value)))
   const top = ticks.at(-1)!
-  const plotW = width - PAD.left - PAD.right
+  const plotW = Math.max(0, width - PAD.left - PAD.right)
   const plotH = height - PAD.top - PAD.bottom
   const band = plotW / data.length
   const barW = Math.min(24, band * 0.6)

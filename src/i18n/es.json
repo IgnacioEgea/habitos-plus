@@ -489,5 +489,11 @@
     "slotHint": "Si mínimas y máximas son iguales, son repeticiones fijas. Si no, la app te sube el peso cuando llegues a las máximas en todas las series.",
     "slotSave": "Listo",
     "slotRemove": "Quitar de este día"
+  },
+  "usage": {
+    "title": "Estadísticas de uso anónimas",
+    "hint": "Para mejorar la app se cuenta qué funciones se usan (por ejemplo «serie registrada»), sin cookies ni identificadores. Nunca salen tus pesos, hábitos, nombre ni nada que te identifique.",
+    "toggle": "Compartir estadísticas anónimas",
+    "browserNo": "Tu navegador pide no ser rastreado, así que no se envía nada."
   }
 }

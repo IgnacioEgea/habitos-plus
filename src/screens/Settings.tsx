@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { browserSaysNo, setUsageEnabled, track, usageEnabled } from '../lib/usage'
 import { useTranslation } from 'react-i18next'
 import { exportAll, importAll, isDemoMode, saveProfile } from '../db/db'
 import { ModeChoice } from '../components/ModeChoice'
@@ -33,6 +34,7 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
   }
   const chooseMode = (mode: RoutineMode) => {
     if (mode === (profile.mode ?? 'guided')) return
+    track('mode', mode)
     // First time on an own routine: open the editor, starting from the guided one.
     if (mode === 'custom' && !profile.customRoutine?.length) return onEditRoutine()
     void update({ mode })
@@ -45,8 +47,10 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
   ].filter(Boolean).join(' · ')
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
+  const [usageOn, setUsageOn] = useState(usageEnabled)
 
   const doExport = async () => {
+    track('export')
     const data = await exportAll()
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
@@ -59,6 +63,7 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
   const doImport = async (file: File) => {
     try {
       const r = await importAll(JSON.parse(await file.text()))
+      track('import')
       setMsg(t('settings.imported', { ...r }))
     } catch (e) {
       setMsg(e instanceof Error && e.message === 'newer-version' ? t('settings.importNewer') : t('settings.importError'))
@@ -125,7 +130,7 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
         <div className="row-2">
           {LOCALES.map((l) => (
             <button key={l} type="button" aria-pressed={currentLocale() === l}
-              className={`btn ${currentLocale() === l ? 'btn-secondary' : 'btn-ghost'}`} onClick={() => i18n.changeLanguage(l)}>
+              className={`btn ${currentLocale() === l ? 'btn-secondary' : 'btn-ghost'}`} onClick={() => { track('lang', l); i18n.changeLanguage(l) }}>
               {l === 'es' ? 'Español' : 'English'}
             </button>
           ))}
@@ -140,6 +145,20 @@ export function Settings({ profile, people, onBack, onProfile, onEditRoutine, on
         <input ref={fileRef} type="file" accept="application/json,.json" hidden
           onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = '' }} />
         {msg && <p className="notice" role="status">{msg}</p>}
+      </section>
+
+      <section className="card">
+        <h2 className="card-title">{t('usage.title')}</h2>
+        <p className="muted small">{t('usage.hint')}</p>
+        {browserSaysNo()
+          ? <p className="notice">{t('usage.browserNo')}</p>
+          : (
+            <button type="button" className="btn btn-ghost toggle-row" role="switch" aria-checked={usageOn}
+              onClick={() => { setUsageEnabled(!usageOn); setUsageOn(usageEnabled()) }}>
+              <span>{t('usage.toggle')}</span>
+              <span className={`switch ${usageOn ? 'is-on' : ''}`} aria-hidden />
+            </button>
+          )}
       </section>
 
       <section className="card">

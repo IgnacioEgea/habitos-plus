@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { finishSession, getProfile, isDemoMode, resetDbConnection, saveProfile, startSession } from './db/db'
+import { finishSession, finishedSessions, getProfile, isDemoMode, resetDbConnection, saveProfile, startSession } from './db/db'
 import {
   activeProfile, addProfileEntry, bootstrapProfiles, listProfiles, pickedThisSession,
   removeProfileEntry, renameProfileEntry, setActiveProfile, type ProfileEntry,
@@ -20,6 +20,7 @@ import { Onboarding } from './screens/Onboarding'
 import { Library } from './screens/Library'
 import { Dashboard } from './screens/Dashboard'
 import { Insights } from './screens/Insights'
+import { track } from './lib/usage'
 
 type Screen =
   | { name: 'today' }
@@ -98,6 +99,8 @@ function People() {
         hideDemo={entries.length > 0}
         onCancel={cancel}
         save={async (answers) => {
+          track(entries.length ? 'profile_added' : 'onboarding_done')
+          track('mode', answers.mode ?? 'guided')
           const entry = addProfileEntry(answers.name?.trim() ?? '')
           setActiveProfile(entry.id)
           await resetDbConnection()
@@ -145,6 +148,7 @@ function Screens({ people }: { people?: PeopleApi }) {
 
   useEffect(() => { getProfile().then((p) => setProfile(p ?? null)) }, [])
   useFocusHeading([screen, profile === null])
+  useEffect(() => { if (profile) track('view', screen.name) }, [screen.name, profile?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (profile === undefined) return <main className="screen" aria-busy />
   const saved = (p: Profile) => {
@@ -169,7 +173,7 @@ function Screens({ people }: { people?: PeopleApi }) {
           onSettings={() => go({ name: 'settings' })}
           onLibrary={() => go({ name: 'library' })}
           onProgress={() => go({ name: 'dashboard' })}
-          onStart={async (day) => go({ name: 'workout', session: await startSession(day.id), day })}
+          onStart={async (day) => { track('workout_start'); go({ name: 'workout', session: await startSession(day.id), day }) }}
         />
       )
     case 'workout':
@@ -181,6 +185,7 @@ function Screens({ people }: { people?: PeopleApi }) {
           profile={profile}
           onFinish={async () => {
             await finishSession(screen.session.id)
+            track('workout_finish', (await finishedSessions()).length === 1 ? 'first' : undefined)
             go({ name: 'summary', sessionId: screen.session.id })
           }}
         />
@@ -208,6 +213,8 @@ function Screens({ people }: { people?: PeopleApi }) {
           onSave={async (days, customExercises) => {
             const { id: _id, createdAt: _c, updatedAt: _u, ...rest } = profile
             void _id; void _c; void _u
+            track('routine_saved')
+            if (fromGuided) track('mode', 'custom')
             setProfile(await saveProfile({ ...rest, mode: 'custom', customRoutine: days, customExercises, daysPerWeek: Math.min(7, days.length) }))
             go({ name: 'today' })
           }}
