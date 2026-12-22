@@ -14,7 +14,8 @@ import { HelpTip } from './HelpTip'
 
 type Values = Pick<HabitDay, 'sleepHours' | 'caffeineCups' | 'steps' | 'mood' | 'energy'>
 
-export function HabitCheckin({ onSaved }: { onSaved?: () => void }) {
+/** bare: inside a dialog, which gives the title; always opens ready to edit. */
+export function HabitCheckin({ onSaved, bare }: { onSaved?: () => void; bare?: boolean }) {
   const { t } = useTranslation()
   const [today, setToday] = useState<HabitDay | undefined>()
   const [editing, setEditing] = useState(false)
@@ -36,6 +37,7 @@ export function HabitCheckin({ onSaved }: { onSaved?: () => void }) {
       if (day) {
         setToday(day)
         setV(day)
+        if (bare) setEditing(true)
       } else {
         // Pre-fill the quantities from the last check-in (they change slowly);
         // mood and energy stay empty so they're always a fresh answer.
@@ -79,9 +81,10 @@ export function HabitCheckin({ onSaved }: { onSaved?: () => void }) {
     onSaved?.()
   }
 
+  const Box = bare ? 'div' : 'section'
   return (
-    <section className="card">
-      <h2 className="card-title with-help">{t('habits.title')}<HelpTip term="checkin" /></h2>
+    <Box className={bare ? 'checkin-form' : 'card'}>
+      {!bare && <h2 className="card-title with-help">{t('habits.title')}<HelpTip term="checkin" /></h2>}
       <p className="muted small">{t('habits.subtitle')}</p>
               <Stepper label={t('habits.sleep')} value={v.sleepHours ?? 7} step={0.5} max={14}
           display={t('habits.sleepUnit', { value: fmt(v.sleepHours ?? 7) })} onChange={(x) => setV({ ...v, sleepHours: x })} />
@@ -99,6 +102,6 @@ export function HabitCheckin({ onSaved }: { onSaved?: () => void }) {
       <button type="button" className="btn btn-secondary" disabled={!canSave} onClick={save}>
         {t('habits.save')}
       </button>
-    </section>
+    </Box>
   )
 }

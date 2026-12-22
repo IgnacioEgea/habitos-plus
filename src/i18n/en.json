@@ -28,7 +28,22 @@
     "nextWorkout": "Next workout",
     "trainedToday": "You've already trained today. This one is next.",
     "restDay": "Today is a rest day. Next up on {{date}}, but you can do it now.",
-    "restDayOnly": "Today is a rest day, but you can train if you like."
+    "restDayOnly": "Today is a rest day, but you can train if you like.",
+    "startShort": "Start workout",
+    "showExercises": "See the {{count}} exercises",
+    "hideExercises": "Hide exercises",
+    "weekRing": "Week",
+    "weekRingSub": "workouts",
+    "foodNone": "nothing logged",
+    "foodOf": "of ~{{hi}}",
+    "checkinShort": "check-in",
+    "checkinPending": "check-in to do",
+    "checkinHint": "10 seconds: sleep, caffeine, mood and energy. It shows what helps you perform.",
+    "checkinCta": "Do the check-in",
+    "mealsTitle": "Today's meals",
+    "mealsOpen": "Open",
+    "mealsEmpty": "Add food",
+    "planned": "Planned"
   },
   "habits": {
     "title": "Today's check-in",

@@ -5,6 +5,9 @@ import '@fontsource-variable/bricolage-grotesque'
 import './i18n'
 import './index.css'
 import App from './App.tsx'
+import { keepFresh } from './pwa'
+
+keepFresh()
 import { currentLocale } from './i18n'
 import { isDemoMode } from './db/db'
 import { trackOpen } from './lib/usage'

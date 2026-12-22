@@ -28,7 +28,22 @@
     "nextWorkout": "Próximo entreno",
     "trainedToday": "Ya has entrenado hoy. Este es el siguiente.",
     "restDay": "Hoy descansas. Te toca el {{date}}, pero puedes adelantarlo.",
-    "restDayOnly": "Hoy descansas, pero puedes entrenar si quieres."
+    "restDayOnly": "Hoy descansas, pero puedes entrenar si quieres.",
+    "startShort": "Empezar entreno",
+    "showExercises": "Ver los {{count}} ejercicios",
+    "hideExercises": "Ocultar ejercicios",
+    "weekRing": "Semana",
+    "weekRingSub": "entrenos",
+    "foodNone": "sin registrar",
+    "foodOf": "de ~{{hi}}",
+    "checkinShort": "check-in",
+    "checkinPending": "check-in pendiente",
+    "checkinHint": "10 segundos: sueño, cafeína, ánimo y energía. Sirve para ver qué te ayuda a rendir.",
+    "checkinCta": "Hacer el check-in",
+    "mealsTitle": "Comidas de hoy",
+    "mealsOpen": "Abrir",
+    "mealsEmpty": "Añadir alimento",
+    "planned": "Toca"
   },
   "habits": {
     "title": "Check-in de hoy",
