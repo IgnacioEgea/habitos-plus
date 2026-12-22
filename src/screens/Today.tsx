@@ -38,6 +38,8 @@ function greetingKey(h = new Date().getHours()) {
 }
 
 export function Today({ routine, profile, onStart, onResume, name, daysPerWeek, onSwitchPerson, mode, onEditRoutine, onFood, onGoals }: Props) {
+  /** Saving the check-in can add a shake, so the food card reads again. */
+  const [checkins, setCheckins] = useState(0)
   const { t, i18n } = useTranslation()
   const [day, setDay] = useState<RoutineDay | null>(null)
   const [open, setOpen] = useState<OpenWorkout | null>(null)
@@ -195,8 +197,8 @@ export function Today({ routine, profile, onStart, onResume, name, daysPerWeek, 
 
       <div className="today-col">
         <div className="today-week"><WeekCard daysPerWeek={daysPerWeek} /></div>
-        <div className="today-habits"><HabitCheckin /></div>
-        <div className="today-food"><FoodToday profile={profile} onOpen={onFood} /></div>
+        <div className="today-habits"><HabitCheckin onSaved={() => setCheckins((n) => n + 1)} /></div>
+        <div className="today-food"><FoodToday key={checkins} profile={profile} onOpen={onFood} /></div>
         <div className="today-food"><GoalsToday profile={profile} onOpen={onGoals} /></div>
       </div>
       </div>

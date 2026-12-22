@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { finishedSessions, getDb } from '../db/db'
+import type { Session, SetEntry } from '../types'
 import { fmt } from '../lib/format'
 import { analyse, MIN_HABIT_DAYS, MIN_LINKED_SESSIONS, type HabitEffect, type InsightsResult } from '../lib/insights'
 import { ForestPlot } from '../components/ForestPlot'
+import { Periods } from '../components/Periods'
 import { HelpTip } from '../components/HelpTip'
 
 const pct = (x: number) => fmt(Math.round(x * 1000) / 10)
@@ -11,12 +13,15 @@ const pct = (x: number) => fmt(Math.round(x * 1000) / 10)
 export function Insights({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation()
   const [res, setRes] = useState<InsightsResult | null>(null)
+  const [log, setLog] = useState<{ sessions: Session[]; sets: SetEntry[] } | null>(null)
 
   useEffect(() => {
     ;(async () => {
       const db = await getDb()
       const sessions = await finishedSessions()
-      setRes(analyse(sessions, await db.getAll('sets'), await db.getAll('habits')))
+      const sets = await db.getAll('sets')
+      setRes(analyse(sessions, sets, await db.getAll('habits')))
+      setLog({ sessions, sets })
     })()
   }, [])
 
@@ -58,6 +63,8 @@ export function Insights({ onBack }: { onBack: () => void }) {
           <p className="muted small with-help">{t('glossary.terms.ci.title')}<HelpTip term="ci" /></p>
         </section>
       )}
+
+      {log && <Periods {...log} />}
 
       <section className="card">
         <h2 className="card-title">{t('insights.howTitle')}</h2>

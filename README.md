@@ -16,6 +16,7 @@ A mobile-first **gym coach + daily habit tracker** that tells you, honestly, whe
 - **Goals with an honest forecast** – pick a body weight or a lift and see *when* you could get there as a range of dates, whether that beats your deadline, and what pace it takes.
 - **10-second habit check-in** – sleep, caffeine, steps, mood and energy (1–5).
 - **Honest statistics** – habit ↔ performance relationships only appear after 21 check-in days and 12 matching workouts, always with a 95% confidence interval.
+- **Supplements over time** – creatine and shakes are ticked in the check-in, and the weeks with steady use are compared with the weeks without, including how small a difference the data could even show.
 - **Demo mode** – one tap loads 12 weeks of synthetic data with known, planted effects, so you can see the full app and check that the statistics find what was planted.
 - **Local-first** – everything lives in IndexedDB on the device. Export/import a JSON backup at any time. No accounts, no cookies; only anonymous feature counters ([details](#anonymous-usage-stats)).
 - **Installable & offline** – a PWA with a service worker; works in the gym basement.
@@ -97,6 +98,15 @@ The code is in [`src/lib/goals.ts`](src/lib/goals.ts).
 - **Carbs, fat and water.** EFSA reference intakes: 45–60% and 20–35% of energy; 2.0 L (men) and 1.6 L (women) from drinks.
 - **Guardrails.** No targets under 18. No deficit when underweight, and never below resting energy. Weekly averages leave out days with fewer than two meals. The code is in [`src/lib/nutrition.ts`](src/lib/nutrition.ts).
 
+### Supplements: weeks, not days
+
+Creatine takes about 28 days to fill the muscle at 3 g a day and is back to baseline 30 days after stopping ([Hultman et al. 1996](https://pubmed.ncbi.nlm.nih.gov/8828669/)), so a same-day comparison would be meaningless. [`src/lib/periods.ts`](src/lib/periods.ts) does this instead:
+
+- **Periods.** A workout counts as "with" when creatine was taken on at least 70% of the previous 28 days (40% for shakes), and "without" at 15% or less. Anything in between is left out, and so are days nobody answered for: unknown is not "no".
+- **Model.** One progress line per exercise plus one shared step, estimated together. The habit analysis removes the trend first, which here would swallow most of a change that lasts weeks.
+- **Interval.** Leave-two-weeks-out jackknife, because good and bad spells touch every exercise and carry over. In simulations with autocorrelated noise its 95% interval held the true value 89–96% of the time.
+- **What it can't see.** With a single switch the margin is wide (around ±10–15%), so next to "no clear difference" the app states the smallest difference the data could have shown. In the demo creatine starts halfway with a planted effect of 0, and the app reports −14.1% to +15.4%: no claim.
+
 ### Demo mode: planted vs detected
 
 `generateDemo()` ([`src/lib/demo.ts`](src/lib/demo.ts)) builds 12 weeks of a 4-day Upper/Lower routine with a fixed seed (42), using the app's own routine generator and progression rule. Reps come from a hidden "true strength" that grows ~0.5%/week, multiplied by that day's form:
@@ -114,7 +124,7 @@ The code is in [`src/lib/goals.ts`](src/lib/goals.ts).
 **Why is the sleep effect underestimated?** The app can only see strength through whole reps at the prescribed weight, and the simulated lifter (like real ones) stops at most two reps past the target. On a great day part of the extra capacity stays in the tank and is never logged. Debugging the generator showed the session score captures about 70% of the true day-to-day form. The direction and significance are recovered and the size is conservative, which is the right way round for a tool that gives advice. A future "reps in reserve" input would close most of that gap.
 
 ### Data model
-IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date), and since version 2 `food`, `ownFoods` and `intake` (water, creatine and body weight, one per local date). Version 1 databases upgrade in place and version 1 backups still import. Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
+IndexedDB stores: `profile`, `sessions`, `sets`, `habits` (one per local date), and since version 2 `food`, `ownFoods` and `intake` (water, supplements and body weight, one per local date). Version 1 databases upgrade in place and version 1 backups still import. Every record has a UUID, `createdAt` and `updatedAt`. Importing a backup merges by id with "newest `updatedAt` wins", the same rule a future sync would use.
 
 ## Anonymous usage stats
 

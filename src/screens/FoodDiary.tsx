@@ -4,17 +4,19 @@ import { addFood, addOwnFood, allFood, allIntake, changeIntake, deleteFood, ownF
 import { findFood, type Food } from '../data/foods'
 import { FoodPicker, Quantity, ownToFood } from '../components/FoodPicker'
 import { r10 } from '../components/FoodToday'
+import { Check } from '../components/Check'
 import { Sheet } from '../components/Sheet'
 import { loc } from '../i18n'
 import { localDate } from '../lib/dates'
 import { fmt } from '../lib/format'
 import { GLASS_ML, MEALS, dayTotals, nutrientsFor, sum, targetsFor, waterGoal, type Range } from '../lib/nutrition'
+import { SHAKE_ID } from '../lib/periods'
 import { addDays } from '../lib/plan'
+import { setShake } from '../lib/supplements'
 import { track } from '../lib/usage'
 import type { FoodEntry, IntakeDay, Meal, OwnFood, Profile } from '../types'
 
 const ICON: Record<Meal, string> = { breakfast: '🥣', lunch: '🍝', snack: '🍎', dinner: '🍲' }
-const SHAKE = 'whey'
 
 interface Props {
   profile: Profile
@@ -71,10 +73,11 @@ export function FoodDiary({ profile, onChange, onProfile }: Props) {
   const addWater = async (ml: number) => setDay(await changeIntake(date, (d) => ({ waterMl: Math.max(0, d.waterMl + ml) })))
   const since = addDays(today, -27)
   const creatineDays = intake.filter((x) => x.creatine && x.date >= since && x.date <= today).length
-  const shakes = mine.filter((e) => e.foodId === SHAKE)
+  const shakes = mine.filter((e) => e.foodId === SHAKE_ID)
   const toggleShake = async () => {
-    if (shakes.length) { for (const s of shakes) await deleteFood(s.id); await reload() }
-    else { const f = findFood(SHAKE)!; await log('snack', f, f.serving.g) }
+    await setShake(date, shakes.length === 0)
+    if (shakes.length === 0) track('food_logged')
+    await reload()
   }
 
   const dishItems = open?.kind === 'dish' ? mine.filter((e) => e.meal === open.meal) : []
@@ -226,15 +229,6 @@ function foodOf(e: FoodEntry, own: OwnFood[]): Food {
   const k = 100 / e.grams
   const known = findFood(e.foodId) ?? own.filter((o) => o.id === e.foodId).map(ownToFood)[0]
   return { id: e.foodId, name: e.name, serving: known?.serving ?? { g: e.servingG, es: '1 ración', en: '1 serving' }, per100: [e.kcal * k, e.protein * k, e.carbs * k, e.fat * k] }
-}
-
-function Check({ on, label, hint, onClick }: { on: boolean; label: string; hint: string; onClick: () => void }) {
-  return (
-    <button type="button" className={`check ${on ? 'is-on' : ''}`} role="checkbox" aria-checked={on} onClick={onClick}>
-      <span className="check-box" aria-hidden>{on ? '✓' : ''}</span>
-      <span>{label}<span className="muted tiny">{hint}</span></span>
-    </button>
-  )
 }
 
 /** Calories so far. The lighter arc is the range: anywhere inside it is on target. */

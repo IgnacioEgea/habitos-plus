@@ -856,3 +856,21 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .field-box select { background: var(--surface); border: 0; color: var(--text); font: inherit; font-weight: 600; min-height: 48px; outline: none; }
 .bw-list li { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 12px; }
 @media (forced-colors: active) { .chart .pj-band { fill: Highlight; } .chart :is(.pj-trend, .pj-target, .pj-deadline) { stroke: CanvasText; } }
+
+/* ---------- Supplements over time ---------- */
+.sup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.sup-row .stepper-label { grid-column: 1 / -1; }
+.sup-row .check { align-items: center; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; margin-top: 8px; }
+.strip i { height: 22px; border-radius: 4px; }
+.strip i, .strip-key i { background: var(--surface-2); }
+.strip .is-with, .strip-key .is-with { background: var(--c-habits); }
+.strip .is-without, .strip-key .is-without { background: none; border: 2px solid var(--c-habits); }
+.strip-ends { display: flex; justify-content: space-between; margin: 4px 0 8px; }
+.strip-key { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.strip-key span { display: inline-flex; align-items: center; gap: 6px; }
+.strip-key i { width: 12px; height: 12px; border-radius: 3px; }
+.more summary::after { content: '▾'; margin-left: 8px; }
+.more[open] summary::after { content: '▴'; }
+.more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 650; color: var(--accent); }
+@media (forced-colors: active) { .strip i, .strip-key i { forced-color-adjust: none; } }
